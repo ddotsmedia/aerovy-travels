@@ -1,15 +1,17 @@
-import { Button, Input } from "@aerovy/ui";
+import { L } from "@/lib/use-lang";
 
 export function NewsletterCta() {
   return (
-    <section className="bg-surface">
-      <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Seasonal flash deals, once a month.
+    <section className="bg-white">
+      <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
+        <h2 className="text-burgundy text-3xl font-semibold sm:text-4xl">
+          <L en="Holiday offers, straight to your inbox" ar="عروض العطلات إلى بريدك" />
         </h2>
-        <p className="text-muted mt-4">
-          New desert-camp drops, hotel upgrade windows, and flash sales on Louvre and Ferrari World.
-          No spam, unsubscribe with one click.
+        <p className="text-ink/70 mt-3">
+          <L
+            en="New packages and limited-time deals for UAE travellers. Unsubscribe any time."
+            ar="باقات جديدة وعروض محدودة لمسافري الإمارات. يمكنك إلغاء الاشتراك في أي وقت."
+          />
         </p>
         <form
           action="/api/newsletter"
@@ -18,15 +20,21 @@ export function NewsletterCta() {
         >
           <label className="flex-1">
             <span className="sr-only">Email address</span>
-            <Input type="email" name="email" placeholder="you@example.com" required />
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="you@example.com"
+              className="focus:border-burgundy text-ink h-12 w-full rounded-full border border-[#e9dfcf] px-5 text-sm outline-none"
+            />
           </label>
-          <Button size="lg" type="submit">
-            Subscribe
-          </Button>
+          <button
+            type="submit"
+            className="btn-lux bg-champagne text-ink hover:bg-brand-accent h-12 rounded-full px-8 text-xs font-semibold"
+          >
+            <L en="Subscribe" ar="اشترك" />
+          </button>
         </form>
-        <p className="text-muted mt-3 text-xs">
-          By subscribing you agree to our privacy policy. Tracking-free newsletter.
-        </p>
       </div>
     </section>
   );
