@@ -20,6 +20,11 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
   const lang = useLang();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [anim, setAnim] = useState(false); // start Ken Burns after first paint so LCP is not animated
+  useEffect(() => {
+    const t = setTimeout(() => setAnim(true), 1500);
+    return () => clearTimeout(t);
+  }, []);
   const startX = useRef<number | null>(null);
   const go = useCallback((n: number) => setI((n + slides.length) % slides.length), [slides.length]);
 
@@ -62,7 +67,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
             sizes="100vw"
             priority={idx === 0}
             loading={idx === 0 ? "eager" : "lazy"}
-            className={`object-cover ${idx === i ? "kenburns" : ""}`}
+            className={`object-cover ${idx === i && anim ? "kenburns" : ""}`}
           />
           <div className="to-burgundy-dark/80 absolute inset-0 bg-gradient-to-b from-black/55 via-black/25" />
         </div>

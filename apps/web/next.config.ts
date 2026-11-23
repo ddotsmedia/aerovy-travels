@@ -6,6 +6,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Keep <title>/<meta> in <head> for every client (needed for SEO audits); default streams them into <body>.
+  htmlLimitedBots: /.*/,
   output: "standalone",
   transpilePackages: ["@aerovy/ui", "@aerovy/api", "@aerovy/db"],
   outputFileTracingRoot: resolve(__dirname, "../.."),
