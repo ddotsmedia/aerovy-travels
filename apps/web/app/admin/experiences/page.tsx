@@ -25,7 +25,7 @@ export default function ExperiencesPage() {
           <h1 className="text-3xl font-bold text-white">Experiences</h1>
           <p className="mt-1 text-sm text-white/60">{filtered.length} experiences available</p>
         </div>
-        <Button className="bg-[#CDA020] text-black hover:bg-[#CDA020]/90">
+        <Button className="bg-[#D4B483] text-black hover:bg-[#D4B483]/90">
           <Plus className="mr-2 size-4" />
           Add Experience
         </Button>
@@ -41,14 +41,14 @@ export default function ExperiencesPage() {
               placeholder="Search experiences..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-md border border-white/10 bg-[#161B22] py-2 pr-4 pl-10 text-white placeholder:text-white/40 focus:border-[#CDA020] focus:outline-none"
+              className="w-full rounded-md border border-white/10 bg-[#161B22] py-2 pr-4 pl-10 text-white placeholder:text-white/40 focus:border-[#D4B483] focus:outline-none"
             />
           </div>
         </div>
         <select
           value={categoryFilter}
           onChange={(e) => setategoryFilter(e.target.value)}
-          className="rounded-md border border-white/10 bg-[#161B22] px-4 py-2 text-white focus:border-[#CDA020] focus:outline-none"
+          className="rounded-md border border-white/10 bg-[#161B22] px-4 py-2 text-white focus:border-[#D4B483] focus:outline-none"
         >
           {categories.map((cat) => (
             <option key={cat} value={cat}>
@@ -92,10 +92,10 @@ export default function ExperiencesPage() {
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex justify-end gap-2">
-                        <button className="text-white/60 hover:text-[#CDA020]">
+                        <button className="text-white/60 hover:text-[#D4B483]">
                           <Edit2 className="size-4" />
                         </button>
-                        <button className="text-white/60 hover:text-[#CDA020]">
+                        <button className="text-white/60 hover:text-[#D4B483]">
                           <Eye className="size-4" />
                         </button>
                       </div>

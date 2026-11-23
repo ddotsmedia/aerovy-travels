@@ -41,6 +41,13 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:${{ github.sha }}
             ${{ env.IMAGE }}:latest
+          build-args: |
+            NEXT_PUBLIC_WHATSAPP=${{ secrets.NEXT_PUBLIC_WHATSAPP }}
+            NEXT_PUBLIC_PHONE=${{ secrets.NEXT_PUBLIC_PHONE }}
+            NEXT_PUBLIC_CONTACT_EMAIL=${{ secrets.NEXT_PUBLIC_CONTACT_EMAIL }}
+            NEXT_PUBLIC_OFFICE_ADDRESS=${{ secrets.NEXT_PUBLIC_OFFICE_ADDRESS }}
+            NEXT_PUBLIC_TRADE_LICENCE=${{ secrets.NEXT_PUBLIC_TRADE_LICENCE }}
+            NEXT_PUBLIC_MAP_URL=${{ secrets.NEXT_PUBLIC_MAP_URL }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -54,11 +61,26 @@ jobs:
         uses: appleboy/ssh-action@v1
         env:
           GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD_HASH: ${{ secrets.ADMIN_PASSWORD_HASH }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+          ENQUIRY_NOTIFY_EMAILS: ${{ secrets.ENQUIRY_NOTIFY_EMAILS }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          GOOGLE_PLACE_ID: ${{ secrets.GOOGLE_PLACE_ID }}
+          TELR_STORE_ID: ${{ secrets.TELR_STORE_ID }}
+          TELR_AUTH_KEY: ${{ secrets.TELR_AUTH_KEY }}
+          TELR_LIVE: ${{ secrets.TELR_LIVE }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          envs: GHCR_TOKEN
+          # Passed as shell env; docker picks them up via `-e NAME`, so the
+          # values never appear on the docker command line or in logs.
+          envs: GHCR_TOKEN,ADMIN_EMAIL,ADMIN_PASSWORD_HASH,SESSION_SECRET,ENQUIRY_NOTIFY_EMAILS,SMTP_HOST,SMTP_PORT,SMTP_USER,SMTP_PASS,GOOGLE_PLACES_API_KEY,GOOGLE_PLACE_ID,TELR_STORE_ID,TELR_AUTH_KEY,TELR_LIVE
           script: |
             set -e
             mkdir -p /opt/aerovy
@@ -68,12 +90,33 @@ jobs:
               echo "$GHCR_TOKEN" | docker login ghcr.io -u ddotsmedia --password-stdin
             fi
 
+            for v in ADMIN_EMAIL ADMIN_PASSWORD_HASH SESSION_SECRET; do
+              if [ -z "$(printenv "$v")" ]; then
+                echo "WARNING: secret $v is not set; admin sign-in will be disabled"
+              fi
+            done
+
             docker pull ghcr.io/ddotsmedia/aerovy-travels/web:latest
 
             docker stop aerovy-web || true
             docker rm aerovy-web || true
             docker run -d --name aerovy-web --restart unless-stopped \
               -p 127.0.0.1:3130:3130 \
+              -e ADMIN_EMAIL \
+              -e ADMIN_PASSWORD_HASH \
+              -e SESSION_SECRET \
+              -e ENQUIRY_NOTIFY_EMAILS \
+              -e SMTP_HOST \
+              -e SMTP_PORT \
+              -e SMTP_USER \
+              -e SMTP_PASS \
+              -e GOOGLE_PLACES_API_KEY \
+              -e GOOGLE_PLACE_ID \
+              -e TELR_STORE_ID \
+              -e TELR_AUTH_KEY \
+              -e TELR_LIVE \
+              -e DATA_DIR=/data \
+              -v aerovy-web-data:/data \
               ghcr.io/ddotsmedia/aerovy-travels/web:latest
 
             for i in $(seq 1 30); do

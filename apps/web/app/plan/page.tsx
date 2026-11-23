@@ -14,7 +14,7 @@ export default function PlanPage() {
       <section className="bg-brand-secondary text-bg relative overflow-hidden">
         <div className="bg-brand-primary/20 pointer-events-none absolute -top-40 -right-40 -z-10 size-[32rem] rounded-full blur-3xl" />
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="bg-brand-primary/20 text-brand-primary inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium tracking-wide uppercase">
+          <div className="bg-brand-primary/20 text-gold inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium tracking-wide uppercase">
             <Sparkles className="size-3" aria-hidden="true" />
             AI Trip Planner · preview
           </div>
@@ -150,16 +150,14 @@ export default function PlanPage() {
         </form>
 
         <div className="border-border mt-10 rounded-2xl border border-dashed p-8 text-center">
-          <p className="text-brand-primary text-sm font-medium tracking-wide uppercase">
-            Coming in Phase 2
-          </p>
+          <p className="text-gold text-sm font-medium tracking-wide uppercase">Coming in Phase 2</p>
           <p className="text-muted mt-2">
             The planner ships live in P2-T02 with real Claude generation, schedule linking, and
             shareable itinerary pages. This form mocks the input surface today.
           </p>
           <Link
             href="/experiences"
-            className="text-brand-primary mt-4 inline-block text-sm font-medium hover:underline"
+            className="text-gold mt-4 inline-block text-sm font-medium hover:underline"
           >
             Browse experiences instead →
           </Link>
@@ -183,7 +181,7 @@ function Field({
   return (
     <div>
       <div className="flex items-start gap-3">
-        <div className="bg-brand-primary/10 text-brand-primary flex size-10 shrink-0 items-center justify-center rounded-lg">
+        <div className="bg-brand-primary/10 text-gold flex size-10 shrink-0 items-center justify-center rounded-lg">
           <Icon className="size-5" aria-hidden="true" />
         </div>
         <div>

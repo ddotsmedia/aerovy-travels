@@ -79,7 +79,7 @@ export default function BlogPage() {
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
@@ -108,7 +108,7 @@ export default function BlogPage() {
                   />
                 </div>
                 <CardContent className="p-8 lg:p-10">
-                  <span className="text-brand-primary text-xs font-medium tracking-wide uppercase">
+                  <span className="text-gold text-xs font-medium tracking-wide uppercase">
                     Featured ·{" "}
                     {new Date(feature.date).toLocaleDateString("en", {
                       month: "long",
@@ -146,7 +146,7 @@ export default function BlogPage() {
                   />
                 </div>
                 <CardContent className="p-5">
-                  <span className="text-brand-primary text-xs font-medium tracking-wide uppercase">
+                  <span className="text-gold text-xs font-medium tracking-wide uppercase">
                     {new Date(p.date).toLocaleDateString("en", { month: "short", day: "numeric" })}
                   </span>
                   <h3 className="mt-2 line-clamp-2 text-lg font-semibold">{p.title}</h3>

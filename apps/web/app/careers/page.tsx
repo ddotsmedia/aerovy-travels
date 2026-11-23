@@ -45,7 +45,7 @@ export default function CareersPage() {
       <section className="bg-surface">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
@@ -64,7 +64,7 @@ export default function CareersPage() {
               { k: "100%", v: "Visa + health cover" },
             ].map((s) => (
               <div key={s.v} className="border-border bg-bg rounded-xl border p-4">
-                <p className="text-brand-primary text-2xl font-bold">{s.k}</p>
+                <p className="text-gold text-2xl font-bold">{s.k}</p>
                 <p className="text-muted mt-1 text-xs">{s.v}</p>
               </div>
             ))}
@@ -85,9 +85,7 @@ export default function CareersPage() {
               className="hover:bg-bg flex flex-wrap items-center justify-between gap-4 px-6 py-5"
             >
               <div className="min-w-0 flex-1">
-                <p className="text-brand-primary text-xs font-medium tracking-wide uppercase">
-                  {r.team}
-                </p>
+                <p className="text-gold text-xs font-medium tracking-wide uppercase">{r.team}</p>
                 <p className="mt-1 text-lg font-semibold">{r.title}</p>
                 <p className="text-muted mt-1 flex flex-wrap gap-3 text-sm">
                   <span className="inline-flex items-center gap-1">

@@ -9,7 +9,7 @@ export default function TrackPage() {
   return (
     <section className="mx-auto flex min-h-[70vh] max-w-xl flex-col justify-center px-4 py-16 sm:px-6">
       <nav className="text-muted mb-4 text-sm">
-        <Link href="/" className="hover:text-brand-primary">
+        <Link href="/" className="hover:text-gold">
           Home
         </Link>
         <span className="mx-2">/</span>
@@ -17,7 +17,7 @@ export default function TrackPage() {
       </nav>
       <Card>
         <CardContent className="p-8">
-          <div className="bg-brand-primary/10 text-brand-primary flex size-12 items-center justify-center rounded-xl">
+          <div className="bg-brand-primary/10 text-gold flex size-12 items-center justify-center rounded-xl">
             <SearchCheck className="size-6" aria-hidden="true" />
           </div>
           <h1 className="mt-4 text-2xl font-bold tracking-tight">Find my booking</h1>
@@ -41,7 +41,7 @@ export default function TrackPage() {
             Lost both?{" "}
             <Link
               href="/contact?topic=lost-booking"
-              className="text-brand-primary font-medium hover:underline"
+              className="text-gold font-medium hover:underline"
             >
               Contact concierge
             </Link>

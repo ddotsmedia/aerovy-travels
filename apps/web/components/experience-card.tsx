@@ -85,7 +85,7 @@ export function ExperienceCard({
 
           <div className="mt-4 flex items-end justify-between">
             <div className="inline-flex items-center gap-1 text-sm">
-              <Star className="fill-brand-primary text-brand-primary size-4" aria-hidden="true" />
+              <Star className="fill-brand-primary text-gold size-4" aria-hidden="true" />
               <span className="font-medium">4.{6 + (experience.titleEn.length % 3)}</span>
               <span className="text-muted">({100 + (experience.titleEn.length % 400)})</span>
             </div>

@@ -1,17 +1,21 @@
-import { Tajawal, Inter } from "next/font/google";
+import { Playfair_Display, Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
 
-// Tajawal — primary (Arabic + Latin). Variable font isn't offered; pick a
-// set of weights we actually use.
-export const tajawal = Tajawal({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "700", "800"],
+// Only the weights we use; display swap.
+export const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-tajawal",
+  variable: "--font-playfair",
 });
-
-// Inter — Latin fallback + for UI where Tajawal's latin feels too warm.
 export const inter = Inter({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-inter",
+});
+export const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+  variable: "--font-plex-ar",
 });

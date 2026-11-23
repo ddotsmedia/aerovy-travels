@@ -14,8 +14,20 @@ COPY apps/web ./apps/web
 RUN pnpm install --frozen-lockfile
 
 ARG NEXT_PUBLIC_APP_URL=https://aerovy.ae
+ARG NEXT_PUBLIC_WHATSAPP=
+ARG NEXT_PUBLIC_PHONE=
+ARG NEXT_PUBLIC_CONTACT_EMAIL=
+ARG NEXT_PUBLIC_OFFICE_ADDRESS=
+ARG NEXT_PUBLIC_TRADE_LICENCE=
+ARG NEXT_PUBLIC_MAP_URL=
 ENV NEXT_TELEMETRY_DISABLED=1 \
-    NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
+    NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL} \
+    NEXT_PUBLIC_WHATSAPP=${NEXT_PUBLIC_WHATSAPP} \
+    NEXT_PUBLIC_PHONE=${NEXT_PUBLIC_PHONE} \
+    NEXT_PUBLIC_CONTACT_EMAIL=${NEXT_PUBLIC_CONTACT_EMAIL} \
+    NEXT_PUBLIC_OFFICE_ADDRESS=${NEXT_PUBLIC_OFFICE_ADDRESS} \
+    NEXT_PUBLIC_TRADE_LICENCE=${NEXT_PUBLIC_TRADE_LICENCE} \
+    NEXT_PUBLIC_MAP_URL=${NEXT_PUBLIC_MAP_URL}
 RUN pnpm --filter @aerovy/web build
 
 # ---- production ----
@@ -32,6 +44,9 @@ COPY --from=build --chown=node:node /app/apps/web/.next/standalone ./
 COPY --from=build --chown=node:node /app/apps/web/.next/static ./apps/web/.next/static
 COPY --from=build --chown=node:node /app/apps/web/public ./apps/web/public
 
+# Persistent JSON data (enquiries, packages, deals); mount a volume here.
+RUN mkdir -p /data && chown node:node /data
+ENV DATA_DIR=/data
 USER node
 EXPOSE 3130
 CMD ["node", "apps/web/server.js"]

@@ -96,13 +96,13 @@ export default function EventsPage() {
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
             <span className="text-text">Events</span>
           </nav>
-          <div className="text-brand-primary flex items-center gap-2">
+          <div className="text-gold flex items-center gap-2">
             <Ticket className="size-4" aria-hidden="true" />
             <span className="text-xs font-medium tracking-wide uppercase">Events & shows</span>
           </div>

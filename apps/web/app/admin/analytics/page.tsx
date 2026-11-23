@@ -42,7 +42,7 @@ const bookingsByDestination = [
 ];
 
 const nationality = [
-  { name: "Indian", value: 35, color: "#CDA020" },
+  { name: "Indian", value: 35, color: "#D4B483" },
   { name: "Emirati", value: 20, color: "#D4AF37" },
   { name: "British", value: 15, color: "#AA8C2C" },
   { name: "American", value: 10, color: "#9B7E1F" },
@@ -79,8 +79,8 @@ export default function AnalyticsPage() {
             <AreaChart data={revenueData}>
               <defs>
                 <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#CDA020" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#CDA020" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#D4B483" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#D4B483" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
@@ -95,7 +95,7 @@ export default function AnalyticsPage() {
               <Area
                 type="monotone"
                 dataKey="revenue"
-                stroke="#CDA020"
+                stroke="#D4B483"
                 fillOpacity={1}
                 fill="url(#colorRevenue)"
               />
@@ -120,7 +120,7 @@ export default function AnalyticsPage() {
                     border: "1px solid rgba(255,255,255,0.1)",
                   }}
                 />
-                <Bar dataKey="bookings" fill="#CDA020" />
+                <Bar dataKey="bookings" fill="#D4B483" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -170,9 +170,9 @@ export default function AnalyticsPage() {
                   border: "1px solid rgba(255,255,255,0.1)",
                 }}
               />
-              <Funnel dataKey="value" data={funnel} fill="#CDA020" stroke="rgba(255,255,255,0.1)">
+              <Funnel dataKey="value" data={funnel} fill="#D4B483" stroke="rgba(255,255,255,0.1)">
                 {funnel.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill="#CDA020" opacity={1 - index * 0.15} />
+                  <Cell key={`cell-${index}`} fill="#D4B483" opacity={1 - index * 0.15} />
                 ))}
               </Funnel>
             </FunnelChart>
@@ -189,7 +189,7 @@ export default function AnalyticsPage() {
               <div key={i} className="flex items-center justify-between">
                 <div className="flex-1">
                   <p className="font-medium text-white">{exp.name}</p>
-                  <div className="mt-1 text-xs text-[#CDA020]">{exp.trend}</div>
+                  <div className="mt-1 text-xs text-[#D4B483]">{exp.trend}</div>
                 </div>
                 <div className="text-right">
                   <p className="font-semibold text-white">{exp.bookings}</p>

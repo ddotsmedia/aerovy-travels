@@ -134,7 +134,7 @@ export function CheckoutContent() {
               className={[
                 "flex size-7 items-center justify-center rounded-full text-xs font-bold",
                 s.done && "bg-brand-primary text-brand-secondary",
-                s.active && "border-brand-primary text-brand-primary border-2",
+                s.active && "border-brand-primary text-gold border-2",
                 !s.done && !s.active && "border-border text-muted border",
               ]
                 .filter(Boolean)
@@ -273,7 +273,7 @@ export function CheckoutContent() {
                   </p>
                 )}
                 {appliedPromo && (
-                  <p className="text-brand-primary mt-2 text-xs">
+                  <p className="text-gold mt-2 text-xs">
                     {appliedPromo.code} applied · {appliedPromo.discountPct}% off
                   </p>
                 )}
@@ -284,7 +284,7 @@ export function CheckoutContent() {
                   <dd>{fmtAED(subtotal)}</dd>
                 </div>
                 {discount > 0 && (
-                  <div className="text-brand-primary flex justify-between">
+                  <div className="text-gold flex justify-between">
                     <dt>Promo discount</dt>
                     <dd>−{fmtAED(discount)}</dd>
                   </div>

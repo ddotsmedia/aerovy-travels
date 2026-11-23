@@ -55,7 +55,7 @@ export default async function ExperiencesPage({ searchParams }: { searchParams: 
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
@@ -132,7 +132,7 @@ export default async function ExperiencesPage({ searchParams }: { searchParams: 
           <div className="border-border bg-surface rounded-xl border py-20 text-center">
             <h2 className="text-xl font-semibold">No experiences match your search.</h2>
             <p className="text-muted mt-2">Try a different category or clear the search term.</p>
-            <Link href="/experiences" className="text-brand-primary mt-6 inline-block font-medium">
+            <Link href="/experiences" className="text-gold mt-6 inline-block font-medium">
               Clear filters
             </Link>
           </div>

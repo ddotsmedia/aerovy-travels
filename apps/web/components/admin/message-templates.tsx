@@ -23,12 +23,12 @@ export function MessageTemplates() {
   return (
     <div className="space-y-6">
       <p className="text-sm text-white/60">
-        Use <code className="text-[#CDA020]">{"{{name}}"}</code>,{" "}
-        <code className="text-[#CDA020]">{"{{experience}}"}</code>,{" "}
-        <code className="text-[#CDA020]">{"{{date}}"}</code>,{" "}
-        <code className="text-[#CDA020]">{"{{bookingId}}"}</code>,{" "}
-        <code className="text-[#CDA020]">{"{{amount}}"}</code> and{" "}
-        <code className="text-[#CDA020]">{"{{reviewLink}}"}</code> as placeholders.
+        Use <code className="text-[#D4B483]">{"{{name}}"}</code>,{" "}
+        <code className="text-[#D4B483]">{"{{experience}}"}</code>,{" "}
+        <code className="text-[#D4B483]">{"{{date}}"}</code>,{" "}
+        <code className="text-[#D4B483]">{"{{bookingId}}"}</code>,{" "}
+        <code className="text-[#D4B483]">{"{{amount}}"}</code> and{" "}
+        <code className="text-[#D4B483]">{"{{reviewLink}}"}</code> as placeholders.
       </p>
 
       {KEYS.map((key) => (
@@ -54,7 +54,7 @@ export function MessageTemplates() {
                 setTemplate(key, e.target.value);
                 setSavedKey(null);
               }}
-              className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-sm text-white focus:border-[#CDA020] focus:outline-none"
+              className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-sm text-white focus:border-[#D4B483] focus:outline-none"
             />
             <div className="flex flex-wrap items-center gap-3">
               <Button
@@ -65,7 +65,7 @@ export function MessageTemplates() {
                 {previewKey === key ? "Hide preview" : "Preview"}
               </Button>
               <Button
-                className="bg-[#CDA020] text-black hover:bg-[#CDA020]/90"
+                className="bg-[#D4B483] text-black hover:bg-[#D4B483]/90"
                 size="sm"
                 onClick={() => setSavedKey(key)}
               >

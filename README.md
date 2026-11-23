@@ -178,6 +178,14 @@ See [`.env.example`](./.env.example) for the complete list. Variables are groupe
 - **Jobs** (P1) — `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY`
 - **Observability** — `SENTRY_DSN`, `NEXT_PUBLIC_POSTHOG_KEY`
 
+### Luxury site configuration (all optional; empty values fall back to safe defaults)
+
+- **Contact (build-time, public)** - `NEXT_PUBLIC_WHATSAPP`, `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_OFFICE_ADDRESS`, `NEXT_PUBLIC_TRADE_LICENCE` (hidden when empty), `NEXT_PUBLIC_MAP_URL`. Single source: `apps/web/lib/site-config.ts`.
+- **Enquiry email** - `ENQUIRY_NOTIFY_EMAILS` (comma list), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`. Without SMTP, emails are logged to the console.
+- **Google reviews** - `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID` (cached 24h). Without them only reviews added in admin are shown.
+- **Telr payments** - `TELR_STORE_ID`, `TELR_AUTH_KEY` (test mode unless `TELR_LIVE=1`). Set the Telr transaction-advice URL to `https://<domain>/api/payments/telr/webhook`. "Pay online" is hidden when keys are missing.
+- **Data** - packages, deals, promotions, enquiries and reviews are stored in a JSON file under `DATA_DIR` (default `./.data`; `/data` volume in Docker).
+
 No secrets are ever committed. `.env.local`, `.env.*.local`, and `.env.production` are git-ignored.
 
 ---

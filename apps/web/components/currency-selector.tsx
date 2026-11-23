@@ -51,7 +51,7 @@ export function CurrencySelector() {
                 }`}
               >
                 <span>{c.label}</span>
-                {c.code === code && <span className="text-brand-primary">✓</span>}
+                {c.code === code && <span className="text-gold">✓</span>}
               </button>
             </li>
           ))}

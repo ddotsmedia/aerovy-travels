@@ -61,7 +61,7 @@ export function StarRating({ rating, className }: { rating: number; className?: 
         <Star
           key={n}
           aria-hidden="true"
-          className={`size-4 ${n <= rating ? "fill-brand-primary text-brand-primary" : "text-muted"}`}
+          className={`size-4 ${n <= rating ? "fill-brand-primary text-gold" : "text-muted"}`}
         />
       ))}
     </span>

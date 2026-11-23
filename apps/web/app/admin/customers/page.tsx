@@ -53,12 +53,12 @@ export default function AdminCustomersPage() {
           placeholder="Search by name, email or phone..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 rounded-md border border-white/10 bg-[#161B22] px-4 py-2 text-white placeholder:text-white/40 focus:border-[#CDA020] focus:outline-none"
+          className="flex-1 rounded-md border border-white/10 bg-[#161B22] px-4 py-2 text-white placeholder:text-white/40 focus:border-[#D4B483] focus:outline-none"
         />
         <select
           value={minBookings}
           onChange={(e) => setMinBookings(Number(e.target.value))}
-          className="rounded-md border border-white/10 bg-[#161B22] px-4 py-2 text-white focus:border-[#CDA020] focus:outline-none"
+          className="rounded-md border border-white/10 bg-[#161B22] px-4 py-2 text-white focus:border-[#D4B483] focus:outline-none"
         >
           {MIN_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>

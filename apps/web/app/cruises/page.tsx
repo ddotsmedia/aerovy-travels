@@ -96,13 +96,13 @@ export default function CruisesPage() {
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
             <span className="text-text">Cruises</span>
           </nav>
-          <div className="text-brand-primary flex items-center gap-2">
+          <div className="text-gold flex items-center gap-2">
             <Anchor className="size-4" aria-hidden="true" />
             <span className="text-xs font-medium tracking-wide uppercase">Cruises & yachts</span>
           </div>
@@ -177,7 +177,7 @@ export default function CruisesPage() {
                 "Seaplane or helicopter transfer on request",
               ].map((p) => (
                 <li key={p} className="flex items-start gap-2">
-                  <Star className="text-brand-primary mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  <Star className="text-gold mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   {p}
                 </li>
               ))}

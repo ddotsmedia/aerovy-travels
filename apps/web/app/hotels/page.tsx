@@ -17,7 +17,7 @@ export default function HotelsPage() {
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
@@ -52,7 +52,7 @@ export default function HotelsPage() {
                     {Array.from({ length: h.stars }).map((_, i) => (
                       <Star
                         key={i}
-                        className="fill-brand-primary text-brand-primary size-3"
+                        className="fill-brand-primary text-gold size-3"
                         aria-hidden="true"
                       />
                     ))}

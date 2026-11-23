@@ -17,7 +17,7 @@ export default function Error({
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center">
       <div className="space-y-6">
-        <h1 className="text-brand-primary text-6xl font-bold">Error</h1>
+        <h1 className="text-gold text-6xl font-bold">Error</h1>
         <h2 className="text-3xl font-bold">Something went wrong</h2>
         <p className="text-muted-foreground text-lg">
           An unexpected error occurred. Please try again.
@@ -31,7 +31,7 @@ export default function Error({
           </button>
           <Link
             href="/"
-            className="border-brand-primary text-brand-primary hover:bg-brand-primary/10 inline-block rounded-lg border-2 px-6 py-3 font-semibold transition-colors"
+            className="border-brand-primary text-gold hover:bg-brand-primary/10 inline-block rounded-lg border-2 px-6 py-3 font-semibold transition-colors"
           >
             Back to Home
           </Link>

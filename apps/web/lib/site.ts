@@ -1,31 +1,28 @@
-// Central site config — names, nav, contact info.
+// Site copy + nav. Contact details come from site-config.ts.
+import { siteConfig } from "./site-config";
+
 export const site = {
-  name: "Aerovy Travels",
+  name: siteConfig.name,
   shortName: "Aerovy",
-  tagline: "Abu Dhabi's Premier Travel Platform",
+  tagline: "Luxury holidays from the UAE",
   description:
-    "Premium, AI-assisted travel platform for Abu Dhabi — tours, desert safaris, hotels, airport transfers, flights, visas and custom itineraries.",
-  email: "hello@aerovy.travel",
-  phone: "+971 2 555 0100",
-  whatsapp: "+971 50 123 4567",
-  address: "Corniche Road, Al Markaziyah, Abu Dhabi, UAE",
-  hours: "Mon–Sun · 08:00–22:00 GST",
-  socials: {
-    instagram: "https://instagram.com/aerovy",
-    facebook: "https://facebook.com/aerovy",
-    x: "https://x.com/aerovy",
-    tiktok: "https://tiktok.com/@aerovy",
-  },
+    "Handcrafted holiday packages, flights, hotels and visa services for UAE residents — Aerovy Travels, your licensed UAE travel agency.",
+  email: siteConfig.email,
+  phone: siteConfig.phone,
+  whatsapp: siteConfig.whatsapp,
+  address: siteConfig.address,
+  hours: "Mon–Sun · 09:00–21:00 GST",
+  socials: siteConfig.social,
 };
 
 export const primaryNav = [
-  { href: "/flights", label: "Flights" },
-  { href: "/hotels", label: "Hotels" },
-  { href: "/experiences", label: "Experiences" },
-  { href: "/cruises", label: "Cruises" },
-  { href: "/packages", label: "Packages" },
+  { href: "/", label: "Home" },
+  { href: "/holidays", label: "Holidays" },
   { href: "/deals", label: "Deals" },
-  { href: "/plan", label: "AI Planner" },
+  { href: "/visa", label: "Visa" },
+  { href: "/flights", label: "Flights & Hotels" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const footerNav = {

@@ -13,7 +13,7 @@ export default async function Image() {
     <div
       style={{
         fontSize: 48,
-        background: "linear-gradient(135deg, #CDA020 0%, #D4AF37 100%)",
+        background: "linear-gradient(135deg, #D4B483 0%, #D4AF37 100%)",
         width: "100%",
         height: "100%",
         display: "flex",

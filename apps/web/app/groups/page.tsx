@@ -47,7 +47,7 @@ export default function GroupsPage() {
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
@@ -66,7 +66,7 @@ export default function GroupsPage() {
           {types.map((t) => (
             <Card key={t.title}>
               <CardContent className="p-6">
-                <t.icon className="text-brand-primary size-6" aria-hidden="true" />
+                <t.icon className="text-gold size-6" aria-hidden="true" />
                 <h2 className="mt-4 text-lg font-semibold">{t.title}</h2>
                 <p className="text-muted mt-2 text-sm">{t.desc}</p>
               </CardContent>

@@ -78,7 +78,7 @@ export default function BookingsPage() {
             <MessageCircle className="mr-2 size-4" aria-hidden="true" />
             Reminders for abandoned ({abandoned.length})
           </Button>
-          <Button className="bg-[#CDA020] text-black hover:bg-[#CDA020]/90" onClick={exportCSV}>
+          <Button className="bg-[#D4B483] text-black hover:bg-[#D4B483]/90" onClick={exportCSV}>
             <Download className="mr-2 size-4" />
             Export CSV
           </Button>
@@ -102,7 +102,7 @@ export default function BookingsPage() {
                     href={waLink(reminderMessage(b))}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#CDA020] hover:underline"
+                    className="text-[#D4B483] hover:underline"
                   >
                     Open WhatsApp
                   </a>
@@ -126,7 +126,7 @@ export default function BookingsPage() {
                 setSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full rounded-md border border-white/10 bg-[#161B22] py-2 pr-4 pl-10 text-white placeholder:text-white/40 focus:border-[#CDA020] focus:outline-none"
+              className="w-full rounded-md border border-white/10 bg-[#161B22] py-2 pr-4 pl-10 text-white placeholder:text-white/40 focus:border-[#D4B483] focus:outline-none"
             />
           </div>
         </div>
@@ -136,7 +136,7 @@ export default function BookingsPage() {
             setStatusFilter(e.target.value);
             setCurrentPage(1);
           }}
-          className="rounded-md border border-white/10 bg-[#161B22] px-4 py-2 text-white focus:border-[#CDA020] focus:outline-none"
+          className="rounded-md border border-white/10 bg-[#161B22] px-4 py-2 text-white focus:border-[#D4B483] focus:outline-none"
         >
           <option>All</option>
           <option>Confirmed</option>
@@ -151,7 +151,7 @@ export default function BookingsPage() {
               setAbandonedOnly(e.target.checked);
               setCurrentPage(1);
             }}
-            className="accent-[#CDA020]"
+            className="accent-[#D4B483]"
           />
           Abandoned only
         </label>
@@ -207,7 +207,7 @@ export default function BookingsPage() {
                           <button
                             type="button"
                             aria-label={`View ${booking.id}`}
-                            className="text-white/60 hover:text-[#CDA020]"
+                            className="text-white/60 hover:text-[#D4B483]"
                           >
                             <Eye className="size-4" />
                           </button>

@@ -9,7 +9,24 @@ const nextConfig: NextConfig = {
   output: "standalone",
   transpilePackages: ["@aerovy/ui", "@aerovy/api", "@aerovy/db"],
   outputFileTracingRoot: resolve(__dirname, "../.."),
+  async redirects() {
+    // Old menu routes that no longer exist.
+    return [
+      { source: "/packages", destination: "/holidays", permanent: true },
+      { source: "/experiences", destination: "/holidays", permanent: true },
+      { source: "/experiences/:path*", destination: "/holidays", permanent: true },
+      { source: "/cruises", destination: "/holidays", permanent: true },
+      { source: "/destinations", destination: "/holidays", permanent: true },
+      { source: "/hotels", destination: "/flights#hotels", permanent: true },
+      { source: "/hotels/:path*", destination: "/flights#hotels", permanent: true },
+      { source: "/account/:path*", destination: "/track", permanent: false },
+      { source: "/signin", destination: "/contact", permanent: false },
+      { source: "/signup", destination: "/contact", permanent: false },
+      { source: "/plan", destination: "/contact?type=quote", permanent: true },
+    ];
+  },
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "picsum.photos" },

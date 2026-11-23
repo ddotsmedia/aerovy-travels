@@ -26,11 +26,11 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
       <nav className="text-muted mb-6 text-sm">
-        <Link href="/" className="hover:text-brand-primary">
+        <Link href="/" className="hover:text-gold">
           Home
         </Link>
         <span className="mx-2">/</span>
-        <Link href="/blog" className="hover:text-brand-primary">
+        <Link href="/blog" className="hover:text-gold">
           Journal
         </Link>
       </nav>
@@ -85,11 +85,11 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         </ul>
         <p>
           Until then —{" "}
-          <Link href="/experiences" className="text-brand-primary hover:underline">
+          <Link href="/experiences" className="text-gold hover:underline">
             browse the catalog
           </Link>{" "}
           or
-          <Link href="/plan" className="text-brand-primary hover:underline">
+          <Link href="/plan" className="text-gold hover:underline">
             {" "}
             try the AI planner
           </Link>

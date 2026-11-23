@@ -68,7 +68,7 @@ export default function NotificationsPage() {
                     <button
                       type="button"
                       onClick={() => markRead(n.id)}
-                      className="text-xs text-white/60 hover:text-[#CDA020]"
+                      className="text-xs text-white/60 hover:text-[#D4B483]"
                     >
                       Mark read
                     </button>

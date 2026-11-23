@@ -16,7 +16,7 @@ export function StatCard({ icon: Icon, label, value, trend, isPositive }: StatCa
       <CardContent className="p-5">
         <div className="flex items-center justify-between text-xs text-white/60">
           <span>{label}</span>
-          <Icon className="size-4 text-[#CDA020]" aria-hidden="true" />
+          <Icon className="size-4 text-[#D4B483]" aria-hidden="true" />
         </div>
         <p className="mt-2 text-2xl font-bold text-white">{value}</p>
         <p

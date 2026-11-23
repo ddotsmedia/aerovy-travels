@@ -5,8 +5,8 @@ import { cn } from "../lib/cn";
 
 export const buttonVariants = tv({
   base: [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md",
-    "text-sm font-medium transition-colors",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full uppercase tracking-[0.08em]",
+    "text-xs font-semibold transition-colors",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
@@ -16,17 +16,19 @@ export const buttonVariants = tv({
       primary:
         "bg-brand-primary text-brand-secondary hover:bg-brand-accent active:bg-brand-primary/90",
       secondary:
-        "bg-brand-secondary text-bg hover:bg-brand-secondary/90 active:bg-brand-secondary/80",
-      outline: "border border-border bg-transparent text-text hover:bg-surface",
+        "border border-[#6B1E2E] bg-transparent text-[#6B1E2E] hover:bg-[#6B1E2E] hover:text-white",
+      light: "border border-white bg-transparent text-white hover:bg-white hover:text-[#4A1420]",
+      outline:
+        "border border-[#6B1E2E] bg-transparent text-[#6B1E2E] hover:bg-[#6B1E2E] hover:text-white",
       ghost: "bg-transparent text-text hover:bg-surface",
       danger: "bg-danger text-bg hover:bg-danger/90",
-      link: "bg-transparent text-brand-primary underline-offset-4 hover:underline",
+      link: "bg-transparent text-gold underline-offset-4 hover:underline",
     },
     size: {
-      sm: "h-8 rounded-md px-3 text-xs",
-      md: "h-10 px-4 py-2",
-      lg: "h-12 rounded-lg px-6 text-base",
-      icon: "h-10 w-10",
+      sm: "h-9 px-4 text-xs",
+      md: "h-11 px-6 py-2",
+      lg: "h-12 px-8 text-sm",
+      icon: "h-11 w-11",
     },
     fullWidth: {
       true: "w-full",

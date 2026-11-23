@@ -19,7 +19,7 @@ export function CartContent() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <nav className="text-muted text-sm">
-        <Link href="/" className="hover:text-brand-primary">
+        <Link href="/" className="hover:text-gold">
           Home
         </Link>
         <span className="mx-2">/</span>
@@ -67,7 +67,7 @@ export function CartContent() {
                     <div className="flex flex-1 flex-col">
                       <Link
                         href={`/experiences/${it.slug}`}
-                        className="hover:text-brand-primary text-base font-semibold"
+                        className="hover:text-gold text-base font-semibold"
                       >
                         {it.title}
                       </Link>
@@ -116,7 +116,7 @@ export function CartContent() {
             <Card>
               <CardContent className="flex items-center justify-between gap-3 p-4">
                 <label className="flex flex-1 items-center gap-2">
-                  <Gift className="text-brand-primary size-4" aria-hidden="true" />
+                  <Gift className="text-gold size-4" aria-hidden="true" />
                   <span className="text-sm font-medium">Promo code</span>
                   <Input name="promo" placeholder="SUMMER25" className="ml-2 max-w-[200px]" />
                 </label>

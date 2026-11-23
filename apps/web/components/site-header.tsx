@@ -1,52 +1,263 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@aerovy/ui";
-import { BrandLogo } from "./brand-logo";
-import { ThemeToggle } from "./theme-toggle";
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, MessageCircle, Phone, X, FileText } from "lucide-react";
+import { regions, destinationsByRegion } from "@/lib/travel-data";
+import { siteConfig } from "@/lib/site-config";
+import { waLink } from "@/lib/whatsapp";
 import { CurrencySelector } from "./currency-selector";
 import { LangToggle } from "./lang-toggle";
-import { SiteNav } from "./site-nav";
-import { MobileNav } from "./mobile-nav";
-import { CartIconButton } from "./cart-icon-button";
-import { Search, User } from "lucide-react";
+import { L, useLang } from "@/lib/use-lang";
+import { TrackedWhatsApp, trackLead } from "./whatsapp-button";
+
+const links = [
+  { href: "/deals", en: "Deals", ar: "العروض" },
+  { href: "/visa", en: "Visa", ar: "التأشيرات" },
+  { href: "/flights", en: "Flights & Hotels", ar: "الطيران والفنادق" },
+  { href: "/about", en: "About", ar: "من نحن" },
+  { href: "/contact", en: "Contact", ar: "اتصل بنا" },
+];
+const HELP_MSG = "Hi Aerovy, I'd like some help planning a holiday.";
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const lang = useLang();
+  const [scrolled, setScrolled] = useState(false);
+  const [mega, setMega] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+  const [acc, setAcc] = useState(false);
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 80);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => {
+    setMega(false);
+    setDrawer(false);
+  }, [pathname]);
+
+  // Transparent over the homepage hero, solid white elsewhere / after 80px.
+  const overHero = pathname === "/" && !scrolled && !mega && !drawer;
+
   return (
-    <header className="border-border bg-bg/80 supports-[backdrop-filter]:bg-bg/60 sticky top-0 z-40 w-full border-b backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-8">
-          <Link href="/" className="shrink-0">
-            <BrandLogo priority />
+    <>
+      <header
+        className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
+          overHero ? "bg-transparent text-white" : "text-ink bg-white shadow-md"
+        }`}
+        onMouseLeave={() => setMega(false)}
+      >
+        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="shrink-0" aria-label={siteConfig.name}>
+            <Image
+              src="/brand/logo.png"
+              alt={siteConfig.name}
+              width={160}
+              height={128}
+              priority
+              className={`h-10 w-auto ${overHero ? "brightness-0 invert" : ""}`}
+            />
           </Link>
 
-          <SiteNav />
+          <nav
+            className="hidden items-center gap-7 text-sm font-medium lg:flex"
+            aria-label="Primary"
+          >
+            <Link href="/" className="hover:text-champagne">
+              <L en="Home" ar="الرئيسية" />
+            </Link>
+            <div onMouseEnter={() => setMega(true)}>
+              <Link
+                href="/holidays"
+                className="hover:text-champagne inline-flex items-center gap-1"
+                aria-expanded={mega}
+                aria-haspopup="true"
+                onFocus={() => setMega(true)}
+              >
+                <L en="Holidays" ar="العطلات" />
+                <ChevronDown className="size-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} className="hover:text-champagne">
+                {lang === "ar" ? l.ar : l.en}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <div className="hidden md:block">
+              <CurrencySelector />
+            </div>
+            <LangToggle />
+            <TrackedWhatsApp
+              message={HELP_MSG}
+              aria-label="WhatsApp"
+              className="hidden size-11 items-center justify-center rounded-full hover:bg-black/5 md:flex"
+              event="header_whatsapp"
+            >
+              <MessageCircle className="size-5" aria-hidden="true" />
+            </TrackedWhatsApp>
+            <Link
+              href="/contact?type=quote#enquiry"
+              className="btn-lux bg-champagne text-ink hover:bg-brand-accent hidden h-11 items-center rounded-full px-6 text-xs font-semibold md:inline-flex"
+            >
+              <L en="Get a Quote" ar="احصل على عرض" />
+            </Link>
+            <button
+              className="flex size-11 items-center justify-center rounded-full lg:hidden"
+              aria-label="Open menu"
+              aria-expanded={drawer}
+              onClick={() => setDrawer(true)}
+            >
+              <Menu className="size-6" />
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="hidden md:block">
-            <CurrencySelector />
+        {mega && (
+          <div className="text-ink absolute inset-x-0 top-full hidden border-t border-[#e9dfcf] bg-white shadow-xl lg:block">
+            <div className="mx-auto grid max-w-7xl grid-cols-5 gap-6 px-8 py-8">
+              {regions.map((r) => (
+                <div key={r.slug}>
+                  <Link
+                    href={`/holidays/${r.slug}`}
+                    className="font-display text-burgundy text-base font-semibold hover:underline"
+                  >
+                    {r.name}
+                  </Link>
+                  <hr className="divider-champagne my-2" />
+                  <ul className="space-y-1.5 text-sm">
+                    {destinationsByRegion(r.slug).map((d) => (
+                      <li key={d.slug}>
+                        <Link
+                          href={`/holidays/${r.slug}/${d.slug}`}
+                          className="text-ink/80 hover:text-gold"
+                        >
+                          {d.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="bg-ivory py-3 text-center text-xs tracking-widest uppercase">
+              <Link href="/holidays" className="text-burgundy font-semibold">
+                <L en="View all holiday packages" ar="عرض جميع باقات العطلات" /> →
+              </Link>
+            </div>
           </div>
-          <LangToggle />
+        )}
+      </header>
+
+      {/* Mobile drawer */}
+      {drawer && (
+        <div
+          className="fixed inset-0 z-50 lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+        >
           <button
-            className="text-text hover:bg-surface group hidden h-10 w-10 items-center justify-center rounded-md md:flex"
-            aria-label="Command palette (Cmd+K)"
-            title="Press Cmd+K or Ctrl+K to open"
-          >
-            <Search className="aria-hidden size-4 group-hover:opacity-50" />
-          </button>
-          <CartIconButton />
-          <ThemeToggle />
-          <Button variant="outline" size="sm" asChild className="hidden sm:inline-flex">
-            <Link href="/signin">
-              <User className="size-4" aria-hidden="true" />
-              <span>Sign in</span>
+            className="absolute inset-0 bg-black/50"
+            aria-label="Close menu"
+            onClick={() => setDrawer(false)}
+          />
+          <div className="text-ink absolute inset-y-0 end-0 flex w-[84%] max-w-sm flex-col overflow-y-auto bg-white p-6 shadow-2xl">
+            <button
+              className="mb-4 flex size-11 items-center justify-center self-end"
+              aria-label="Close"
+              onClick={() => setDrawer(false)}
+            >
+              <X className="size-6" />
+            </button>
+            <nav className="flex flex-col text-lg" aria-label="Mobile">
+              <Link href="/" className="border-b border-[#e9dfcf] py-3.5">
+                <L en="Home" ar="الرئيسية" />
+              </Link>
+              <button
+                className="flex items-center justify-between border-b border-[#e9dfcf] py-3.5 text-start"
+                aria-expanded={acc}
+                onClick={() => setAcc((a) => !a)}
+              >
+                <L en="Holidays" ar="العطلات" />
+                <ChevronDown className={`size-5 transition-transform ${acc ? "rotate-180" : ""}`} />
+              </button>
+              {acc && (
+                <div className="bg-ivory space-y-4 px-4 py-4 text-base">
+                  <Link href="/holidays" className="text-burgundy block font-semibold">
+                    <L en="All holidays" ar="كل العطلات" />
+                  </Link>
+                  {regions.map((r) => (
+                    <div key={r.slug}>
+                      <Link href={`/holidays/${r.slug}`} className="text-gold font-semibold">
+                        {r.name}
+                      </Link>
+                      <ul className="mt-1 ps-3 text-sm">
+                        {destinationsByRegion(r.slug).map((d) => (
+                          <li key={d.slug}>
+                            <Link href={`/holidays/${r.slug}/${d.slug}`} className="block py-2">
+                              {d.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} className="border-b border-[#e9dfcf] py-3.5">
+                  {lang === "ar" ? l.ar : l.en}
+                </Link>
+              ))}
+            </nav>
+            <div className="mt-6 md:hidden">
+              <CurrencySelector />
+            </div>
+            <Link
+              href="/contact?type=quote#enquiry"
+              className="btn-lux bg-champagne mt-6 inline-flex h-12 items-center justify-center rounded-full text-xs font-semibold"
+            >
+              <L en="Get a Quote" ar="احصل على عرض" />
             </Link>
-          </Button>
-          <Button size="sm" asChild className="hidden md:inline-flex">
-            <Link href="/plan">Plan with AI</Link>
-          </Button>
-          <MobileNav />
+          </div>
         </div>
+      )}
+
+      {/* Sticky mobile action bar */}
+      <div className="text-ink fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-[#e9dfcf] bg-white shadow-[0_-4px_16px_rgba(0,0,0,.08)] lg:hidden">
+        <a
+          href={`tel:${siteConfig.phone}`}
+          className="flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium"
+        >
+          <Phone className="size-5" aria-hidden="true" />
+          <L en="Call" ar="اتصل" />
+        </a>
+        <a
+          href={waLink(HELP_MSG)}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => trackLead("mobile_bar_whatsapp", pathname)}
+          className="flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium"
+        >
+          <MessageCircle className="size-5 text-[#128C7E]" aria-hidden="true" />
+          WhatsApp
+        </a>
+        <Link
+          href="/contact?type=quote#enquiry"
+          className="bg-champagne flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold"
+        >
+          <FileText className="size-5" aria-hidden="true" />
+          <L en="Quote" ar="عرض سعر" />
+        </Link>
       </div>
-    </header>
+    </>
   );
 }

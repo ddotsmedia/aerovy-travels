@@ -46,7 +46,7 @@ export default function SignInPage() {
 
         <p className="text-muted mt-6 text-center text-sm">
           New to Aerovy?{" "}
-          <Link href="/signup" className="text-brand-primary font-medium hover:underline">
+          <Link href="/signup" className="text-gold font-medium hover:underline">
             Create an account
           </Link>
         </p>

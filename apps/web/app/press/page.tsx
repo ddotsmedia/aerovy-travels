@@ -37,7 +37,7 @@ export default function PressPage() {
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
@@ -46,10 +46,7 @@ export default function PressPage() {
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Press & media</h1>
           <p className="text-muted mt-2 max-w-2xl">
             For media enquiries, interview requests, and speaker bookings — email{" "}
-            <a
-              href="mailto:press@aerovy.travel"
-              className="text-brand-primary font-medium hover:underline"
-            >
+            <a href="mailto:press@aerovy.travel" className="text-gold font-medium hover:underline">
               press@aerovy.travel
             </a>
             . UK/EU press line: +44 20 7946 0018.
@@ -69,7 +66,7 @@ export default function PressPage() {
                   className="hover:bg-bg flex items-start justify-between gap-4 px-6 py-5"
                 >
                   <div>
-                    <p className="text-brand-primary text-xs font-medium tracking-wide uppercase">
+                    <p className="text-gold text-xs font-medium tracking-wide uppercase">
                       {n.source} · {n.date}
                     </p>
                     <p className="mt-1 font-medium">{n.title}</p>
@@ -85,7 +82,7 @@ export default function PressPage() {
             <div className="mt-4 space-y-3">
               <Card>
                 <CardContent className="flex items-center gap-3 p-4">
-                  <FileText className="text-brand-primary size-5 shrink-0" aria-hidden="true" />
+                  <FileText className="text-gold size-5 shrink-0" aria-hidden="true" />
                   <div className="flex-1">
                     <p className="font-medium">Company one-pager</p>
                     <p className="text-muted text-xs">PDF · 260 KB</p>
@@ -98,7 +95,7 @@ export default function PressPage() {
               </Card>
               <Card>
                 <CardContent className="flex items-center gap-3 p-4">
-                  <FileText className="text-brand-primary size-5 shrink-0" aria-hidden="true" />
+                  <FileText className="text-gold size-5 shrink-0" aria-hidden="true" />
                   <div className="flex-1">
                     <p className="font-medium">Founder bios + headshots</p>
                     <p className="text-muted text-xs">ZIP · 12 MB</p>
@@ -111,7 +108,7 @@ export default function PressPage() {
               </Card>
               <Card>
                 <CardContent className="flex items-center gap-3 p-4">
-                  <FileText className="text-brand-primary size-5 shrink-0" aria-hidden="true" />
+                  <FileText className="text-gold size-5 shrink-0" aria-hidden="true" />
                   <div className="flex-1">
                     <p className="font-medium">Logos (PNG, SVG, EPS)</p>
                     <p className="text-muted text-xs">ZIP · 4 MB</p>
@@ -124,7 +121,7 @@ export default function PressPage() {
               </Card>
               <Card>
                 <CardContent className="flex items-center gap-3 p-4">
-                  <FileText className="text-brand-primary size-5 shrink-0" aria-hidden="true" />
+                  <FileText className="text-gold size-5 shrink-0" aria-hidden="true" />
                   <div className="flex-1">
                     <p className="font-medium">Product screenshots (high-res)</p>
                     <p className="text-muted text-xs">ZIP · 48 MB</p>

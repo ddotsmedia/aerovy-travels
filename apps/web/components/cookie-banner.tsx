@@ -40,7 +40,7 @@ export function CookieBanner() {
         </Button>
         <Link
           href="/cookies"
-          className="text-muted hover:text-brand-primary inline-flex items-center px-3 py-1.5 text-xs"
+          className="text-muted hover:text-gold inline-flex items-center px-3 py-1.5 text-xs"
         >
           Customise →
         </Link>

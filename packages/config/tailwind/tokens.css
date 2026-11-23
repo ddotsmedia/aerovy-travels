@@ -58,6 +58,12 @@
   --color-brand-primary: var(--brand-primary);
   --color-brand-secondary: var(--brand-secondary);
   --color-brand-accent: var(--brand-accent);
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-dark: var(--burgundy-dark);
+  --color-champagne: var(--champagne);
+  --color-gold: var(--gold-text);
+  --color-ivory: var(--ivory);
+  --color-ink: var(--ink);
 
   --color-success: var(--success);
   --color-warning: var(--warning);

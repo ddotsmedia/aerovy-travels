@@ -16,7 +16,7 @@ export default function SettingsPage() {
     emailAlerts: true,
     reviewAlerts: true,
     bookingAlerts: true,
-    primaryColor: "#CDA020",
+    primaryColor: "#D4B483",
   });
 
   const handleChange = (field: string, value: string | boolean) => {
@@ -48,7 +48,7 @@ export default function SettingsPage() {
             onClick={() => setActiveTab(tab.id)}
             className={`border-b-2 px-4 py-3 text-sm font-medium transition-colors ${
               activeTab === tab.id
-                ? "border-[#CDA020] text-[#CDA020]"
+                ? "border-[#D4B483] text-[#D4B483]"
                 : "border-transparent text-white/60 hover:text-white"
             }`}
           >
@@ -67,7 +67,7 @@ export default function SettingsPage() {
                 type="text"
                 value={settings.siteName}
                 onChange={(e) => handleChange("siteName", e.target.value)}
-                className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white focus:border-[#CDA020] focus:outline-none"
+                className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white focus:border-[#D4B483] focus:outline-none"
               />
             </div>
             <div>
@@ -76,7 +76,7 @@ export default function SettingsPage() {
                 type="email"
                 value={settings.email}
                 onChange={(e) => handleChange("email", e.target.value)}
-                className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white focus:border-[#CDA020] focus:outline-none"
+                className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white focus:border-[#D4B483] focus:outline-none"
               />
             </div>
             <div>
@@ -85,7 +85,7 @@ export default function SettingsPage() {
                 type="tel"
                 value={settings.whatsapp}
                 onChange={(e) => handleChange("whatsapp", e.target.value)}
-                className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white focus:border-[#CDA020] focus:outline-none"
+                className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white focus:border-[#D4B483] focus:outline-none"
               />
             </div>
             <div>
@@ -94,10 +94,10 @@ export default function SettingsPage() {
                 value={settings.address}
                 onChange={(e) => handleChange("address", e.target.value)}
                 rows={3}
-                className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white focus:border-[#CDA020] focus:outline-none"
+                className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white focus:border-[#D4B483] focus:outline-none"
               />
             </div>
-            <Button className="bg-[#CDA020] text-black hover:bg-[#CDA020]/90" onClick={handleSave}>
+            <Button className="bg-[#D4B483] text-black hover:bg-[#D4B483]/90" onClick={handleSave}>
               <Save className="mr-2 size-4" />
               Save Changes
             </Button>
@@ -150,7 +150,7 @@ export default function SettingsPage() {
               />
             </div>
             <Button
-              className="mt-6 bg-[#CDA020] text-black hover:bg-[#CDA020]/90"
+              className="mt-6 bg-[#D4B483] text-black hover:bg-[#D4B483]/90"
               onClick={handleSave}
             >
               <Save className="mr-2 size-4" />
@@ -177,7 +177,7 @@ export default function SettingsPage() {
                   type="text"
                   value={settings.primaryColor}
                   onChange={(e) => handleChange("primaryColor", e.target.value)}
-                  className="flex-1 rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white focus:border-[#CDA020] focus:outline-none"
+                  className="flex-1 rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white focus:border-[#D4B483] focus:outline-none"
                 />
               </div>
             </div>
@@ -188,10 +188,10 @@ export default function SettingsPage() {
                 value={settings.logo}
                 onChange={(e) => handleChange("logo", e.target.value)}
                 placeholder="https://..."
-                className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white placeholder:text-white/40 focus:border-[#CDA020] focus:outline-none"
+                className="w-full rounded-md border border-white/10 bg-[#0D1117] px-4 py-2 text-white placeholder:text-white/40 focus:border-[#D4B483] focus:outline-none"
               />
             </div>
-            <Button className="bg-[#CDA020] text-black hover:bg-[#CDA020]/90" onClick={handleSave}>
+            <Button className="bg-[#D4B483] text-black hover:bg-[#D4B483]/90" onClick={handleSave}>
               <Save className="mr-2 size-4" />
               Save Changes
             </Button>

@@ -82,7 +82,7 @@ export default function DestinationsPage() {
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
@@ -117,7 +117,7 @@ export default function DestinationsPage() {
                     </p>
                     <h3 className="mt-1 text-lg leading-tight font-bold">{e.name}</h3>
                     <p className="mt-1 line-clamp-2 text-xs opacity-90">{e.lede}</p>
-                    <span className="text-brand-primary mt-3 inline-flex items-center gap-1 text-xs font-medium">
+                    <span className="text-gold mt-3 inline-flex items-center gap-1 text-xs font-medium">
                       Explore
                       <ArrowRight className="size-3" aria-hidden="true" />
                     </span>

@@ -60,8 +60,8 @@ export default function ReportsPage() {
             <AreaChart data={monthlyRevenue}>
               <defs>
                 <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#CDA020" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#CDA020" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#D4B483" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="#D4B483" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
@@ -74,7 +74,7 @@ export default function ReportsPage() {
               <Area
                 type="monotone"
                 dataKey="revenue"
-                stroke="#CDA020"
+                stroke="#D4B483"
                 strokeWidth={2}
                 fill="url(#revGrad)"
               />

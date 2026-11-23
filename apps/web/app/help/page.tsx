@@ -67,7 +67,7 @@ export default function HelpPage() {
               href={t.href}
               className="border-border bg-surface hover:border-brand-primary flex items-center gap-4 rounded-xl border p-5 transition-colors"
             >
-              <div className="bg-brand-primary/10 text-brand-primary flex size-10 items-center justify-center rounded-lg">
+              <div className="bg-brand-primary/10 text-gold flex size-10 items-center justify-center rounded-lg">
                 <t.icon className="size-5" aria-hidden="true" />
               </div>
               <div className="flex-1">
@@ -103,7 +103,7 @@ export default function HelpPage() {
               href={`https://wa.me/${site.whatsapp.replace(/[^\d]/g, "")}`}
               className="border-border bg-bg hover:border-brand-primary rounded-xl border p-6"
             >
-              <MessageCircle className="text-brand-primary size-5" aria-hidden="true" />
+              <MessageCircle className="text-gold size-5" aria-hidden="true" />
               <h3 className="mt-3 font-semibold">WhatsApp concierge</h3>
               <p className="text-muted mt-1 text-sm">Fastest · avg 4 min reply</p>
               <p className="mt-3 font-medium">{site.whatsapp}</p>
@@ -112,7 +112,7 @@ export default function HelpPage() {
               href={`tel:${site.phone.replace(/\s/g, "")}`}
               className="border-border bg-bg hover:border-brand-primary rounded-xl border p-6"
             >
-              <Phone className="text-brand-primary size-5" aria-hidden="true" />
+              <Phone className="text-gold size-5" aria-hidden="true" />
               <h3 className="mt-3 font-semibold">Call us</h3>
               <p className="text-muted mt-1 text-sm">{site.hours}</p>
               <p className="mt-3 font-medium">{site.phone}</p>
@@ -121,7 +121,7 @@ export default function HelpPage() {
               href={`mailto:${site.email}`}
               className="border-border bg-bg hover:border-brand-primary rounded-xl border p-6"
             >
-              <Mail className="text-brand-primary size-5" aria-hidden="true" />
+              <Mail className="text-gold size-5" aria-hidden="true" />
               <h3 className="mt-3 font-semibold">Email support</h3>
               <p className="text-muted mt-1 text-sm">Reply within 2 hours</p>
               <p className="mt-3 font-medium">{site.email}</p>

@@ -30,11 +30,11 @@ export default function SignUpPage() {
             <input type="checkbox" required className="mt-1" />
             <span className="text-muted">
               I agree to the{" "}
-              <Link href="/terms" className="text-brand-primary hover:underline">
+              <Link href="/terms" className="text-gold hover:underline">
                 Terms
               </Link>{" "}
               and{" "}
-              <Link href="/privacy" className="text-brand-primary hover:underline">
+              <Link href="/privacy" className="text-gold hover:underline">
                 Privacy Policy
               </Link>
               .
@@ -47,7 +47,7 @@ export default function SignUpPage() {
 
         <p className="text-muted mt-6 text-center text-sm">
           Have an account?{" "}
-          <Link href="/signin" className="text-brand-primary font-medium hover:underline">
+          <Link href="/signin" className="text-gold font-medium hover:underline">
             Sign in
           </Link>
         </p>

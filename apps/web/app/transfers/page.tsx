@@ -74,7 +74,7 @@ export default function TransfersPage() {
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
@@ -94,7 +94,7 @@ export default function TransfersPage() {
             <Card key={s.title}>
               <CardContent className="p-8">
                 <div className="flex items-start gap-4">
-                  <div className="bg-brand-primary/10 text-brand-primary flex size-12 shrink-0 items-center justify-center rounded-lg">
+                  <div className="bg-brand-primary/10 text-gold flex size-12 shrink-0 items-center justify-center rounded-lg">
                     <s.icon className="size-6" aria-hidden="true" />
                   </div>
                   <div className="flex-1">
@@ -143,7 +143,7 @@ export default function TransfersPage() {
             { icon: Check, text: "Cancel up to 12h before for free" },
           ].map((t) => (
             <div key={t.text} className="flex items-start gap-3">
-              <t.icon className="text-brand-primary mt-0.5 size-5 shrink-0" aria-hidden="true" />
+              <t.icon className="text-gold mt-0.5 size-5 shrink-0" aria-hidden="true" />
               <span className="text-sm">{t.text}</span>
             </div>
           ))}

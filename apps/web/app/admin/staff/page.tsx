@@ -111,7 +111,7 @@ export default function StaffPage() {
                 contentStyle={{ backgroundColor: "#161B22", border: "1px solid #30363d" }}
                 formatter={(v) => fmtAED(Number(v))}
               />
-              <Bar dataKey="commission" fill="#CDA020" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="commission" fill="#D4B483" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

@@ -57,18 +57,15 @@ export default async function ExperienceDetailPage({
       <section className="bg-bg">
         <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
           <nav className="text-muted text-sm" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <Link href="/experiences" className="hover:text-brand-primary">
+            <Link href="/experiences" className="hover:text-gold">
               Experiences
             </Link>
             <span className="mx-2">/</span>
-            <Link
-              href={`/experiences?category=${e.categorySlug}`}
-              className="hover:text-brand-primary"
-            >
+            <Link href={`/experiences?category=${e.categorySlug}`} className="hover:text-gold">
               {e.categorySlug.replace(/-/g, " ")}
             </Link>
           </nav>
@@ -120,7 +117,7 @@ export default async function ExperienceDetailPage({
 
             <div className="text-text/80 mt-5 flex flex-wrap items-center gap-6 text-sm">
               <span className="inline-flex items-center gap-1.5">
-                <Star className="fill-brand-primary text-brand-primary size-4" aria-hidden="true" />
+                <Star className="fill-brand-primary text-gold size-4" aria-hidden="true" />
                 <strong>4.{6 + (e.titleEn.length % 3)}</strong>
                 <span className="text-muted">({100 + (e.titleEn.length % 400)} reviews)</span>
               </span>
@@ -172,7 +169,7 @@ export default async function ExperienceDetailPage({
                           {v.includes.map((inc) => (
                             <li key={inc} className="flex items-start gap-2">
                               <Check
-                                className="text-brand-primary mt-0.5 size-4 shrink-0"
+                                className="text-gold mt-0.5 size-4 shrink-0"
                                 aria-hidden="true"
                               />
                               <span>{inc}</span>
@@ -218,9 +215,7 @@ export default async function ExperienceDetailPage({
                     </span>
                     <span className="text-sm font-semibold">9:00 am</span>
                     {i === 0 && (
-                      <span className="text-brand-primary text-xs font-medium">
-                        Early bird −10%
-                      </span>
+                      <span className="text-gold text-xs font-medium">Early bird −10%</span>
                     )}
                   </button>
                 ))}

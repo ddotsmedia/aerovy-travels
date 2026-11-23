@@ -88,7 +88,7 @@ export default function ReviewsPage() {
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
@@ -98,7 +98,7 @@ export default function ReviewsPage() {
             <div>
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">What travellers say</h1>
               <div className="mt-4 flex items-center gap-4">
-                <div className="text-brand-primary flex gap-1">
+                <div className="text-gold flex gap-1">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="size-5 fill-current" aria-hidden="true" />
                   ))}
@@ -107,7 +107,7 @@ export default function ReviewsPage() {
                 <span className="text-muted">· 5,400+ verified reviews</span>
               </div>
               <p className="text-muted mt-4 inline-flex items-center gap-2 text-sm">
-                <ShieldCheck className="text-brand-primary size-4" aria-hidden="true" />
+                <ShieldCheck className="text-gold size-4" aria-hidden="true" />
                 Verified: reviewers must complete a booking to post. No incentivized reviews, ever.
               </p>
             </div>
@@ -134,7 +134,7 @@ export default function ReviewsPage() {
             <Card key={r.name + r.date}>
               <CardContent className="flex h-full flex-col gap-3 p-6">
                 <div className="flex items-center justify-between">
-                  <div className="text-brand-primary flex gap-1">
+                  <div className="text-gold flex gap-1">
                     {Array.from({ length: r.rating }).map((_, i) => (
                       <Star key={i} className="size-4 fill-current" aria-hidden="true" />
                     ))}

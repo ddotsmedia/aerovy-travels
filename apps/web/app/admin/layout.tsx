@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import {
+  Megaphone,
+  Percent,
   LayoutDashboard,
   CalendarCheck,
   Map,
@@ -36,20 +38,22 @@ const navItems = [
   { href: "/admin/notifications", label: "Notifications", icon: Bell },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/admin/reports", label: "Reports", icon: FileText },
-  { href: "/admin/promotions", label: "Promotions", icon: Tag },
+  { href: "/admin/promotions", label: "Promo codes", icon: Tag },
+  { href: "/admin/promotions/messages", label: "Ticker & banners", icon: Megaphone },
+  { href: "/admin/deals", label: "Deals", icon: Percent },
   { href: "/admin/staff", label: "Staff", icon: UserCog },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 const adminStyles = `
-  .admin-dark { background-color: #0A0C10; color: white; }
-  .admin-sidebar { background-color: #0D1117; border-color: rgba(255,255,255,0.1); }
-  .admin-card { background-color: #161B22; border-color: rgba(255,255,255,0.1); }
-  .admin-input { background-color: #0D1117; border-color: rgba(255,255,255,0.1); color: white; }
-  .admin-input:focus { border-color: #CDA020; }
-  .admin-accent { color: #CDA020; }
+  .admin-dark { background-color: #1F1015; color: white; }
+  .admin-sidebar { background-color: #4A1420; border-color: rgba(255,255,255,0.1); }
+  .admin-card { background-color: #2B1A20; border-color: rgba(255,255,255,0.1); }
+  .admin-input { background-color: #4A1420; border-color: rgba(255,255,255,0.1); color: white; }
+  .admin-input:focus { border-color: #D4B483; }
+  .admin-accent { color: #D4B483; }
   .admin-accent-bg { background-color: rgba(205, 160, 32, 0.15); }
-  .admin-button { background-color: #CDA020; color: black; }
+  .admin-button { background-color: #D4B483; color: black; }
   .admin-button:hover { background-color: rgba(205, 160, 32, 0.9); }
   .admin-text-muted { color: rgba(255,255,255,0.6); }
   .admin-text-secondary { color: rgba(255,255,255,0.7); }
@@ -59,21 +63,12 @@ const adminStyles = `
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const notifications = useNotificationStore((s) => s.items);
   const unread = unreadCount(notifications);
 
-  useEffect(() => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("aerovy_admin_token") : null;
-    if (!token && !pathname.includes("/login")) {
-      router.push("/admin/login");
-      setIsAuthenticated(false);
-    } else if (token || pathname.includes("/login")) {
-      setIsAuthenticated(true);
-    }
-  }, [pathname, router]);
-
+  // Access control lives in middleware.ts (signed httpOnly session cookie).
+  // This layout only handles presentation.
   if (pathname.includes("/login")) {
     return (
       <>
@@ -82,10 +77,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </>
     );
   }
-
-  if (isAuthenticated === null)
-    return <div className="flex h-screen items-center justify-center">Loading...</div>;
-  if (!isAuthenticated) return null;
 
   return (
     <>
@@ -158,9 +149,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => {
-                    localStorage.removeItem("aerovy_admin_token");
-                    router.push("/admin/login");
+                  onClick={async () => {
+                    try {
+                      await fetch("/api/admin/logout", {
+                        method: "POST",
+                        credentials: "same-origin",
+                      });
+                    } finally {
+                      // Clear the legacy client-side flag from before server auth.
+                      try {
+                        localStorage.removeItem("aerovy_admin_token");
+                      } catch {
+                        // Storage may be blocked; the cookie is what matters.
+                      }
+                      router.replace("/admin/login");
+                      router.refresh();
+                    }
                   }}
                 >
                   <LogOut className="mr-2 size-4" />

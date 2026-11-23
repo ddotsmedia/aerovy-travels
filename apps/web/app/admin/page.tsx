@@ -35,7 +35,7 @@ const revenueData = [
 ];
 
 const categoryData = [
-  { name: "Desert Safari", value: 35, color: "#CDA020" },
+  { name: "Desert Safari", value: 35, color: "#D4B483" },
   { name: "Cultural Tour", value: 25, color: "#D4AF37" },
   { name: "Theme Parks", value: 20, color: "#AA8C2C" },
   { name: "Water Sports", value: 15, color: "#9B7E1F" },
@@ -135,8 +135,8 @@ export default function AdminDashboard() {
               <AreaChart data={revenueData}>
                 <defs>
                   <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#CDA020" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#CDA020" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#D4B483" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#D4B483" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
@@ -152,7 +152,7 @@ export default function AdminDashboard() {
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#CDA020"
+                  stroke="#D4B483"
                   fillOpacity={1}
                   fill="url(#colorRevenue)"
                 />

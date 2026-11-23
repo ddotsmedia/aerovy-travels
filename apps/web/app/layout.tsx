@@ -2,31 +2,35 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { cn } from "@aerovy/ui";
-import { tajawal, inter } from "@/lib/fonts";
+import { playfair, inter, plexArabic } from "@/lib/fonts";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TRPCProvider } from "@/lib/trpc/provider";
-import { AnnouncementBar } from "@/components/announcement-bar";
+import { AnnouncementTicker } from "@/components/AnnouncementTicker";
+import { JsonLd } from "@/components/JsonLd";
+import { agencyLd } from "@/lib/seo";
+import { activePromotions } from "@/lib/server/store";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { CookieBanner } from "@/components/cookie-banner";
-import { CommandPalette } from "@/components/command-palette";
-import { BackToTop } from "@/components/back-to-top";
 import { CurrencyRatesLoader } from "@/components/currency-rates-loader";
 import { LangSync } from "@/components/lang-sync";
 import { site } from "@/lib/site";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
   title: {
-    default: `${site.name} — ${site.tagline}`,
-    template: `%s · ${site.name}`,
+    default: "Luxury Holiday Packages from Abu Dhabi & Dubai | Aerovy Travels",
+    template: "%s | Aerovy Travels",
   },
+  alternates: { canonical: "/", languages: { "en-AE": "/", "ar-AE": "/" } },
   description: site.description,
   openGraph: {
     type: "website",
     siteName: site.name,
-    locale: "en_US",
+    locale: "en_AE",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image", images: ["/og-image.png"] },
@@ -42,30 +46,35 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF8F3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F0A0C" },
-  ],
+  themeColor: "#6B1E2E",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const ticker = (await activePromotions("ticker")).map(({ id, text_en, text_ar, link }) => ({
+    id,
+    text_en,
+    text_ar,
+    link,
+  }));
   return (
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          tajawal.variable,
+          playfair.variable,
           inter.variable,
-          "bg-bg text-text min-h-dvh font-sans antialiased",
+          plexArabic.variable,
+          "bg-bg text-text min-h-dvh pb-14 font-sans antialiased lg:pb-0",
         )}
       >
         <TRPCProvider>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
-            enableSystem
+            defaultTheme="light"
+            forcedTheme="light"
             disableTransitionOnChange
           >
-            <AnnouncementBar />
+            <AnnouncementTicker items={ticker} />
+            <JsonLd data={agencyLd()} />
             <div className="flex min-h-dvh flex-col">
               <SiteHeader />
               <main className="flex-1">{children}</main>
@@ -73,8 +82,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
             <WhatsAppFab />
             <CookieBanner />
-            <CommandPalette />
-            <BackToTop />
             <CurrencyRatesLoader />
             <LangSync />
           </ThemeProvider>

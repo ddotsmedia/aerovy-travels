@@ -53,7 +53,7 @@ export function ConfirmationContent({ id }: { id: string }) {
       <Card>
         <CardContent className="p-8 sm:p-10">
           <div className="flex flex-col items-center text-center">
-            <div className="bg-brand-primary/15 text-brand-primary flex size-16 items-center justify-center rounded-full">
+            <div className="bg-brand-primary/15 text-gold flex size-16 items-center justify-center rounded-full">
               <CheckCircle2 className="size-8" aria-hidden="true" />
             </div>
             <h1 className="mt-4 text-3xl font-bold tracking-tight">You&rsquo;re booked.</h1>
@@ -107,7 +107,7 @@ export function ConfirmationContent({ id }: { id: string }) {
                     <div className="flex-1">
                       <Link
                         href={`/experiences/${it.slug}`}
-                        className="hover:text-brand-primary text-base font-semibold"
+                        className="hover:text-gold text-base font-semibold"
                       >
                         {it.title}
                       </Link>
@@ -135,7 +135,7 @@ export function ConfirmationContent({ id }: { id: string }) {
               <dd>{fmtAED(order.subtotalAED)}</dd>
             </div>
             {(order.discountAED ?? 0) > 0 && (
-              <div className="text-brand-primary flex justify-between">
+              <div className="text-gold flex justify-between">
                 <dt>Promo {order.promoCode ? `(${order.promoCode})` : ""}</dt>
                 <dd>−{fmtAED(order.discountAED ?? 0)}</dd>
               </div>
@@ -182,7 +182,7 @@ function Stat({
 }) {
   return (
     <div className="text-center">
-      <Icon className="text-brand-primary mx-auto size-5" aria-hidden={true} />
+      <Icon className="text-gold mx-auto size-5" aria-hidden={true} />
       <p className="text-muted mt-2 text-xs tracking-wide uppercase">{label}</p>
       <p className="mt-1 text-base font-semibold">{value}</p>
     </div>

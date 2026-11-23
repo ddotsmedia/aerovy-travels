@@ -53,13 +53,13 @@ export default function InsurancePage() {
       <section className="border-border bg-surface border-b">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
             <span className="text-text">Insurance</span>
           </nav>
-          <div className="text-brand-primary flex items-center gap-2">
+          <div className="text-gold flex items-center gap-2">
             <Shield className="size-4" aria-hidden="true" />
             <span className="text-xs font-medium tracking-wide uppercase">Travel insurance</span>
           </div>
@@ -95,10 +95,7 @@ export default function InsurancePage() {
                 <ul className="mt-6 space-y-2 text-sm">
                   {p.cover.map((c) => (
                     <li key={c} className="flex items-start gap-2">
-                      <Check
-                        className="text-brand-primary mt-0.5 size-4 shrink-0"
-                        aria-hidden="true"
-                      />
+                      <Check className="text-gold mt-0.5 size-4 shrink-0" aria-hidden="true" />
                       {c}
                     </li>
                   ))}
@@ -119,7 +116,7 @@ export default function InsurancePage() {
             { icon: FileText, t: "Visa-ready certificate", d: "Instant PDF for your embassy." },
           ].map((p) => (
             <div key={p.t} className="border-border bg-surface rounded-xl border p-5">
-              <p.icon className="text-brand-primary size-5" aria-hidden="true" />
+              <p.icon className="text-gold size-5" aria-hidden="true" />
               <h3 className="mt-3 font-semibold">{p.t}</h3>
               <p className="text-muted mt-1 text-sm">{p.d}</p>
             </div>

@@ -37,11 +37,11 @@ export default async function HotelDetail({ params }: { params: Promise<{ slug: 
       <section className="bg-bg">
         <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
           <nav className="text-muted text-sm">
-            <Link href="/" className="hover:text-brand-primary">
+            <Link href="/" className="hover:text-gold">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <Link href="/hotels" className="hover:text-brand-primary">
+            <Link href="/hotels" className="hover:text-gold">
               Hotels
             </Link>
             <span className="mx-2">/</span>
@@ -64,7 +64,7 @@ export default async function HotelDetail({ params }: { params: Promise<{ slug: 
       <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
           <div>
-            <div className="text-brand-primary flex gap-1">
+            <div className="text-gold flex gap-1">
               {Array.from({ length: hotel.stars }).map((_, i) => (
                 <Star key={i} className="size-4 fill-current" aria-hidden="true" />
               ))}
@@ -82,10 +82,7 @@ export default async function HotelDetail({ params }: { params: Promise<{ slug: 
                   key={h}
                   className="border-border bg-surface flex items-center gap-3 rounded-lg border px-4 py-3"
                 >
-                  <Star
-                    className="fill-brand-primary text-brand-primary size-4"
-                    aria-hidden="true"
-                  />
+                  <Star className="fill-brand-primary text-gold size-4" aria-hidden="true" />
                   <span className="text-sm font-medium">{h}</span>
                 </div>
               ))}
@@ -99,7 +96,7 @@ export default async function HotelDetail({ params }: { params: Promise<{ slug: 
                     key={a.label}
                     className="border-border flex items-center gap-3 rounded-lg border p-4"
                   >
-                    <a.icon className="text-brand-primary size-5" aria-hidden="true" />
+                    <a.icon className="text-gold size-5" aria-hidden="true" />
                     <span className="text-sm">{a.label}</span>
                   </div>
                 ))}
