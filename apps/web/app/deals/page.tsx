@@ -1,102 +1,82 @@
-import type { Metadata } from "next";
-import { DealCountdown } from "@/components/deals/deal-countdown";
+import Link from "next/link";
+import { DealCard } from "@/components/deals/deal-card";
+import { DealsCarousel } from "@/components/deals/deals-carousel";
+import { PageHero } from "@/components/page-hero";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { activeDeals } from "@/lib/server/store";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Flash Deals & Offers · Aerovy Travels",
+export const metadata = pageMeta({
+  title: "Holiday, Flight & Visa Deals from the UAE | Aerovy Travels",
   description:
-    "Limited-time travel deals and flash sales. Up to 30% off flights, hotels, experiences, and packages.",
-};
+    "Limited-time travel deals from Abu Dhabi and Dubai: holiday packages, flight offers and visa services. Book online or on WhatsApp.",
+  path: "/deals",
+});
 
-export default function DealsPage() {
-  const deals = [
-    { id: 1, title: "Dubai City Tour", original: 450, discount: 20, expiry: "72h" },
-    { id: 2, title: "Desert Safari & BBQ", original: 350, discount: 25, expiry: "48h" },
-    { id: 3, title: "Abu Dhabi Hotel Package", original: 890, discount: 15, expiry: "96h" },
-    { id: 4, title: "Yacht Cruise", original: 600, discount: 30, expiry: "24h" },
-    { id: 5, title: "Theme Parks Pass", original: 280, discount: 20, expiry: "72h" },
-    { id: 6, title: "Helicopter Tour", original: 1200, discount: 15, expiry: "48h" },
-  ];
+const tabs = [
+  { key: "package", label: "Holiday Packages" },
+  { key: "flight", label: "Flight Deals" },
+  { key: "visa", label: "Visa Offers" },
+] as const;
 
-  const getDiscountedPrice = (original: number, discount: number) => {
-    return Math.round(original * (1 - discount / 100));
-  };
+export default async function DealsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  const { tab } = await searchParams;
+  const current = tabs.find((t) => t.key === tab)?.key ?? "package";
+  const deals = await activeDeals(current);
+  const featured = (await activeDeals("package")).slice(0, 6);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-red-50 to-white">
-      {/* Hero */}
-      <section className="px-4 py-16 text-center md:py-24">
-        <h1 className="mb-4 text-4xl font-bold text-gray-900 md:text-5xl">Flash Deals</h1>
-        <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-600">
-          Limited-time offers up to 30% off. Deals refresh every 24 hours.
-        </p>
-
-        {/* Countdown Timer */}
-        <div className="mb-8 inline-flex items-center gap-2 rounded-full bg-red-100 px-4 py-2 font-semibold text-red-700">
-          <span className="animate-pulse">●</span>
-          <DealCountdown hours={24} label="Deals refresh in:" />
+    <>
+      <PageHero
+        title="Travel Deals from Abu Dhabi & Dubai"
+        sub="Limited-time offers on holidays, flights and visas. Expired deals disappear automatically."
+      />
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Deals", path: "/deals" },
+        ]}
+      />
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <div role="tablist" aria-label="Deal types" className="mb-8 flex flex-wrap gap-2">
+          {tabs.map((t) => (
+            <Link
+              key={t.key}
+              role="tab"
+              aria-selected={current === t.key}
+              href={`/deals?tab=${t.key}`}
+              className={`btn-lux inline-flex min-h-11 items-center rounded-full border px-5 text-xs font-semibold ${
+                current === t.key
+                  ? "bg-burgundy border-burgundy text-white"
+                  : "border-burgundy text-burgundy hover:bg-burgundy/5"
+              }`}
+            >
+              {t.label}
+            </Link>
+          ))}
         </div>
-
-        {/* Newsletter Signup */}
-        <div className="mx-auto mb-8 max-w-md">
-          <div className="flex gap-2">
-            <input
-              type="email"
-              placeholder="Get deals via email"
-              className="flex-1 rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-red-500 focus:outline-none"
-            />
-            <button className="rounded-lg bg-red-600 px-4 py-2 font-medium text-white transition-colors hover:bg-red-700">
-              Subscribe
-            </button>
+        {deals.length === 0 ? (
+          <p className="text-ink/70 py-12 text-center">
+            No active offers here right now. Message us on WhatsApp for the latest prices.
+          </p>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {deals.map((d, i) => (
+              <DealCard key={d.id} deal={{ ...d }} priority={i < 3} />
+            ))}
           </div>
-        </div>
+        )}
+        {current !== "package" && featured.length > 0 && (
+          <div className="mt-16">
+            <h2 className="text-burgundy mb-4 text-2xl font-semibold">Holiday package deals</h2>
+            <DealsCarousel deals={featured.map((d) => ({ ...d }))} />
+          </div>
+        )}
       </section>
-
-      {/* Deals Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-16">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {deals.map((deal) => {
-            const discounted = getDiscountedPrice(deal.original, deal.discount);
-            return (
-              <div
-                key={deal.id}
-                className="overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg"
-              >
-                {/* Discount Badge */}
-                <div className="relative flex h-48 items-center justify-center bg-gradient-to-br from-amber-200 to-orange-200">
-                  <div className="absolute top-4 right-4 rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">
-                    -{deal.discount}%
-                  </div>
-                  <span className="text-4xl font-bold text-gray-700 opacity-50">{deal.id}</span>
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="mb-2 text-lg font-bold text-gray-900">{deal.title}</h3>
-
-                  {/* Pricing */}
-                  <div className="mb-4">
-                    <div className="mb-2 flex items-baseline gap-2">
-                      <span className="text-2xl font-bold text-gray-900">AED {discounted}</span>
-                      <span className="text-sm text-gray-500 line-through">
-                        AED {deal.original}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Expiry */}
-                  <div className="mb-4 text-sm font-semibold text-orange-600">
-                    <DealCountdown hours={parseInt(deal.expiry)} />
-                  </div>
-
-                  <button className="w-full rounded bg-amber-600 px-4 py-2 font-medium text-white transition-colors hover:bg-amber-700">
-                    Claim Deal
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-    </main>
+    </>
   );
 }

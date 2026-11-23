@@ -1,55 +1,64 @@
 "use client";
 
-import { Card, CardContent, Button } from "@aerovy/ui";
-import { Plus, Edit2 } from "lucide-react";
-import { fmtAED } from "@/lib/site";
+import { AdminCrud } from "@/components/admin/crud";
+import { regions, destinations } from "@/lib/travel-data";
 
-const mockPackages = [
-  { id: 1, name: "Classic Dubai", duration: "3 days", price: 2499, bookings: 147 },
-  { id: 2, name: "Desert Paradise", duration: "4 days", price: 3299, bookings: 203 },
-  { id: 3, name: "Coastal Escape", duration: "5 days", price: 4499, bookings: 89 },
-  { id: 4, name: "Ultimate Abu Dhabi", duration: "7 days", price: 6999, bookings: 156 },
-];
-
-export default function PackagesPage() {
+export default function AdminPackages() {
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-white">Packages</h1>
-          <p className="mt-1 text-sm text-white/60">Curated travel packages</p>
-        </div>
-        <Button className="bg-[#CDA020] text-black hover:bg-[#CDA020]/90">
-          <Plus className="mr-2 size-4" />
-          Add Package
-        </Button>
-      </div>
-
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
-        {mockPackages.map((pkg) => (
-          <Card key={pkg.id} className="overflow-hidden border border-white/10 bg-[#161B22]">
-            <div className="h-40 bg-gradient-to-br from-[#CDA020]/20 to-[#CDA020]/5" />
-            <CardContent className="p-6">
-              <h3 className="text-lg font-semibold text-white">{pkg.name}</h3>
-              <p className="mt-2 text-sm text-white/60">{pkg.duration}</p>
-              <div className="mt-4 flex items-center justify-between">
-                <div>
-                  <p className="text-xs text-white/60">Price</p>
-                  <p className="text-2xl font-bold text-[#CDA020]">{fmtAED(pkg.price)}</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-xs text-white/60">Bookings</p>
-                  <p className="text-2xl font-bold text-white">{pkg.bookings}</p>
-                </div>
-              </div>
-              <Button variant="outline" size="sm" className="mt-4 w-full">
-                <Edit2 className="mr-2 size-4" />
-                Edit
-              </Button>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </div>
+    <AdminCrud
+      collection="packages"
+      title="Holiday packages"
+      sampleBadge
+      blank={{
+        title: "",
+        slug: "",
+        region: regions[0]!.slug,
+        destination: destinations[0]!.slug,
+        nights: 5,
+        priceFrom: 0,
+        images: [],
+        highlights: [],
+        itinerary: [],
+        inclusions: [],
+        exclusions: [],
+        hotels: [],
+        terms: "",
+        featured: false,
+        status: "draft",
+      }}
+      columns={[
+        { key: "title", label: "Title" },
+        { key: "destination", label: "Destination" },
+        { key: "nights", label: "Nights" },
+        { key: "priceFrom", label: "From (AED)" },
+        { key: "status", label: "Status" },
+      ]}
+      fields={[
+        { key: "title", label: "Title", type: "text" },
+        { key: "slug", label: "Slug (lowercase-with-dashes)", type: "text" },
+        { key: "region", label: "Region", type: "select", options: regions.map((r) => r.slug) },
+        {
+          key: "destination",
+          label: "Destination",
+          type: "select",
+          options: destinations.map((d) => d.slug),
+        },
+        { key: "nights", label: "Nights", type: "number" },
+        { key: "priceFrom", label: "Price from (AED per person)", type: "number" },
+        { key: "images", label: "Image URLs (one per line)", type: "lines" },
+        { key: "highlights", label: "Highlights (one per line)", type: "lines" },
+        {
+          key: "itinerary",
+          label: "Itinerary (one day per line: Title | Description)",
+          type: "itinerary",
+        },
+        { key: "inclusions", label: "Inclusions (one per line)", type: "lines" },
+        { key: "exclusions", label: "Exclusions (one per line)", type: "lines" },
+        { key: "hotels", label: "Hotel options (Tier | Hotel name)", type: "hotels" },
+        { key: "terms", label: "Terms", type: "textarea" },
+        { key: "featured", label: "Featured", type: "checkbox" },
+        { key: "status", label: "Status", type: "select", options: ["published", "draft"] },
+      ]}
+    />
   );
 }
