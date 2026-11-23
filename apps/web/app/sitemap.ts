@@ -1,127 +1,44 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
+import { destinations, regions } from "@/lib/travel-data";
+import { activeDeals, publishedPackages } from "@/lib/server/store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+export const dynamic = "force-dynamic";
 
-  // Static routes
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/flights`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/hotels`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/experiences`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/cruises`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/packages`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/deals`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/visa`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/rewards`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/corporate`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/gift-cards`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/faq`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/destinations`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/help`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
+const BLOG = [
+  "liwa-overnight-safari",
+  "louvre-curator-picks",
+  "grand-mosque-etiquette",
+  "yas-island-family-itinerary",
+  "corniche-sunset-walk",
+];
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date();
+  const e = (path: string, priority = 0.6): MetadataRoute.Sitemap[number] => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority,
+    alternates: { languages: { "en-AE": `${SITE_URL}${path}`, "ar-AE": `${SITE_URL}${path}` } },
+  });
+  const [pkgs, deals] = await Promise.all([publishedPackages(), activeDeals()]);
+  return [
+    e("", 1),
+    e("/holidays", 0.9),
+    e("/deals", 0.9),
+    e("/visa", 0.8),
+    e("/flights", 0.7),
+    e("/about", 0.5),
+    e("/contact", 0.6),
+    e("/blog", 0.5),
+    e("/insurance", 0.4),
+    e("/corporate", 0.4),
+    e("/faq", 0.4),
+    ...regions.map((r) => e(`/holidays/${r.slug}`, 0.8)),
+    ...destinations.map((d) => e(`/holidays/${d.region}/${d.slug}`, 0.8)),
+    ...pkgs.map((p) => e(`/packages/${p.slug}`, 0.8)),
+    ...deals.map((d) => e(`/deals/${d.id}`, 0.6)),
+    ...BLOG.map((s) => e(`/blog/${s}`, 0.4)),
   ];
-
-  // Experience slugs — can extend with dynamic data from CMS/DB later
-  const experienceSlugs: MetadataRoute.Sitemap = [
-    "desert-safari",
-    "ferrari-experience",
-    "yacht-cruise",
-    "cultural-tour",
-    "theme-park",
-  ].map((slug) => ({
-    url: `${baseUrl}/experiences/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-
-  return [...staticRoutes, ...experienceSlugs];
 }
