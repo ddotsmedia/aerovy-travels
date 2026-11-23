@@ -95,10 +95,10 @@ export async function POST(req: Request, { params }: Ctx) {
       { status: 400 },
     );
   }
-  const row = { ...parsed.data, id: parsed.data.id || newId() } as { id: string } & Record<
-    string,
-    unknown
-  >;
+  // Saving in admin reviews a seeded sample, so it stops being a sample.
+  const row = { ...parsed.data, sample: false, id: parsed.data.id || newId() } as {
+    id: string;
+  } & Record<string, unknown>;
   await mutate(collection as Editable, (rows) => {
     const list = rows as unknown as ({ id: string } & Record<string, unknown>)[];
     const i = list.findIndex((r) => r.id === row.id);

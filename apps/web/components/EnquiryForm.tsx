@@ -5,6 +5,7 @@ import { CheckCircle2, MessageCircle } from "lucide-react";
 import { waLink } from "@/lib/whatsapp";
 import { trackLead } from "./whatsapp-button";
 import { L } from "@/lib/use-lang";
+import { hasWhatsapp } from "@/lib/site-config";
 
 type Props = {
   source: string; // e.g. "package:georgia-holiday-package"
@@ -86,16 +87,18 @@ export function EnquiryForm({
             ar="سيتواصل معك مستشار السفر قريباً."
           />
         </p>
-        <a
-          href={waLink(summary)}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => trackLead("thankyou_whatsapp", source)}
-          className="btn-lux mt-4 inline-flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-6 text-xs font-semibold text-white"
-        >
-          <MessageCircle className="size-4" aria-hidden="true" />
-          <L en="Continue on WhatsApp" ar="تابع عبر واتساب" />
-        </a>
+        {hasWhatsapp && (
+          <a
+            href={waLink(summary)}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackLead("thankyou_whatsapp", source)}
+            className="btn-lux mt-4 inline-flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-6 text-xs font-semibold text-white"
+          >
+            <MessageCircle className="size-4" aria-hidden="true" />
+            <L en="Continue on WhatsApp" ar="تابع عبر واتساب" />
+          </a>
+        )}
       </div>
     );
   }

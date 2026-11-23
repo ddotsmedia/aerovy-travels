@@ -10,7 +10,7 @@ import {
   Youtube,
   Music2,
 } from "lucide-react";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, hasPhone, hasWhatsapp } from "@/lib/site-config";
 import { waLink } from "@/lib/whatsapp";
 import { L } from "@/lib/use-lang";
 
@@ -96,24 +96,28 @@ export function SiteFooter() {
             </h3>
             <hr className="divider-champagne my-3" />
             <ul className="space-y-3 text-sm">
-              <li>
-                <a
-                  href={`tel:${siteConfig.phone}`}
-                  className="hover:text-champagne flex items-center gap-2"
-                >
-                  <Phone className="size-4" aria-hidden="true" /> {siteConfig.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={waLink("Hi Aerovy, I'd like some help planning a holiday.")}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-champagne flex items-center gap-2"
-                >
-                  <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
-                </a>
-              </li>
+              {hasPhone && (
+                <li>
+                  <a
+                    href={`tel:${siteConfig.phone}`}
+                    className="hover:text-champagne flex items-center gap-2"
+                  >
+                    <Phone className="size-4" aria-hidden="true" /> {siteConfig.phone}
+                  </a>
+                </li>
+              )}
+              {hasWhatsapp && (
+                <li>
+                  <a
+                    href={waLink("Hi Aerovy, I'd like some help planning a holiday.")}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-champagne flex items-center gap-2"
+                  >
+                    <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}

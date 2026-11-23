@@ -48,6 +48,10 @@ jobs:
             NEXT_PUBLIC_OFFICE_ADDRESS=${{ secrets.NEXT_PUBLIC_OFFICE_ADDRESS }}
             NEXT_PUBLIC_TRADE_LICENCE=${{ secrets.NEXT_PUBLIC_TRADE_LICENCE }}
             NEXT_PUBLIC_MAP_URL=${{ secrets.NEXT_PUBLIC_MAP_URL }}
+            NEXT_PUBLIC_STAT_TRAVELLERS=${{ secrets.NEXT_PUBLIC_STAT_TRAVELLERS }}
+            NEXT_PUBLIC_STAT_DESTINATIONS=${{ secrets.NEXT_PUBLIC_STAT_DESTINATIONS }}
+            NEXT_PUBLIC_STAT_YEARS=${{ secrets.NEXT_PUBLIC_STAT_YEARS }}
+            NEXT_PUBLIC_STAT_SUPPORT=${{ secrets.NEXT_PUBLIC_STAT_SUPPORT }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

@@ -343,11 +343,11 @@ export async function getPackage(slug: string) {
 }
 export async function activeDeals(type?: Deal["type"]) {
   return (await getAll("deals")).filter(
-    (d) => d.active && inDate("", d.validUntil) && (!type || d.type === type),
+    (d) => d.active && !d.sample && inDate("", d.validUntil) && (!type || d.type === type),
   );
 }
 export async function activePromotions(kind: Promotion["kind"]) {
   return (await getAll("promotions"))
-    .filter((p) => p.kind === kind && p.active && inDate(p.startsAt, p.endsAt))
+    .filter((p) => p.kind === kind && p.active && !p.sample && inDate(p.startsAt, p.endsAt))
     .sort((a, b) => a.order - b.order);
 }

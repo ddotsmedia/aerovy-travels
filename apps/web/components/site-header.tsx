@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, MessageCircle, Phone, X, FileText } from "lucide-react";
 import { regions, destinationsByRegion } from "@/lib/travel-data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, hasPhone, hasWhatsapp } from "@/lib/site-config";
 import { waLink } from "@/lib/whatsapp";
 import { CurrencySelector } from "./currency-selector";
 import { LangToggle } from "./lang-toggle";
@@ -232,27 +232,31 @@ export function SiteHeader() {
       )}
 
       {/* Sticky mobile action bar */}
-      <div className="text-ink fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-[#e9dfcf] bg-white shadow-[0_-4px_16px_rgba(0,0,0,.08)] lg:hidden">
-        <a
-          href={`tel:${siteConfig.phone}`}
-          className="flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium"
-        >
-          <Phone className="size-5" aria-hidden="true" />
-          <L en="Call" ar="اتصل" />
-        </a>
-        <a
-          href={waLink(HELP_MSG)}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => trackLead("mobile_bar_whatsapp", pathname)}
-          className="flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium"
-        >
-          <MessageCircle className="size-5 text-[#128C7E]" aria-hidden="true" />
-          WhatsApp
-        </a>
+      <div className="text-ink fixed inset-x-0 bottom-0 z-40 flex border-t border-[#e9dfcf] bg-white shadow-[0_-4px_16px_rgba(0,0,0,.08)] lg:hidden">
+        {hasPhone && (
+          <a
+            href={`tel:${siteConfig.phone}`}
+            className="flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium"
+          >
+            <Phone className="size-5" aria-hidden="true" />
+            <L en="Call" ar="اتصل" />
+          </a>
+        )}
+        {hasWhatsapp && (
+          <a
+            href={waLink(HELP_MSG)}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackLead("mobile_bar_whatsapp", pathname)}
+            className="flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium"
+          >
+            <MessageCircle className="size-5 text-[#128C7E]" aria-hidden="true" />
+            WhatsApp
+          </a>
+        )}
         <Link
           href="/contact?type=quote#enquiry"
-          className="bg-champagne flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold"
+          className="bg-champagne flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold"
         >
           <FileText className="size-5" aria-hidden="true" />
           <L en="Quote" ar="عرض سعر" />

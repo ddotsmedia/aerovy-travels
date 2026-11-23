@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "./site-config";
+import { siteConfig, hasPhone } from "./site-config";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://aerovy.ae";
 export const abs = (p: string) => `${SITE_URL}${p}`;
@@ -42,7 +42,7 @@ export const agencyLd = () => ({
   url: SITE_URL,
   logo: abs("/brand/logo.png"),
   image: abs("/og-image.png"),
-  telephone: siteConfig.phone,
+  ...(hasPhone ? { telephone: siteConfig.phone } : {}),
   email: siteConfig.email,
   address: { "@type": "PostalAddress", streetAddress: siteConfig.address, addressCountry: "AE" },
   areaServed: "AE",

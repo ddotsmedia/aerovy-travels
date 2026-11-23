@@ -18,12 +18,16 @@ export function TrustStrip({ className = "" }: { className?: string }) {
       en: "Secure online payment (Telr)",
       ar: "دفع آمن عبر Telr",
     },
-    {
+    siteConfig.stats.support && {
       Icon: Headset,
       en: `${siteConfig.stats.support} customer support`,
       ar: `دعم العملاء ${siteConfig.stats.support}`,
     },
-    { Icon: ShieldCheck, en: "Trusted by UAE travellers", ar: "موثوق من مسافري الإمارات" },
+    siteConfig.stats.travellers && {
+      Icon: ShieldCheck,
+      en: "Trusted by UAE travellers",
+      ar: "موثوق من مسافري الإمارات",
+    },
   ].filter(Boolean) as { Icon: typeof ShieldCheck; en: string; ar: string }[];
   return (
     <ul

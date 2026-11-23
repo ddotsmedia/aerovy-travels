@@ -162,7 +162,7 @@ export function AdminCrud({
                     {c.render ? c.render(r) : String(r[c.key] ?? "")}
                     {i === 0 && sampleBadge && r.sample ? (
                       <span className="admin-accent-bg admin-accent ms-2 rounded px-2 py-0.5 text-[10px] uppercase">
-                        sample - edit in admin
+                        sample - hidden from public (deals/ticker) until saved
                       </span>
                     ) : null}
                   </td>

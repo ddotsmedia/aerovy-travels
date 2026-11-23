@@ -34,7 +34,6 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
     return () => clearInterval(id);
   }, [paused, slides.length]);
 
-  const cur = slides[i]!;
   return (
     <section
       className="bg-burgundy-dark relative -mt-[76px] h-[640px] overflow-hidden text-white md:h-[720px]"
@@ -83,28 +82,44 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       </div>
 
       <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-4 pt-[76px] pb-24 sm:px-6 lg:px-8">
-        <div key={i} className="max-w-2xl">
-          <p className="text-champagne text-xs font-semibold tracking-[0.3em] uppercase">
-            {lang === "ar" ? "عطلات فاخرة من الإمارات" : "Luxury holidays from the UAE"}
-          </p>
-          <h1 className="shimmer-text mt-4 text-4xl leading-tight font-bold sm:text-5xl lg:text-6xl">
-            {lang === "ar" ? cur.titleAr : cur.title}
-          </h1>
-          <p className="mt-4 text-lg text-white/90">{lang === "ar" ? cur.offerAr : cur.offer}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href={cur.href}
-              className="btn-lux bg-champagne text-ink hover:bg-brand-accent shimmer-btn inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold"
-            >
-              {lang === "ar" ? "عرض الباقات" : "View Packages"}
-            </Link>
-            <WhatsAppCta
-              light
-              name={cur.title}
-              path={cur.href}
-              label={lang === "ar" ? "استفسر عبر واتساب" : "Enquire on WhatsApp"}
-            />
-          </div>
+        {/* All slide texts stay mounted (crossfade) so the LCP element is never removed. */}
+        <div className="grid max-w-2xl">
+          {slides.map((sl, idx) => {
+            const H = idx === 0 ? "h1" : "h2";
+            const active = idx === i;
+            return (
+              <div
+                key={sl.slug}
+                inert={!active}
+                aria-hidden={!active}
+                className={`col-start-1 row-start-1 transition-opacity duration-700 ${active ? "opacity-100" : "pointer-events-none opacity-0"}`}
+              >
+                <p className="text-champagne text-xs font-semibold tracking-[0.3em] uppercase">
+                  {lang === "ar" ? "عطلات فاخرة من الإمارات" : "Luxury holidays from the UAE"}
+                </p>
+                <H className="shimmer-text mt-4 text-4xl leading-tight font-bold sm:text-5xl lg:text-6xl">
+                  {lang === "ar" ? sl.titleAr : sl.title}
+                </H>
+                <p className="mt-4 text-lg text-white/90">
+                  {lang === "ar" ? sl.offerAr : sl.offer}
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href={sl.href}
+                    className="btn-lux bg-champagne text-ink hover:bg-brand-accent shimmer-btn inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold"
+                  >
+                    {lang === "ar" ? "عرض الباقات" : "View Packages"}
+                  </Link>
+                  <WhatsAppCta
+                    light
+                    name={sl.title}
+                    path={sl.href}
+                    label={lang === "ar" ? "استفسر عبر واتساب" : "Enquire on WhatsApp"}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
         <div
           className="absolute start-4 bottom-28 flex gap-1 sm:start-6 lg:start-8"

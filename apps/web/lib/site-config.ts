@@ -1,3 +1,5 @@
+export const waDigits = (n: string) => n.replace(/\D/g, "");
+
 // Single source for contact details. Override via NEXT_PUBLIC_* env vars.
 export const siteConfig = {
   name: "Aerovy Travels",
@@ -9,7 +11,16 @@ export const siteConfig = {
   licence: process.env.NEXT_PUBLIC_TRADE_LICENCE || "",
   mapUrl: process.env.NEXT_PUBLIC_MAP_URL || "",
   social: { instagram: "", facebook: "", tiktok: "", youtube: "" },
-  stats: { travellers: "5,000+", destinations: "40+", years: "5+", support: "24/7" },
+  // Hidden on the public site until set (e.g. NEXT_PUBLIC_STAT_TRAVELLERS="5,000+").
+  stats: {
+    travellers: process.env.NEXT_PUBLIC_STAT_TRAVELLERS || "",
+    destinations: process.env.NEXT_PUBLIC_STAT_DESTINATIONS || "",
+    years: process.env.NEXT_PUBLIC_STAT_YEARS || "",
+    support: process.env.NEXT_PUBLIC_STAT_SUPPORT || "",
+  },
 };
 
-export const waDigits = (n: string) => n.replace(/\D/g, "");
+// Placeholder numbers are hidden on the public site until real values are set.
+const PLACEHOLDER = "971500000000";
+export const hasWhatsapp = waDigits(siteConfig.whatsapp) !== PLACEHOLDER;
+export const hasPhone = waDigits(siteConfig.phone) !== PLACEHOLDER;

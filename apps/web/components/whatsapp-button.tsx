@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { MessageCircle } from "lucide-react";
 import { waLink, waContextMessage } from "@/lib/whatsapp";
+import { hasWhatsapp } from "@/lib/site-config";
 
 // Records a lead event (best effort) when a WhatsApp link is clicked.
 export function trackLead(event: string, page: string) {
@@ -33,6 +34,7 @@ export function TrackedWhatsApp({
   "aria-label"?: string;
 }) {
   const path = usePathname();
+  if (!hasWhatsapp) return null;
   return (
     <a
       href={waLink(message)}

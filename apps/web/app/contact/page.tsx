@@ -3,7 +3,7 @@ import { PageHero } from "@/components/page-hero";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { WhatsAppCta } from "@/components/whatsapp-button";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, hasPhone } from "@/lib/site-config";
 import { site } from "@/lib/site";
 import { getDestination } from "@/lib/travel-data";
 import { pageMeta } from "@/lib/seo";
@@ -42,12 +42,14 @@ export default async function ContactPage({
               <MapPin className="text-gold mt-1 size-5" aria-hidden="true" />
               <span>{siteConfig.address}</span>
             </li>
-            <li className="flex gap-3">
-              <Phone className="text-gold mt-1 size-5" aria-hidden="true" />
-              <a href={`tel:${siteConfig.phone}`} className="hover:underline">
-                {siteConfig.phone}
-              </a>
-            </li>
+            {hasPhone && (
+              <li className="flex gap-3">
+                <Phone className="text-gold mt-1 size-5" aria-hidden="true" />
+                <a href={`tel:${siteConfig.phone}`} className="hover:underline">
+                  {siteConfig.phone}
+                </a>
+              </li>
+            )}
             <li className="flex gap-3">
               <Mail className="text-gold mt-1 size-5" aria-hidden="true" />
               <a href={`mailto:${siteConfig.email}`} className="hover:underline">

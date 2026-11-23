@@ -165,25 +165,29 @@ export default async function HomePage() {
               />
             }
           />
-          <dl className="grid grid-cols-2 gap-6 text-center lg:grid-cols-4">
-            {(
-              [
-                ["travellers", "Happy travellers", "مسافر سعيد"],
-                ["destinations", "Destinations", "وجهة"],
-                ["years", "Years of experience", "سنوات خبرة"],
-                ["support", "Support", "دعم"],
-              ] as const
-            ).map(([k, en, ar]) => (
-              <div key={k} className="rounded-2xl border border-white/15 p-6">
-                <dd className="font-display text-champagne text-4xl font-bold">
-                  <Counter value={siteConfig.stats[k]} />
-                </dd>
-                <dt className="mt-1 text-sm text-white/80">
-                  <L en={en} ar={ar} />
-                </dt>
-              </div>
-            ))}
-          </dl>
+          {Object.values(siteConfig.stats).some(Boolean) && (
+            <dl className="grid grid-cols-2 gap-6 text-center lg:grid-cols-4">
+              {(
+                [
+                  ["travellers", "Happy travellers", "مسافر سعيد"],
+                  ["destinations", "Destinations", "وجهة"],
+                  ["years", "Years of experience", "سنوات خبرة"],
+                  ["support", "Support", "دعم"],
+                ] as const
+              )
+                .filter(([k]) => siteConfig.stats[k])
+                .map(([k, en, ar]) => (
+                  <div key={k} className="rounded-2xl border border-white/15 p-6">
+                    <dd className="font-display text-champagne text-4xl font-bold">
+                      <Counter value={siteConfig.stats[k]} />
+                    </dd>
+                    <dt className="mt-1 text-sm text-white/80">
+                      <L en={en} ar={ar} />
+                    </dt>
+                  </div>
+                ))}
+            </dl>
+          )}
         </div>
       </section>
 
