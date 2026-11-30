@@ -90,8 +90,9 @@ jobs:
             mkdir -p /opt/aerovy
             cd /opt/aerovy
 
+            AEROVY_DOCKER_CONFIG=$(mktemp -d)
             if [ -n "$GHCR_TOKEN" ]; then
-              echo "$GHCR_TOKEN" | docker login ghcr.io -u ddotsmedia --password-stdin
+              echo "$GHCR_TOKEN" | DOCKER_CONFIG=$AEROVY_DOCKER_CONFIG docker login ghcr.io -u ddotsmedia --password-stdin
             fi
 
             for v in ADMIN_EMAIL ADMIN_PASSWORD_HASH SESSION_SECRET; do
@@ -100,7 +101,8 @@ jobs:
               fi
             done
 
-            docker pull ghcr.io/ddotsmedia/aerovy-travels/web:latest
+            DOCKER_CONFIG=$AEROVY_DOCKER_CONFIG docker pull ghcr.io/ddotsmedia/aerovy-travels/web:latest
+            rm -rf "$AEROVY_DOCKER_CONFIG"
 
             docker stop aerovy-web || true
             docker rm aerovy-web || true
