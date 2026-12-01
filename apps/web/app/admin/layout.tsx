@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Megaphone,
   Percent,
@@ -92,7 +93,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         >
           <div className="admin-border flex h-full flex-col border-r">
             <div className="admin-border border-b px-6 py-4">
-              <h1 className="admin-accent text-lg font-bold">Aerovy Admin</h1>
+              <Image
+                src="/brand/aerovy-logo-white.svg"
+                alt="Aerovy Travels"
+                width={70}
+                height={50}
+                className="h-12 w-auto"
+              />
+              <span className="sr-only">Aerovy Admin</span>
             </div>
             <nav className="flex-1 space-y-1 p-4">
               {navItems.map((item) => {

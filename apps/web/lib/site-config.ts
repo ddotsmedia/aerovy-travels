@@ -3,7 +3,7 @@ export const waDigits = (n: string) => n.replace(/\D/g, "");
 // Single source for contact details. Override via NEXT_PUBLIC_* env vars.
 export const siteConfig = {
   name: "Aerovy Travels",
-  logo: "/brand/logo.png",
+  logo: "/brand/aerovy-logo.svg",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "+971500000000",
   phone: process.env.NEXT_PUBLIC_PHONE || "+971500000000",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@aerovy.ae",

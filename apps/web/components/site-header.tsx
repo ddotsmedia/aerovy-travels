@@ -87,12 +87,12 @@ export function SiteHeader() {
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="shrink-0" aria-label={siteConfig.name}>
             <Image
-              src="/brand/logo.png"
-              alt={siteConfig.name}
-              width={160}
-              height={128}
+              src="/brand/aerovy-logo-white.svg"
+              alt="Aerovy Travels"
+              width={62}
+              height={44}
               priority
-              className="h-10 w-auto brightness-0 invert"
+              className="h-9 w-auto lg:h-11"
             />
           </Link>
 

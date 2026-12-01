@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { Button, Card, CardContent } from "@aerovy/ui";
 import { AlertCircle } from "lucide-react";
 
@@ -51,7 +52,14 @@ export default function AdminLoginPage() {
       <Card className="admin-card w-full max-w-md">
         <CardContent className="p-8">
           <div className="mb-8 text-center">
-            <h1 className="text-3xl font-bold text-white">Aerovy</h1>
+            <Image
+              src="/brand/aerovy-logo-white.svg"
+              alt="Aerovy Travels"
+              width={112}
+              height={80}
+              priority
+              className="mx-auto h-20 w-auto"
+            />
             <p className="mt-2 text-sm text-white/60">Admin Panel</p>
           </div>
 

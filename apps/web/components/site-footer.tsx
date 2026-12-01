@@ -58,11 +58,11 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           <div>
             <Image
-              src="/brand/logo.png"
-              alt={siteConfig.name}
-              width={160}
-              height={128}
-              className="h-12 w-auto brightness-0 invert"
+              src="/brand/aerovy-logo-white.svg"
+              alt="Aerovy Travels"
+              width={90}
+              height={64}
+              className="h-16 w-auto"
             />
             <p className="mt-4 max-w-sm text-sm text-white/70">
               <L

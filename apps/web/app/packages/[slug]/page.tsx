@@ -63,7 +63,7 @@ export default async function PackagePage({ params }: P) {
           </header>
 
           <div className="grid gap-3 sm:grid-cols-3">
-            {(p.images.length ? p.images : [d?.image ?? "/og-image.png"])
+            {(p.images.length ? p.images : [d?.image ?? "/opengraph-image"])
               .slice(0, 3)
               .map((src, i) => (
                 <div

@@ -8,10 +8,10 @@ export function BrandLogo({ className, priority }: { className?: string; priorit
   return (
     <div className={cn("flex items-center gap-2", className)}>
       <Image
-        src="/brand/logo.png"
+        src="/brand/aerovy-logo.svg"
         alt="Aerovy Travels"
-        width={160}
-        height={128}
+        width={45}
+        height={32}
         priority={priority}
         className="h-8 w-auto"
       />

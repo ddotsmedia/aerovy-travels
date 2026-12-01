@@ -14,7 +14,7 @@ export function pageMeta(opts: {
   const title = opts.title.length > 60 ? `${opts.title.slice(0, 57)}...` : opts.title;
   const description =
     opts.description.length > 155 ? `${opts.description.slice(0, 152)}...` : opts.description;
-  const images = [{ url: opts.image || "/og-image.png", width: 1200, height: 630 }];
+  const images = [{ url: opts.image || "/opengraph-image", width: 1200, height: 630 }];
   return {
     title: { absolute: title },
     description,
@@ -40,8 +40,8 @@ export const agencyLd = () => ({
   "@type": ["TravelAgency", "LocalBusiness"],
   name: siteConfig.name,
   url: SITE_URL,
-  logo: abs("/brand/logo.png"),
-  image: abs("/og-image.png"),
+  logo: abs("/brand/aerovy-logo.png"),
+  image: abs("/opengraph-image"),
   ...(hasPhone ? { telephone: siteConfig.phone } : {}),
   email: siteConfig.email,
   address: { "@type": "PostalAddress", streetAddress: siteConfig.address, addressCountry: "AE" },

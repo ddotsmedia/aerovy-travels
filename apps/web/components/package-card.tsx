@@ -10,7 +10,7 @@ export function PackageCard({ p, priority = false }: { p: Package; priority?: bo
     <Link href={`/packages/${p.slug}`} className="card-lux text-ink block overflow-hidden bg-white">
       <div className="relative aspect-[4/3] w-full">
         <Image
-          src={p.images[0] ?? "/og-image.png"}
+          src={p.images[0] ?? "/opengraph-image"}
           alt={`${p.title} from the UAE`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
