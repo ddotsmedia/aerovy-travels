@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Aerovy", statusBarStyle: "black-translucent" },
-  other: { "mobile-web-app-capable": "yes" },
+  other: { "apple-mobile-web-app-capable": "yes" },
 };
 
 export const viewport: Viewport = {
