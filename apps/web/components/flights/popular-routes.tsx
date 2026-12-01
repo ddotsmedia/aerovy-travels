@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowRight, Plane } from "lucide-react";
 import { L } from "@/lib/use-lang";
+import { SnapCarousel } from "./../snap-carousel";
 
 export type RouteCard = {
   code: string;
@@ -20,16 +21,24 @@ function prefill(code: string) {
 
 export function PopularRoutes({ routes }: { routes: RouteCard[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-      {routes.map((r) => (
-        <li key={r.code} className="text-ink overflow-hidden rounded-2xl bg-white shadow-lg">
+    <SnapCarousel
+      label="Popular routes"
+      light
+      grid="md:grid-cols-3 lg:grid-cols-4"
+      itemClass="w-[72%] max-w-[16rem]"
+    >
+      {routes.map((r, i) => (
+        <div
+          key={r.code}
+          className="text-ink h-full overflow-hidden rounded-2xl bg-white shadow-lg"
+        >
           <div className="relative aspect-[4/3]">
             <Image
               src={r.image}
               alt={`${r.city}, ${r.country}`}
               fill
-              sizes="(min-width: 1024px) 25vw, 50vw"
-              loading="lazy"
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 72vw"
+              loading={i < 2 ? "eager" : "lazy"}
               className="object-cover"
             />
             <span className="bg-burgundy-dark/90 absolute start-2 top-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-white">
@@ -57,8 +66,8 @@ export function PopularRoutes({ routes }: { routes: RouteCard[] }) {
               <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden="true" />
             </button>
           </div>
-        </li>
+        </div>
       ))}
-    </ul>
+    </SnapCarousel>
   );
 }

@@ -14,7 +14,7 @@ import {
   Search,
 } from "lucide-react";
 import { FlightHero } from "@/components/flights/flight-hero";
-import { FlightSearch } from "@/components/flights/flight-search";
+import { FlightSearchBox } from "@/components/flights/flight-search-shell";
 import { PopularRoutes } from "@/components/flights/popular-routes";
 import { OfferBand } from "@/components/home/offer-band";
 import { Counter } from "@/components/home/counter";
@@ -24,6 +24,7 @@ import { TrustStrip } from "@/components/trust-strip";
 import { JsonLd } from "@/components/JsonLd";
 import { TrackedWhatsApp } from "@/components/whatsapp-button";
 import { Section, SectionTitle } from "@/components/section";
+import { SnapCarousel } from "@/components/snap-carousel";
 import { L } from "@/lib/use-lang";
 import { getDestination } from "@/lib/travel-data";
 import { siteConfig, hasPhone, hasWhatsapp } from "@/lib/site-config";
@@ -114,8 +115,8 @@ export default async function HomePage() {
       <FlightHero />
 
       <section className="bg-burgundy px-4 pt-0 pb-14 sm:px-6 lg:px-8">
-        <div className="relative z-10 mx-auto -mt-16 max-w-6xl">
-          <FlightSearch />
+        <div className="relative mx-auto -mt-16 max-w-6xl">
+          <FlightSearchBox />
         </div>
       </section>
 
@@ -223,9 +224,13 @@ export default async function HomePage() {
           eyebrow={<L en="Visa help" ar="مساعدة التأشيرات" />}
           title={<L en="Visas for UAE residents" ar="تأشيرات لمقيمي الإمارات" />}
         />
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <SnapCarousel
+          label="Visa guides"
+          grid="md:grid-cols-3 lg:grid-cols-6"
+          itemClass="w-[44%] max-w-[10rem]"
+        >
           {visaDests.map((d) => (
-            <li key={d.slug}>
+            <div key={d.slug}>
               <Link
                 href={`/visa/${d.slug}`}
                 className="text-burgundy hover:border-burgundy block rounded-xl border border-[#e3cfd4] bg-white px-4 py-4 text-center text-sm font-semibold transition-colors"
@@ -235,9 +240,9 @@ export default async function HomePage() {
                   <L en="Visa guide" ar="دليل التأشيرة" />
                 </span>
               </Link>
-            </li>
+            </div>
           ))}
-        </ul>
+        </SnapCarousel>
         <p className="mt-6 text-center">
           <Link href="/visa" className="text-burgundy text-sm font-semibold underline">
             <L en="All visa services" ar="كل خدمات التأشيرة" />
@@ -274,9 +279,9 @@ export default async function HomePage() {
                 : undefined
             }
           />
-          <div className="grid gap-5 md:grid-cols-3">
+          <SnapCarousel label="Reviews" grid="md:grid-cols-3" itemClass="w-[86%] max-w-sm">
             {reviewData.reviews.slice(0, 3).map((r, i) => (
-              <figure key={i} className="card-lux text-ink bg-white p-6">
+              <figure key={i} className="card-lux text-ink h-full bg-white p-6">
                 <div className="text-burgundy flex" aria-label={`${r.rating} out of 5 stars`}>
                   {Array.from({ length: Math.round(r.rating) }).map((_, s) => (
                     <Star key={s} className="size-4 fill-current" aria-hidden="true" />
@@ -288,7 +293,7 @@ export default async function HomePage() {
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </SnapCarousel>
         </Section>
       )}
 

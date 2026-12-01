@@ -252,3 +252,70 @@ html {
 .admin-border {
   border-color: rgba(255, 255, 255, 0.1);
 }
+
+/* ---- Mobile app feel ---- */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 5rem;
+}
+/* Tap feedback on touch devices (no hover-only states). */
+@media (hover: none) {
+  a.btn-lux:active,
+  button.btn-lux:active,
+  .card-lux:active {
+    transform: scale(0.98);
+  }
+}
+/* Back-to-top clears the app bar and the sticky page CTA. */
+.btt {
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+body[data-cta] .btt {
+  bottom: calc(9rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .btt,
+  body[data-cta] .btt {
+    bottom: 6rem;
+  }
+}
+/* Sticky page CTA leaves room so it never hides the footer. */
+@media (max-width: 767px) {
+  body[data-cta] .footer-pad {
+    padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-in {
+    animation: drawer-in 0.22s ease-out;
+  }
+  .sheet-in {
+    animation: sheet-in 0.25s ease-out;
+  }
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+[dir="rtl"] .drawer-in {
+  animation-name: drawer-in-rtl;
+}
+@keyframes drawer-in-rtl {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* Phones: FAQ rows and other disclosure summaries are comfortable tap targets. */
+@media (max-width: 1023px) {
+  summary {
+    min-height: 44px;
+    padding-block: 0.6rem;
+  }
+}

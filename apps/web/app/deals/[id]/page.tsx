@@ -7,6 +7,8 @@ import { WhatsAppCta } from "@/components/whatsapp-button";
 import { Price } from "@/components/price";
 import { CountdownTimer } from "@/components/ui/countdown-timer";
 import { savingPct } from "@/lib/deal-util";
+import { StickyCta } from "@/components/mobile/sticky-cta";
+import { ShareButton } from "@/components/mobile/share-button";
 import { JsonLd } from "@/components/JsonLd";
 import { activeDeals } from "@/lib/server/store";
 import { abs, pageMeta } from "@/lib/seo";
@@ -54,6 +56,7 @@ export default async function DealPage({ params }: P) {
           </div>
           <h1 className="text-burgundy mt-6 text-3xl font-bold sm:text-4xl">{d.title}</h1>
           {d.route && <p className="text-ink/70">{d.route}</p>}
+          <ShareButton title={d.title} text={`${d.title} | Aerovy Travels`} className="mt-3" />
           <p className="mt-4 flex flex-wrap items-baseline gap-3">
             <Price aed={d.priceNow} className="text-burgundy text-3xl font-bold" />
             <Price aed={d.priceWas} className="text-ink/50 line-through" />
@@ -75,7 +78,10 @@ export default async function DealPage({ params }: P) {
             </Link>
           )}
         </div>
-        <aside className="card-lux h-fit bg-white p-5 shadow-xl lg:sticky lg:top-24">
+        <aside
+          id="enquiry"
+          className="card-lux h-fit scroll-mt-24 bg-white p-5 shadow-xl lg:sticky lg:top-24"
+        >
           <h2 className="text-burgundy text-xl font-semibold">Book this deal</h2>
           <hr className="divider-champagne my-3" />
           <EnquiryForm
@@ -89,6 +95,11 @@ export default async function DealPage({ params }: P) {
           </div>
         </aside>
       </div>
+      <StickyCta
+        price={`AED ${d.priceNow.toLocaleString("en")}`}
+        waMessage={`Hi Aerovy, I am interested in ${d.title} (${abs(path)}). Travel dates: __, Travellers: __`}
+        event="sticky_deal"
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",

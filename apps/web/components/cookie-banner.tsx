@@ -21,7 +21,7 @@ export function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <div className="border-border bg-bg/95 fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl border p-5 shadow-xl backdrop-blur-lg sm:inset-x-auto sm:right-auto sm:left-5">
+    <div className="border-border bg-bg/95 fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-2xl rounded-2xl border p-5 shadow-xl backdrop-blur-lg sm:inset-x-auto sm:right-auto sm:left-5 md:bottom-3">
       <h2 className="text-sm font-semibold">Cookies help us improve your trip.</h2>
       <p className="text-muted mt-1 text-xs">
         We use strictly-necessary cookies to run the site. With your consent we also use analytics

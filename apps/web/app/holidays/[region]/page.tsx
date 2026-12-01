@@ -8,6 +8,7 @@ import { WhatsAppCta } from "@/components/whatsapp-button";
 import { destinationsByRegion, getRegion, regions } from "@/lib/travel-data";
 import { publishedPackages } from "@/lib/server/store";
 import { pageMeta } from "@/lib/seo";
+import { SnapCarousel } from "@/components/snap-carousel";
 
 type P = { params: Promise<{ region: string }> };
 
@@ -46,7 +47,11 @@ export default async function RegionPage({ params }: P) {
       <section className="mx-auto max-w-7xl space-y-14 px-4 pb-16 sm:px-6 lg:px-8">
         <div>
           <h2 className="text-burgundy mb-6 text-2xl font-semibold">Destinations in {r.name}</h2>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <SnapCarousel
+            label="Destinations"
+            grid="md:grid-cols-3 lg:grid-cols-4"
+            itemClass="w-[62%] max-w-[14rem]"
+          >
             {dests.map((d) => (
               <DestinationCard
                 key={d.slug}
@@ -54,7 +59,7 @@ export default async function RegionPage({ params }: P) {
                 from={pkgs.find((p) => p.destination === d.slug)?.priceFrom}
               />
             ))}
-          </div>
+          </SnapCarousel>
         </div>
         {pkgs.length > 0 && (
           <div>

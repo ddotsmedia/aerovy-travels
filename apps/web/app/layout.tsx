@@ -12,6 +12,10 @@ import { activePromotions } from "@/lib/server/store";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
+import { PublicOnly } from "@/components/public-only";
+import { BottomBar } from "@/components/mobile/bottom-bar";
+import { BackToTop } from "@/components/mobile/back-to-top";
+import { Pwa } from "@/components/mobile/pwa";
 import { CookieBanner } from "@/components/cookie-banner";
 import { CurrencyRatesLoader } from "@/components/currency-rates-loader";
 import { LangSync } from "@/components/lang-sync";
@@ -35,10 +39,13 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
   manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Aerovy", statusBarStyle: "black-translucent" },
+  other: { "mobile-web-app-capable": "yes" },
 };
 
 export const viewport: Viewport = {
   themeColor: "#6B1E2E",
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -54,7 +61,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       suppressHydrationWarning
       className={cn(playfair.variable, inter.variable, plexArabic.variable)}
     >
-      <body className={cn("bg-bg text-text min-h-dvh pb-14 font-sans antialiased lg:pb-0")}>
+      <body className={cn("bg-bg text-text min-h-dvh font-sans antialiased")}>
         <TRPCProvider>
           <ThemeProvider
             attribute="class"
@@ -62,15 +69,32 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             forcedTheme="light"
             disableTransitionOnChange
           >
-            <AnnouncementTicker items={ticker} />
+            <PublicOnly>
+              <AnnouncementTicker items={ticker} />
+            </PublicOnly>
             <JsonLd data={agencyLd()} />
             <div className="flex min-h-dvh flex-col">
-              <SiteHeader />
+              <PublicOnly>
+                <SiteHeader />
+              </PublicOnly>
               <main className="flex-1">{children}</main>
-              <SiteFooter />
+              <PublicOnly>
+                <div className="footer-pad bg-burgundy-dark pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+                  <SiteFooter />
+                </div>
+              </PublicOnly>
             </div>
-            <WhatsAppFab />
-            <CookieBanner />
+            <PublicOnly>
+              <WhatsAppFab />
+            </PublicOnly>
+            <BottomBar />
+            <BackToTop />
+            <PublicOnly>
+              <Pwa />
+            </PublicOnly>
+            <PublicOnly>
+              <CookieBanner />
+            </PublicOnly>
             <CurrencyRatesLoader />
             <LangSync />
           </ThemeProvider>

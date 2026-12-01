@@ -4,9 +4,11 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { WhatsAppCta } from "@/components/whatsapp-button";
 import { JsonLd } from "@/components/JsonLd";
+import { StickyCta } from "@/components/mobile/sticky-cta";
+import { ShareButton } from "@/components/mobile/share-button";
 import { TrustStrip } from "@/components/trust-strip";
 import { destinations, getDestination } from "@/lib/travel-data";
-import { faqLd, pageMeta } from "@/lib/seo";
+import { abs, faqLd, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ country: string }> };
 
@@ -44,6 +46,7 @@ export default async function CountryVisaPage({ params }: Props) {
       <section className="mx-auto max-w-3xl px-4 pb-10 sm:px-6">
         <h2 className="text-burgundy text-2xl font-semibold">Requirements</h2>
         <p className="text-ink/80 mt-3 leading-relaxed">{d.visa}</p>
+        <ShareButton title={`${d.country} visa for UAE residents`} className="me-3 mt-5" />
         <WhatsAppCta
           name={`${d.country} visa`}
           path={`/visa/${d.slug}`}
@@ -78,6 +81,10 @@ export default async function CountryVisaPage({ params }: Props) {
         </div>
       </section>
       <TrustStrip />
+      <StickyCta
+        waMessage={`Hi Aerovy, I need help with the ${d.country} visa (${abs(`/visa/${d.slug}`)}).`}
+        event="sticky_visa"
+      />
       <JsonLd data={faqLd(d.faqs)} />
     </>
   );

@@ -10,6 +10,9 @@ import { TrustStrip, paymentsEnabled } from "@/components/trust-strip";
 import { getDestination, getRegion } from "@/lib/travel-data";
 import { getPackage, publishedPackages } from "@/lib/server/store";
 import { abs, pageMeta } from "@/lib/seo";
+import { StickyCta } from "@/components/mobile/sticky-cta";
+import { ShareButton } from "@/components/mobile/share-button";
+import { SnapCarousel } from "@/components/snap-carousel";
 
 type P = { params: Promise<{ slug: string }> };
 
@@ -60,6 +63,7 @@ export default async function PackagePage({ params }: P) {
                 person
               </span>
             </p>
+            <ShareButton title={p.title} text={`${p.title} | Aerovy Travels`} className="mt-4" />
           </header>
 
           <div className="grid gap-3 sm:grid-cols-3">
@@ -164,7 +168,7 @@ export default async function PackagePage({ params }: P) {
           </section>
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside id="enquiry" className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
           <PackageBooking
             slug={p.slug}
             title={p.title}
@@ -176,15 +180,24 @@ export default async function PackagePage({ params }: P) {
       </div>
 
       <TrustStrip />
+      <StickyCta
+        price={`AED ${p.priceFrom.toLocaleString("en")}`}
+        waMessage={`Hi Aerovy, I am interested in ${p.title} (${abs(path)}). Travel dates: __, Travellers: __`}
+        event="sticky_package"
+      />
 
       {related.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <h2 className="text-burgundy mb-6 text-2xl font-semibold">Related packages</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <SnapCarousel
+            label="Related packages"
+            grid="md:grid-cols-2 lg:grid-cols-3"
+            itemClass="w-[84%] max-w-sm"
+          >
             {related.map((x) => (
               <PackageCard key={x.id} p={x} />
             ))}
-          </div>
+          </SnapCarousel>
         </section>
       )}
 

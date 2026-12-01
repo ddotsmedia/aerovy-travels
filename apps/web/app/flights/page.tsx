@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { FlightSearch } from "@/components/flights/flight-search";
+import { FlightSearchBox } from "@/components/flights/flight-search-shell";
 import { PopularRoutes } from "@/components/flights/popular-routes";
 import { JsonLd } from "@/components/JsonLd";
 import { TrustStrip } from "@/components/trust-strip";
@@ -57,7 +57,7 @@ export default async function FlightsPage() {
       />
       <section className="bg-burgundy px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <FlightSearch />
+          <FlightSearchBox />
         </div>
       </section>
       {routes.length > 0 && (
