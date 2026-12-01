@@ -132,7 +132,7 @@ export function SiteHeader() {
             <TrackedWhatsApp
               message={HELP_MSG}
               aria-label="WhatsApp"
-              className="hidden size-11 items-center justify-center rounded-full hover:bg-white/10 md:flex"
+              className="hidden size-11 items-center justify-center rounded-full hover:bg-white/10 lg:flex"
               event="header_whatsapp"
             >
               <MessageCircle className="size-5" aria-hidden="true" />

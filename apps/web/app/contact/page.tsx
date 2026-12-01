@@ -1,9 +1,10 @@
 import { Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
+import { SocialIcons } from "@/components/social-icons";
 import { PageHero } from "@/components/page-hero";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { WhatsAppCta } from "@/components/whatsapp-button";
-import { siteConfig, hasPhone } from "@/lib/site-config";
+import { siteConfig, formatPhone, waDigits } from "@/lib/site-config";
 import { site } from "@/lib/site";
 import { getDestination } from "@/lib/travel-data";
 import { pageMeta } from "@/lib/seo";
@@ -42,14 +43,26 @@ export default async function ContactPage({
               <MapPin className="text-gold mt-1 size-5" aria-hidden="true" />
               <span>{siteConfig.address}</span>
             </li>
-            {hasPhone && (
-              <li className="flex gap-3">
+            {siteConfig.phones.map((p, i) => (
+              <li key={p} className="flex gap-3">
                 <Phone className="text-gold mt-1 size-5" aria-hidden="true" />
-                <a href={`tel:${siteConfig.phone}`} className="hover:underline">
-                  {siteConfig.phone}
-                </a>
+                <span className="flex flex-wrap gap-x-3">
+                  <a href={`tel:${p}`} className="hover:underline">
+                    {formatPhone(p)}
+                  </a>
+                  {i === 0 && (
+                    <a
+                      href={`https://wa.me/${waDigits(p)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-burgundy font-semibold hover:underline"
+                    >
+                      WhatsApp
+                    </a>
+                  )}
+                </span>
               </li>
-            )}
+            ))}
             <li className="flex gap-3">
               <Mail className="text-gold mt-1 size-5" aria-hidden="true" />
               <a href={`mailto:${siteConfig.email}`} className="hover:underline">
@@ -62,6 +75,7 @@ export default async function ContactPage({
             </li>
           </ul>
           <WhatsAppCta name="a holiday enquiry" path="/contact" label="Chat on WhatsApp" />
+          <SocialIcons className="text-burgundy" />
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#e9dfcf]">
             <iframe
               title="Office location map"

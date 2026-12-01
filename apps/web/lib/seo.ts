@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig, hasPhone } from "./site-config";
+import { siteConfig } from "./site-config";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://aerovy.ae";
 export const abs = (p: string) => `${SITE_URL}${p}`;
@@ -42,12 +42,14 @@ export const agencyLd = () => ({
   url: SITE_URL,
   logo: abs("/brand/aerovy-logo.png"),
   image: abs("/opengraph-image"),
-  ...(hasPhone ? { telephone: siteConfig.phone } : {}),
+  telephone: siteConfig.phone,
   email: siteConfig.email,
   address: { "@type": "PostalAddress", streetAddress: siteConfig.address, addressCountry: "AE" },
   areaServed: "AE",
   ...(siteConfig.licence ? { identifier: siteConfig.licence } : {}),
-  sameAs: Object.values(siteConfig.social).filter(Boolean),
+  sameAs: [siteConfig.social.tiktok, siteConfig.social.linkedin, siteConfig.social.facebook].filter(
+    Boolean,
+  ),
 });
 
 export const flightServiceLd = () => ({

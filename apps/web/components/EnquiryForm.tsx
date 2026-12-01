@@ -179,7 +179,7 @@ export function EnquiryForm({
         </label>
       )}
       {message && (
-        <label className="md:col-span-2 lg:col-span-6">
+        <label className={bar ? "md:col-span-2 lg:col-span-6" : ""}>
           <span className="sr-only">Message</span>
           <textarea
             name="message"
@@ -208,7 +208,10 @@ export function EnquiryForm({
         {state === "sending" ? "Sending..." : cta}
       </button>
       {error && (
-        <p role="alert" className="text-danger text-sm md:col-span-2 lg:col-span-6">
+        <p
+          role="alert"
+          className={`text-danger text-sm ${bar ? "md:col-span-2 lg:col-span-6" : ""}`}
+        >
           {error}
         </p>
       )}

@@ -1,16 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  MessageCircle,
-  Instagram,
-  Facebook,
-  Youtube,
-  Music2,
-} from "lucide-react";
-import { siteConfig, hasPhone, hasWhatsapp } from "@/lib/site-config";
+import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
+import { siteConfig, formatPhone } from "@/lib/site-config";
+import { SocialIcons } from "@/components/social-icons";
 import { waLink } from "@/lib/whatsapp";
 import { L } from "@/lib/use-lang";
 
@@ -41,13 +33,6 @@ const legal = [
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
-  const s = siteConfig.social;
-  const socials = [
-    { href: s.instagram, label: "Instagram", Icon: Instagram },
-    { href: s.facebook, label: "Facebook", Icon: Facebook },
-    { href: s.tiktok, label: "TikTok", Icon: Music2 },
-    { href: s.youtube, label: "YouTube", Icon: Youtube },
-  ].filter((x) => x.href);
   const mapHref =
     siteConfig.mapUrl ||
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`;
@@ -70,22 +55,6 @@ export function SiteFooter() {
                 ar="عطلات وتذاكر طيران وفنادق وتأشيرات مصممة بعناية لمقيمي الإمارات."
               />
             </p>
-            {socials.length > 0 && (
-              <div className="mt-5 flex gap-3">
-                {socials.map(({ href, label, Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:border-champagne hover:text-champagne flex size-11 items-center justify-center rounded-full border border-white/25"
-                  >
-                    <Icon className="size-4" />
-                  </a>
-                ))}
-              </div>
-            )}
           </div>
 
           <FooterCol title={<L en="Quick links" ar="روابط سريعة" />} items={quick} />
@@ -97,28 +66,24 @@ export function SiteFooter() {
             </h3>
             <hr className="divider-champagne my-3" />
             <ul className="space-y-3 text-sm">
-              {hasPhone && (
-                <li>
-                  <a
-                    href={`tel:${siteConfig.phone}`}
-                    className="hover:text-champagne flex items-center gap-2"
-                  >
-                    <Phone className="size-4" aria-hidden="true" /> {siteConfig.phone}
+              <li>
+                <a
+                  href={waLink("Hi Aerovy, I'd like some help planning a trip.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-champagne flex items-center gap-2"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />{" "}
+                  {formatPhone(siteConfig.whatsapp)}
+                </a>
+              </li>
+              {siteConfig.phones.slice(1).map((p) => (
+                <li key={p}>
+                  <a href={`tel:${p}`} className="hover:text-champagne flex items-center gap-2">
+                    <Phone className="size-4" aria-hidden="true" /> {formatPhone(p)}
                   </a>
                 </li>
-              )}
-              {hasWhatsapp && (
-                <li>
-                  <a
-                    href={waLink("Hi Aerovy, I'd like some help planning a holiday.")}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-champagne flex items-center gap-2"
-                  >
-                    <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
-                  </a>
-                </li>
-              )}
+              ))}
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
@@ -139,6 +104,7 @@ export function SiteFooter() {
                 </a>
               </li>
             </ul>
+            <SocialIcons className="text-champagne mt-5 [&_a:hover]:text-white" />
           </div>
         </div>
 
