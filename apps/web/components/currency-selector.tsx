@@ -11,7 +11,7 @@ const currencies: { code: Currency; label: string }[] = [
   { code: "INR", label: "INR · Indian Rupee" },
 ];
 
-export function CurrencySelector() {
+export function CurrencySelector({ glass = false }: { glass?: boolean }) {
   const selected = useCurrencyStore((s) => s.selected);
   const setCurrency = useCurrencyStore((s) => s.setCurrency);
   const [mounted, setMounted] = useState(false);
@@ -30,17 +30,24 @@ export function CurrencySelector() {
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="border-border bg-bg hover:border-brand-primary flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm"
+        className={`flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm transition-colors ${
+          glass
+            ? "border-white/30 bg-black/25 text-white backdrop-blur-sm hover:border-white/60"
+            : "border-border bg-bg text-ink hover:border-brand-primary"
+        }`}
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-        <DollarSign className="text-muted size-3.5" aria-hidden="true" />
+        <DollarSign
+          className={`size-3.5 ${glass ? "text-white/80" : "text-muted"}`}
+          aria-hidden="true"
+        />
         {code}
       </button>
       {open && (
         <ul
           role="listbox"
-          className="border-border bg-bg absolute right-0 mt-2 w-52 rounded-lg border p-1 text-sm shadow-lg"
+          className="border-border bg-bg text-ink absolute right-0 mt-2 w-52 rounded-lg border p-1 text-sm shadow-lg"
         >
           {currencies.map((c) => (
             <li key={c.code}>

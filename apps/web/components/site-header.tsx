@@ -92,9 +92,9 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <div className="hidden md:block">
-              <CurrencySelector />
+              <CurrencySelector glass={overHero} />
             </div>
-            <LangToggle />
+            <LangToggle glass={overHero} />
             <TrackedWhatsApp
               message={HELP_MSG}
               aria-label="WhatsApp"
