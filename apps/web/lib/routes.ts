@@ -13,7 +13,7 @@ export const routeSeeds: RouteSeed[] = [
     country: "India",
     image: U("1772729315540-415f2db20d98"),
   },
-  { code: "CCJ", city: "Kozhikode", country: "India", image: U("1577875025339-f7d48cfe9afb") },
+  { code: "CCJ", city: "Kozhikode", country: "India", image: U("1654673285869-0b8825ee3136") },
   { code: "BOM", city: "Mumbai", country: "India", image: U("1598434192043-71111c1b3f41") },
   { code: "DEL", city: "Delhi", country: "India", image: U("1587474260584-136574528ed5") },
   { code: "KHI", city: "Karachi", country: "Pakistan", image: U("1606511490662-b2c5be7d95a1") },

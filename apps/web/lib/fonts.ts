@@ -1,21 +1,30 @@
-import { Playfair_Display, Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
+import localFont from "next/font/local";
 
-// Only the weights we use; display swap.
-export const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+// Self-hosted (no build-time network fetch). Paths are relative to this file.
+export const playfair = localFont({
+  src: [
+    { path: "../app/fonts/playfair-500.woff2", weight: "500", style: "normal" },
+    { path: "../app/fonts/playfair-600.woff2", weight: "600", style: "normal" },
+    { path: "../app/fonts/playfair-700.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-playfair",
 });
-export const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+export const inter = localFont({
+  src: [
+    { path: "../app/fonts/inter-400.woff2", weight: "400", style: "normal" },
+    { path: "../app/fonts/inter-500.woff2", weight: "500", style: "normal" },
+    { path: "../app/fonts/inter-600.woff2", weight: "600", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-inter",
 });
-export const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "700"],
+export const plexArabic = localFont({
+  src: [
+    { path: "../app/fonts/plex-arabic-400.woff2", weight: "400", style: "normal" },
+    { path: "../app/fonts/plex-arabic-500.woff2", weight: "500", style: "normal" },
+    { path: "../app/fonts/plex-arabic-700.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-plex-ar",
 });

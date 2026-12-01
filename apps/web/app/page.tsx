@@ -96,7 +96,11 @@ export default async function HomePage() {
   const visaDests = visaSlugs.map((s) => getDestination(s)).filter((d) => d !== undefined);
   const points = [
     { Icon: Search, en: "Best-fare check across airlines", ar: "مقارنة الأسعار بين شركات الطيران" },
-    { Icon: Headset, en: "24/7 WhatsApp support", ar: "دعم واتساب على مدار الساعة" },
+    hasWhatsapp && {
+      Icon: Headset,
+      en: "24/7 WhatsApp support",
+      ar: "دعم واتساب على مدار الساعة",
+    },
     siteConfig.licence && {
       Icon: BadgeCheck,
       en: "Licensed UAE travel agency",
@@ -198,9 +202,12 @@ export default async function HomePage() {
                 ))}
             </dl>
           )}
-          <ul className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-3">
+          <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-4">
             {points.map(({ Icon, en, ar }) => (
-              <li key={en} className="flex items-center gap-3 rounded-2xl bg-white/10 p-5">
+              <li
+                key={en}
+                className="flex w-full items-center gap-3 rounded-2xl bg-white/10 p-5 sm:w-72"
+              >
                 <Icon className="text-champagne size-7 shrink-0" aria-hidden="true" />
                 <span className="font-medium">
                   <L en={en} ar={ar} />

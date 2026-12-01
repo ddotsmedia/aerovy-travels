@@ -319,6 +319,7 @@ const PHOTO_FIXES: Record<string, string> = {
   "1513326738677-b964603b136d": "1597148543182-830ef7bbb904",
   "1493246507139-91e8fad9978e": "1545161296-d9c2c241f2ad",
   "1506929562872-bb421503ef21": "1573843981267-be1999ff37cd",
+  "1577875025339-f7d48cfe9afb": "1654673285869-0b8825ee3136",
 };
 function fixPhotos<T>(data: T): T {
   let json = JSON.stringify(data);
