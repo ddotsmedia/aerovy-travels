@@ -22,7 +22,7 @@ export type Field = {
 
 type Row = Record<string, unknown> & { id: string };
 
-const inp = "admin-input w-full rounded-md border px-3 py-2 text-sm";
+const inp = "admin-input w-full rounded-md border px-3 py-2 text-base md:text-sm";
 
 // "Day title | description" per line <-> [{day,title,desc}]
 const itinToText = (v: unknown) =>
@@ -132,17 +132,17 @@ export function AdminCrud({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-white">{title}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="min-w-0 text-2xl font-bold break-words text-white md:text-3xl">{title}</h1>
         <button
           onClick={() => open({ ...blank, id: "" } as Row)}
-          className="admin-button inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
+          className="admin-button inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
         >
           <Plus className="size-4" /> Add
         </button>
       </div>
 
-      <div className="admin-card overflow-x-auto rounded-xl border">
+      <div className="admin-card rounded-xl border md:overflow-x-auto">
         <table className="w-full text-left text-sm text-white">
           <thead className="admin-text-muted text-xs uppercase">
             <tr>
@@ -167,14 +167,18 @@ export function AdminCrud({
                     ) : null}
                   </td>
                 ))}
-                <td className="px-4 py-3 text-right whitespace-nowrap">
-                  <button aria-label="Edit" onClick={() => open(r)} className="p-2">
+                <td className="px-4 py-3 text-right whitespace-nowrap md:text-right">
+                  <button
+                    aria-label="Edit"
+                    onClick={() => open(r)}
+                    className="inline-flex size-11 items-center justify-center md:size-auto md:p-2"
+                  >
                     <Pencil className="size-4" />
                   </button>
                   <button
                     aria-label="Delete"
                     onClick={() => del(r.id)}
-                    className="p-2 text-red-400"
+                    className="ms-2 inline-flex size-11 items-center justify-center text-red-400 md:size-auto md:p-2"
                   >
                     <Trash2 className="size-4" />
                   </button>
@@ -193,11 +197,20 @@ export function AdminCrud({
       </div>
 
       {edit && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4">
-          <div className="admin-card w-full max-w-2xl space-y-4 rounded-xl border p-6 text-white">
+        <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-black/70 md:items-start md:overflow-y-auto md:p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={edit.id ? "Edit" : "New"}
+            className="admin-card h-full w-full max-w-2xl space-y-4 overflow-y-auto p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-white md:h-auto md:overflow-visible md:rounded-xl md:border md:p-6"
+          >
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-semibold">{edit.id ? "Edit" : "New"}</h2>
-              <button aria-label="Close" onClick={() => setEdit(null)}>
+              <button
+                aria-label="Close"
+                onClick={() => setEdit(null)}
+                className="inline-flex size-11 items-center justify-center"
+              >
                 <X className="size-5" />
               </button>
             </div>
@@ -263,16 +276,16 @@ export function AdminCrud({
               </label>
             ))}
             {msg && <p className="text-sm text-red-400">{msg}</p>}
-            <div className="flex justify-end gap-3">
+            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
               <button
                 onClick={() => setEdit(null)}
-                className="rounded-full border border-white/20 px-5 py-2 text-sm"
+                className="min-h-11 rounded-full border border-white/20 px-5 py-2 text-sm"
               >
                 Cancel
               </button>
               <button
                 onClick={save}
-                className="admin-button rounded-full px-6 py-2 text-sm font-semibold"
+                className="admin-button min-h-11 rounded-full px-6 py-2 text-sm font-semibold"
               >
                 Save
               </button>

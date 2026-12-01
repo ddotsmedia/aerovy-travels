@@ -28,7 +28,7 @@ export function NewsletterCta() {
               name="email"
               required
               placeholder="you@example.com"
-              className="focus:ring-champagne/50 text-ink h-12 w-full rounded-full border border-[#e9dfcf] bg-white px-5 text-sm outline-none focus:ring-4"
+              className="focus:ring-champagne/50 text-ink h-12 w-full rounded-full border border-[#e9dfcf] bg-white px-5 text-base outline-none focus:ring-4"
             />
           </label>
           <button

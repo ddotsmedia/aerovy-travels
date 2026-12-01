@@ -67,7 +67,10 @@ export default function HotelsPage() {
         </ul>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <WhatsAppCta name="a hotel booking" path="/hotels" label="Ask on WhatsApp" />
-          <Link href="/flights" className="text-burgundy text-sm font-semibold underline">
+          <Link
+            href="/flights"
+            className="text-burgundy inline-flex min-h-11 items-center text-sm font-semibold underline"
+          >
             Need flights too?
           </Link>
         </div>

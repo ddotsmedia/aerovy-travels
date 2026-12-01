@@ -13,7 +13,7 @@ export function SectionTitle({
   light?: boolean;
 }) {
   return (
-    <div className="mx-auto mb-10 max-w-2xl text-center">
+    <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
       {eyebrow && (
         <p
           className={`text-xs font-semibold tracking-[0.3em] uppercase ${light ? "text-champagne" : "text-burgundy-light"}`}
@@ -22,7 +22,7 @@ export function SectionTitle({
         </p>
       )}
       <h2
-        className={`mt-2 text-3xl font-semibold sm:text-4xl ${light ? "text-white" : "text-burgundy"}`}
+        className={`mt-2 text-[clamp(1.6rem,6vw,2.25rem)] leading-tight font-semibold text-balance ${light ? "text-white" : "text-burgundy"}`}
       >
         {title}
       </h2>
@@ -42,7 +42,7 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={`px-4 py-16 sm:px-6 lg:px-8 ${className}`}>
+    <section id={id} className={`px-4 py-12 sm:px-6 sm:py-16 lg:px-8 ${className}`}>
       <Reveal className="mx-auto max-w-7xl">{children}</Reveal>
     </section>
   );

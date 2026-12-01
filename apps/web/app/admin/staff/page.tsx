@@ -41,7 +41,9 @@ export default function StaffPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white">Staff commissions</h1>
+          <h1 className="text-2xl font-bold break-words text-white md:text-3xl">
+            Staff commissions
+          </h1>
           <p className="mt-1 text-sm text-white/60">
             Bookings handled and commission earned · {fmtAED(totalCommission)} this month
           </p>

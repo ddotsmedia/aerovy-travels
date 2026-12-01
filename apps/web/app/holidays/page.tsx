@@ -27,7 +27,7 @@ const nightOpts = [
   { v: "8-99", l: "8+ nights" },
 ];
 const sel =
-  "border-[#e9dfcf] text-ink h-12 w-full rounded-xl border bg-white px-4 text-sm focus:border-burgundy outline-none";
+  "border-[#e9dfcf] text-ink h-12 w-full rounded-xl border bg-white px-4 text-base focus:border-burgundy outline-none";
 
 export default async function HolidaysPage({
   searchParams,

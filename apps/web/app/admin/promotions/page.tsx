@@ -55,13 +55,16 @@ export default function PromotionsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-white">Promo codes</h1>
+        <h1 className="text-2xl font-bold break-words text-white md:text-3xl">Promo codes</h1>
         <p className="mt-1 text-sm text-white/60">Generate codes customers can apply at checkout</p>
       </div>
 
       <Card className="admin-card admin-border border">
         <CardContent className="p-6">
-          <form onSubmit={onGenerate} className="grid items-end gap-4 sm:grid-cols-4">
+          <form
+            onSubmit={onGenerate}
+            className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
             <label className="block">
               <span className="text-xs text-white/60">Discount %</span>
               <Input

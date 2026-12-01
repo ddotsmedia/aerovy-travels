@@ -87,10 +87,11 @@ export default function AdminLoginPage() {
                 name="email"
                 type="email"
                 autoComplete="username"
+                inputMode="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="admin-input w-full rounded-md px-4 py-2"
+                className="admin-input min-h-11 w-full rounded-md px-4 py-2 text-base md:min-h-0 md:text-sm"
               />
             </div>
 
@@ -110,11 +111,11 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="admin-input w-full rounded-md px-4 py-2"
+                className="admin-input min-h-11 w-full rounded-md px-4 py-2 text-base md:min-h-0 md:text-sm"
               />
             </div>
 
-            <Button type="submit" className="admin-button w-full" disabled={isLoading}>
+            <Button type="submit" className="admin-button min-h-11 w-full" disabled={isLoading}>
               {isLoading ? "Signing in..." : "Sign in"}
             </Button>
           </form>

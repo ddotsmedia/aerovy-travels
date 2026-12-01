@@ -36,7 +36,7 @@ export default function ReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white">Reports</h1>
+          <h1 className="text-2xl font-bold break-words text-white md:text-3xl">Reports</h1>
           <p className="mt-1 text-sm text-white/60">Revenue and booking exports</p>
         </div>
         <Button className="admin-button" onClick={onExport} disabled={exporting}>
@@ -45,7 +45,7 @@ export default function ReportsPage() {
         </Button>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Stat label="Revenue (90 days)" value={fmtAED(revenue)} />
         <Stat label="Bookings" value={String(bookings.length)} />
         <Stat label="Average order" value={fmtAED(avg)} />

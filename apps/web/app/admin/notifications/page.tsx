@@ -33,7 +33,7 @@ export default function NotificationsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white">Notifications</h1>
+          <h1 className="text-2xl font-bold break-words text-white md:text-3xl">Notifications</h1>
           <p className="mt-1 text-sm text-white/60">{unread} unread</p>
         </div>
         <Button className="admin-button" onClick={markAllRead} disabled={unread === 0}>
@@ -54,7 +54,7 @@ export default function NotificationsPage() {
                   <span className="admin-accent-bg admin-accent flex size-9 shrink-0 items-center justify-center rounded-full">
                     <Icon className="size-4" aria-hidden="true" />
                   </span>
-                  <div className="flex-1">
+                  <div className="min-w-0 flex-1">
                     <p className="font-medium text-white">
                       {n.title}
                       {!n.read && (

@@ -38,7 +38,7 @@ export default function AdminEnquiries() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-white">Enquiries</h1>
+      <h1 className="text-2xl font-bold break-words text-white md:text-3xl">Enquiries</h1>
       <div className="admin-card overflow-x-auto rounded-xl border">
         <table className="w-full text-left text-sm text-white">
           <thead className="admin-text-muted text-xs uppercase">

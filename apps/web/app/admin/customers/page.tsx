@@ -41,7 +41,7 @@ export default function AdminCustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-white">Customers</h1>
+        <h1 className="text-2xl font-bold break-words text-white md:text-3xl">Customers</h1>
         <p className="mt-1 text-sm text-white/60">
           {customers.length} customers · click a row for details
         </p>

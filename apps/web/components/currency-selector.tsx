@@ -30,7 +30,7 @@ export function CurrencySelector({ glass = false }: { glass?: boolean }) {
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm transition-colors ${
+        className={`flex h-11 items-center gap-1.5 rounded-md border px-3 text-sm transition-colors ${
           glass
             ? "border-white/30 bg-white/10 text-white hover:border-white/60 hover:bg-white/20"
             : "border-border bg-bg text-ink hover:border-brand-primary"
@@ -53,7 +53,7 @@ export function CurrencySelector({ glass = false }: { glass?: boolean }) {
             <li key={c.code}>
               <button
                 onClick={() => pick(c.code)}
-                className={`hover:bg-surface flex w-full items-center justify-between rounded-md px-3 py-2 text-left ${
+                className={`hover:bg-surface flex min-h-11 w-full items-center justify-between rounded-md px-3 py-2 text-left ${
                   c.code === code ? "bg-brand-primary/10 font-medium" : ""
                 }`}
               >

@@ -330,8 +330,18 @@ function fixPhotos<T>(data: T): T {
 let cache: Collections | null = null;
 let queue: Promise<unknown> = Promise.resolve();
 
-async function load(): Promise<Collections> {
-  if (cache) return cache;
+let loading: Promise<Collections> | null = null;
+
+// Single-flight: concurrent first requests share one load (and one seed write).
+function load(): Promise<Collections> {
+  if (cache) return Promise.resolve(cache);
+  loading ??= doLoad().finally(() => {
+    loading = null;
+  });
+  return loading;
+}
+
+async function doLoad(): Promise<Collections> {
   try {
     cache = fixPhotos({
       ...seed(),
@@ -346,7 +356,7 @@ async function load(): Promise<Collections> {
 
 async function persist(data: Collections) {
   await fs.mkdir(dirname(FILE), { recursive: true });
-  const tmp = `${FILE}.tmp`;
+  const tmp = `${FILE}.${process.pid}.${Math.random().toString(36).slice(2, 8)}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(data, null, 2));
   await fs.rename(tmp, FILE);
 }

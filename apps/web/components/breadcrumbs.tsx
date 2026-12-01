@@ -8,13 +8,16 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
       <JsonLd data={breadcrumbLd(items)} />
       <nav
         aria-label="Breadcrumb"
-        className="text-ink/60 mx-auto max-w-7xl px-4 py-4 text-xs sm:px-6 lg:px-8"
+        className="text-ink/70 mx-auto max-w-7xl px-4 py-1 text-sm sm:px-6 sm:py-3 sm:text-xs lg:px-8"
       >
         <ol className="flex flex-wrap items-center gap-2">
           {items.map((it, i) => (
             <li key={it.path} className="flex items-center gap-2">
               {i < items.length - 1 ? (
-                <Link href={it.path} className="hover:text-burgundy py-2">
+                <Link
+                  href={it.path}
+                  className="hover:text-burgundy inline-flex min-h-11 min-w-11 items-center justify-center"
+                >
                   {it.name}
                 </Link>
               ) : (

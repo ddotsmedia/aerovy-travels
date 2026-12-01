@@ -26,5 +26,6 @@ export const plexArabic = localFont({
     { path: "../app/fonts/plex-arabic-700.woff2", weight: "700", style: "normal" },
   ],
   display: "swap",
+  preload: false, // Arabic only: load on demand instead of on every English page
   variable: "--font-plex-ar",
 });

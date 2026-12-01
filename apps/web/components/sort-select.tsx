@@ -29,7 +29,7 @@ export function SortSelect({ base = "/experiences" }: { base?: string }) {
         id="sort"
         value={params.get("sort") ?? "featured"}
         onChange={(e) => onChange(e.target.value)}
-        className="border-border bg-bg focus-visible:ring-ring rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
+        className="border-border bg-bg focus-visible:ring-ring min-h-11 rounded-md border px-3 py-2 text-base focus-visible:ring-2 focus-visible:outline-none"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

@@ -38,24 +38,43 @@ export default async function ContactPage({
       />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div className="space-y-6">
-          <ul className="space-y-4">
-            <li className="flex gap-3">
-              <MapPin className="text-gold mt-1 size-5" aria-hidden="true" />
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={`tel:${siteConfig.phone}`}
+              className="bg-burgundy inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold text-white active:scale-95"
+            >
+              <Phone className="size-4" aria-hidden="true" /> Call now
+            </a>
+            <a
+              href={`https://wa.me/${waDigits(siteConfig.whatsapp)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#1a7a43] px-6 text-sm font-semibold text-white active:scale-95"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
+            </a>
+          </div>
+          <ul className="space-y-1">
+            <li className="flex min-h-11 items-center gap-3">
+              <MapPin className="text-gold size-5 shrink-0" aria-hidden="true" />
               <span>{siteConfig.address}</span>
             </li>
             {siteConfig.phones.map((p, i) => (
               <li key={p} className="flex gap-3">
-                <Phone className="text-gold mt-1 size-5" aria-hidden="true" />
+                <Phone className="text-gold size-5 shrink-0" aria-hidden="true" />
                 <span className="flex flex-wrap gap-x-3">
-                  <a href={`tel:${p}`} className="hover:underline">
-                    {formatPhone(p)}
+                  <a
+                    href={`tel:${p}`}
+                    className="inline-flex min-h-11 items-center hover:underline"
+                  >
+                    <bdi dir="ltr">{formatPhone(p)}</bdi>
                   </a>
                   {i === 0 && (
                     <a
                       href={`https://wa.me/${waDigits(p)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-burgundy font-semibold hover:underline"
+                      className="text-burgundy inline-flex min-h-11 items-center font-semibold hover:underline"
                     >
                       WhatsApp
                     </a>
@@ -63,14 +82,17 @@ export default async function ContactPage({
                 </span>
               </li>
             ))}
-            <li className="flex gap-3">
-              <Mail className="text-gold mt-1 size-5" aria-hidden="true" />
-              <a href={`mailto:${siteConfig.email}`} className="hover:underline">
+            <li className="flex min-h-11 items-center gap-3">
+              <Mail className="text-gold size-5 shrink-0" aria-hidden="true" />
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex min-h-11 items-center hover:underline"
+              >
                 {siteConfig.email}
               </a>
             </li>
-            <li className="flex gap-3">
-              <Clock className="text-gold mt-1 size-5" aria-hidden="true" />
+            <li className="flex min-h-11 items-center gap-3">
+              <Clock className="text-gold size-5 shrink-0" aria-hidden="true" />
               <span>{site.hours}</span>
             </li>
           </ul>

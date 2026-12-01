@@ -20,9 +20,9 @@ export default function ExperiencesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-white">Experiences</h1>
+          <h1 className="text-2xl font-bold break-words text-white md:text-3xl">Experiences</h1>
           <p className="mt-1 text-sm text-white/60">{filtered.length} experiences available</p>
         </div>
         <Button className="bg-[#D4B483] text-black hover:bg-[#D4B483]/90">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { siteConfig, formatPhone } from "@/lib/site-config";
+import { FooterAccordion } from "@/components/footer-accordion";
 import { SocialIcons } from "@/components/social-icons";
 import { waLink } from "@/lib/whatsapp";
 import { L } from "@/lib/use-lang";
@@ -65,29 +66,33 @@ export function SiteFooter() {
               <L en="Contact" ar="تواصل معنا" />
             </h3>
             <hr className="divider-champagne my-3" />
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-1 text-sm">
               <li>
                 <a
                   href={waLink("Hi Aerovy, I'd like some help planning a trip.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-champagne flex items-center gap-2"
+                  className="hover:text-champagne flex min-h-11 items-center gap-2"
                 >
                   <MessageCircle className="size-4" aria-hidden="true" />{" "}
-                  {formatPhone(siteConfig.whatsapp)}
+                  <bdi dir="ltr">{formatPhone(siteConfig.whatsapp)}</bdi>
                 </a>
               </li>
               {siteConfig.phones.slice(1).map((p) => (
                 <li key={p}>
-                  <a href={`tel:${p}`} className="hover:text-champagne flex items-center gap-2">
-                    <Phone className="size-4" aria-hidden="true" /> {formatPhone(p)}
+                  <a
+                    href={`tel:${p}`}
+                    className="hover:text-champagne flex min-h-11 items-center gap-2"
+                  >
+                    <Phone className="size-4" aria-hidden="true" />{" "}
+                    <bdi dir="ltr">{formatPhone(p)}</bdi>
                   </a>
                 </li>
               ))}
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="hover:text-champagne flex items-center gap-2"
+                  className="hover:text-champagne flex min-h-11 items-center gap-2"
                 >
                   <Mail className="size-4" aria-hidden="true" /> {siteConfig.email}
                 </a>
@@ -97,7 +102,7 @@ export function SiteFooter() {
                   href={mapHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-champagne flex items-start gap-2"
+                  className="hover:text-champagne flex min-h-11 items-start gap-2 py-2"
                 >
                   <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{" "}
                   {siteConfig.address}
@@ -120,7 +125,11 @@ export function SiteFooter() {
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {legal.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-champagne py-2">
+              <Link
+                key={l.href}
+                href={l.href}
+                className="hover:text-champagne inline-flex min-h-11 min-w-11 items-center justify-center px-1"
+              >
                 {l.label}
               </Link>
             ))}
@@ -139,18 +148,19 @@ function FooterCol({
   items: { href: string; en: string; ar: string }[];
 }) {
   return (
-    <div>
-      <h3 className="font-display text-champagne text-base font-semibold">{title}</h3>
-      <hr className="divider-champagne my-3" />
+    <FooterAccordion title={title}>
       <ul className="space-y-1 text-sm">
         {items.map((l) => (
           <li key={l.href + l.en}>
-            <Link href={l.href} className="hover:text-champagne inline-block py-1.5">
+            <Link
+              href={l.href}
+              className="hover:text-champagne inline-flex min-h-11 min-w-11 items-center justify-center px-1"
+            >
               <L en={l.en} ar={l.ar} />
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </FooterAccordion>
   );
 }
