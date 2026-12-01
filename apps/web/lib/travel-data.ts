@@ -54,7 +54,7 @@ export const destinations: Destination[] = [
     name: "Georgia",
     country: "Georgia",
     region: "europe",
-    image: U("1512100356356-de1b84283e18"),
+    image: U("1565008576549-57569a49371d"),
     blurb: "Tbilisi, Kazbegi and wine country",
     visa: "Visa-free or e-visa for most UAE residents. We confirm for your nationality.",
     intro:
@@ -69,7 +69,7 @@ export const destinations: Destination[] = [
     name: "Azerbaijan",
     country: "Azerbaijan",
     region: "europe",
-    image: U("1519681393784-d120267933ba"),
+    image: U("1596306499398-8d88944a5ec4"),
     blurb: "Baku skyline and Gabala mountains",
     visa: "E-visa available online for UAE residents in most cases.",
     intro:
@@ -84,7 +84,7 @@ export const destinations: Destination[] = [
     name: "Armenia",
     country: "Armenia",
     region: "europe",
-    image: U("1500375592092-40eb2168fd21"),
+    image: U("1600758208050-a22f17dc5bb9"),
     blurb: "Yerevan, monasteries and Lake Sevan",
     visa: "Visa on arrival or e-visa for most UAE residents.",
     intro:
@@ -129,7 +129,7 @@ export const destinations: Destination[] = [
     name: "Maldives",
     country: "Maldives",
     region: "indian-ocean",
-    image: U("1506929562872-bb421503ef21"),
+    image: U("1573843981267-be1999ff37cd"),
     blurb: "Overwater villas and coral lagoons",
     visa: "Free 30-day visa on arrival for all nationalities.",
     intro:
@@ -144,7 +144,7 @@ export const destinations: Destination[] = [
     name: "Sri Lanka",
     country: "Sri Lanka",
     region: "indian-ocean",
-    image: U("1548013146-72479768bada"),
+    image: U("1566296314736-6eaac1ca0cb9"),
     blurb: "Tea hills, beaches and wildlife",
     visa: "ETA required. We process it for you.",
     intro:
@@ -186,7 +186,7 @@ export const destinations: Destination[] = [
     name: "Malaysia",
     country: "Malaysia",
     region: "asia",
-    image: U("1513326738677-b964603b136d"),
+    image: U("1597148543182-830ef7bbb904"),
     blurb: "Kuala Lumpur, Langkawi and Penang",
     visa: "Visa-free or e-visa depending on nationality.",
     intro:
@@ -213,7 +213,7 @@ export const destinations: Destination[] = [
     name: "Switzerland",
     country: "Switzerland",
     region: "europe",
-    image: U("1493246507139-91e8fad9978e"),
+    image: U("1545161296-d9c2c241f2ad"),
     blurb: "Alpine lakes, trains and peaks",
     visa: "Schengen visa required for most UAE residents. We assist.",
     intro:

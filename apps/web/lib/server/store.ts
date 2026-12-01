@@ -289,13 +289,32 @@ function seed(): Collections {
   };
 }
 
+// Photos that showed the wrong place; rewrite them in data persisted before the fix.
+const PHOTO_FIXES: Record<string, string> = {
+  "1512100356356-de1b84283e18": "1565008576549-57569a49371d",
+  "1519681393784-d120267933ba": "1596306499398-8d88944a5ec4",
+  "1500375592092-40eb2168fd21": "1600758208050-a22f17dc5bb9",
+  "1548013146-72479768bada": "1566296314736-6eaac1ca0cb9",
+  "1513326738677-b964603b136d": "1597148543182-830ef7bbb904",
+  "1493246507139-91e8fad9978e": "1545161296-d9c2c241f2ad",
+  "1506929562872-bb421503ef21": "1573843981267-be1999ff37cd",
+};
+function fixPhotos<T>(data: T): T {
+  let json = JSON.stringify(data);
+  for (const [from, to] of Object.entries(PHOTO_FIXES)) json = json.split(from).join(to);
+  return JSON.parse(json) as T;
+}
+
 let cache: Collections | null = null;
 let queue: Promise<unknown> = Promise.resolve();
 
 async function load(): Promise<Collections> {
   if (cache) return cache;
   try {
-    cache = { ...seed(), ...(JSON.parse(await fs.readFile(FILE, "utf8")) as Partial<Collections>) };
+    cache = fixPhotos({
+      ...seed(),
+      ...(JSON.parse(await fs.readFile(FILE, "utf8")) as Partial<Collections>),
+    });
   } catch {
     cache = seed();
     await persist(cache);

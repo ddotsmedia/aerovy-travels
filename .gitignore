@@ -57,3 +57,4 @@ packages/db/prisma/dev.db*
 
 .data/
 .dev.log
+screenshots/

@@ -57,15 +57,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     link,
   }));
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          playfair.variable,
-          inter.variable,
-          plexArabic.variable,
-          "bg-bg text-text min-h-dvh pb-14 font-sans antialiased lg:pb-0",
-        )}
-      >
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(playfair.variable, inter.variable, plexArabic.variable)}
+    >
+      <body className={cn("bg-bg text-text min-h-dvh pb-14 font-sans antialiased lg:pb-0")}>
         <TRPCProvider>
           <ThemeProvider
             attribute="class"
