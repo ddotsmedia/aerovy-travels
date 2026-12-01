@@ -2,6 +2,7 @@ import "server-only";
 import { promises as fs } from "node:fs";
 import { dirname, join } from "node:path";
 import { destinations, getDestination } from "../travel-data";
+import { routeSeeds } from "../routes";
 
 // File-backed JSON store (single container). Set DATA_DIR to a mounted volume to persist across deploys.
 const FILE = join(process.env.DATA_DIR || join(process.cwd(), ".data"), "aerovy-data.json");
@@ -87,8 +88,20 @@ export type Booking = {
   webhookIds: string[];
 };
 export type Lead = { id: string; createdAt: string; event: string; page: string };
+export type FlightRoute = {
+  id: string;
+  code: string; // destination airport code, e.g. COK
+  city: string;
+  country: string;
+  image: string;
+  fareFrom?: number; // AED, optional: hidden on the site when empty or 0
+  order: number;
+  active: boolean;
+  sample?: boolean;
+};
 
 export type Collections = {
+  routes: FlightRoute[];
   packages: Package[];
   deals: Deal[];
   promotions: Promotion[];
@@ -99,6 +112,7 @@ export type Collections = {
 };
 export type CollectionName = keyof Collections;
 export const COLLECTIONS: CollectionName[] = [
+  "routes",
   "packages",
   "deals",
   "promotions",
@@ -214,6 +228,13 @@ function seed(): Collections {
     };
   };
   return {
+    routes: routeSeeds.map((r, i) => ({
+      id: `route-${r.code.toLowerCase()}`,
+      ...r,
+      order: i + 1,
+      active: true,
+      sample: true,
+    })),
     packages: pk,
     deals: [
       mk("georgia", 0),
@@ -369,4 +390,8 @@ export async function activePromotions(kind: Promotion["kind"]) {
   return (await getAll("promotions"))
     .filter((p) => p.kind === kind && p.active && !p.sample && inDate(p.startsAt, p.endsAt))
     .sort((a, b) => a.order - b.order);
+}
+
+export async function activeRoutes() {
+  return (await getAll("routes")).filter((r) => r.active).sort((a, b) => a.order - b.order);
 }

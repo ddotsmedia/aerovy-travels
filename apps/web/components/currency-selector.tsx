@@ -32,7 +32,7 @@ export function CurrencySelector({ glass = false }: { glass?: boolean }) {
         onClick={() => setOpen((o) => !o)}
         className={`flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm transition-colors ${
           glass
-            ? "border-white/30 bg-black/25 text-white backdrop-blur-sm hover:border-white/60"
+            ? "border-white/30 bg-white/10 text-white hover:border-white/60 hover:bg-white/20"
             : "border-border bg-bg text-ink hover:border-brand-primary"
         }`}
         aria-haspopup="listbox"

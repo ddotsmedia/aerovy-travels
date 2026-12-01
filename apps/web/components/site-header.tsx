@@ -13,14 +13,44 @@ import { LangToggle } from "./lang-toggle";
 import { L, useLang } from "@/lib/use-lang";
 import { TrackedWhatsApp, trackLead } from "./whatsapp-button";
 
-const links = [
-  { href: "/deals", en: "Deals", ar: "العروض" },
+const before = [
+  { href: "/flights", en: "Flights", ar: "الطيران" },
+  { href: "/hotels", en: "Hotels", ar: "الفنادق" },
   { href: "/visa", en: "Visa", ar: "التأشيرات" },
-  { href: "/flights", en: "Flights & Hotels", ar: "الطيران والفنادق" },
+];
+const after = [
+  { href: "/deals", en: "Deals", ar: "العروض" },
   { href: "/about", en: "About", ar: "من نحن" },
   { href: "/contact", en: "Contact", ar: "اتصل بنا" },
 ];
 const HELP_MSG = "Hi Aerovy, I'd like some help planning a holiday.";
+
+function NavLink({
+  href,
+  active,
+  children,
+  ...rest
+}: {
+  href: string;
+  active: boolean;
+  children: React.ReactNode;
+  "aria-expanded"?: boolean;
+  "aria-haspopup"?: "true";
+  onFocus?: () => void;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={`hover:text-champagne inline-flex items-center gap-1 border-b-2 py-1 transition-colors ${
+        active ? "border-champagne" : "border-transparent"
+      }`}
+      {...rest}
+    >
+      {children}
+    </Link>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -48,7 +78,9 @@ export function SiteHeader() {
     <>
       <header
         className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
-          overHero ? "bg-transparent text-white" : "text-ink bg-white shadow-md"
+          overHero
+            ? "bg-gradient-to-b from-[rgba(74,20,32,0.92)] to-[rgba(74,20,32,0)] text-white"
+            : "bg-burgundy text-white shadow-md"
         }`}
         onMouseLeave={() => setMega(false)}
       >
@@ -60,7 +92,7 @@ export function SiteHeader() {
               width={160}
               height={128}
               priority
-              className={`h-10 w-auto ${overHero ? "brightness-0 invert" : ""}`}
+              className="h-10 w-auto brightness-0 invert"
             />
           </Link>
 
@@ -68,44 +100,46 @@ export function SiteHeader() {
             className="hidden items-center gap-7 text-sm font-medium lg:flex"
             aria-label="Primary"
           >
-            <Link href="/" className="hover:text-champagne">
-              <L en="Home" ar="الرئيسية" />
-            </Link>
+            {before.map((l) => (
+              <NavLink key={l.href} href={l.href} active={pathname.startsWith(l.href)}>
+                {lang === "ar" ? l.ar : l.en}
+              </NavLink>
+            ))}
             <div onMouseEnter={() => setMega(true)}>
-              <Link
+              <NavLink
                 href="/holidays"
-                className="hover:text-champagne inline-flex items-center gap-1"
+                active={pathname.startsWith("/holidays")}
                 aria-expanded={mega}
                 aria-haspopup="true"
                 onFocus={() => setMega(true)}
               >
                 <L en="Holidays" ar="العطلات" />
                 <ChevronDown className="size-3.5" aria-hidden="true" />
-              </Link>
+              </NavLink>
             </div>
-            {links.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-champagne">
+            {after.map((l) => (
+              <NavLink key={l.href} href={l.href} active={pathname.startsWith(l.href)}>
                 {lang === "ar" ? l.ar : l.en}
-              </Link>
+              </NavLink>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
             <div className="hidden md:block">
-              <CurrencySelector glass={overHero} />
+              <CurrencySelector glass />
             </div>
-            <LangToggle glass={overHero} />
+            <LangToggle glass />
             <TrackedWhatsApp
               message={HELP_MSG}
               aria-label="WhatsApp"
-              className="hidden size-11 items-center justify-center rounded-full hover:bg-black/5 md:flex"
+              className="hidden size-11 items-center justify-center rounded-full hover:bg-white/10 md:flex"
               event="header_whatsapp"
             >
               <MessageCircle className="size-5" aria-hidden="true" />
             </TrackedWhatsApp>
             <Link
               href="/contact?type=quote#enquiry"
-              className="btn-lux bg-champagne text-ink hover:bg-brand-accent hidden h-11 items-center rounded-full px-6 text-xs font-semibold md:inline-flex"
+              className="btn-lux border-champagne hover:bg-champagne hover:text-burgundy-dark hidden h-11 items-center rounded-full border-2 px-6 text-xs font-semibold text-white md:inline-flex"
             >
               <L en="Get a Quote" ar="احصل على عرض" />
             </Link>
@@ -178,9 +212,11 @@ export function SiteHeader() {
               <X className="size-6" />
             </button>
             <nav className="flex flex-col text-lg" aria-label="Mobile">
-              <Link href="/" className="border-b border-[#e9dfcf] py-3.5">
-                <L en="Home" ar="الرئيسية" />
-              </Link>
+              {before.map((l) => (
+                <Link key={l.href} href={l.href} className="border-b border-[#e9dfcf] py-3.5">
+                  {lang === "ar" ? l.ar : l.en}
+                </Link>
+              ))}
               <button
                 className="flex items-center justify-between border-b border-[#e9dfcf] py-3.5 text-start"
                 aria-expanded={acc}
@@ -212,7 +248,7 @@ export function SiteHeader() {
                   ))}
                 </div>
               )}
-              {links.map((l) => (
+              {after.map((l) => (
                 <Link key={l.href} href={l.href} className="border-b border-[#e9dfcf] py-3.5">
                   {lang === "ar" ? l.ar : l.en}
                 </Link>
@@ -223,7 +259,7 @@ export function SiteHeader() {
             </div>
             <Link
               href="/contact?type=quote#enquiry"
-              className="btn-lux bg-champagne mt-6 inline-flex h-12 items-center justify-center rounded-full text-xs font-semibold"
+              className="btn-lux bg-burgundy mt-6 inline-flex h-12 items-center justify-center rounded-full text-xs font-semibold text-white"
             >
               <L en="Get a Quote" ar="احصل على عرض" />
             </Link>
@@ -256,7 +292,7 @@ export function SiteHeader() {
         )}
         <Link
           href="/contact?type=quote#enquiry"
-          className="bg-champagne flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold"
+          className="bg-burgundy flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-white"
         >
           <FileText className="size-5" aria-hidden="true" />
           <L en="Quote" ar="عرض سعر" />

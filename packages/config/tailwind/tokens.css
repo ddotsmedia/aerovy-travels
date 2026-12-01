@@ -28,6 +28,8 @@
   /* Aerovy luxury palette. */
   --burgundy: #6b1e2e;
   --burgundy-dark: #4a1420;
+  --burgundy-light: #8a2e42;
+  --burgundy-tint: #f6edef;
   --champagne: #d4b483;
   --gold-text: #a8834a;
   --ivory: #faf7f2;
@@ -68,6 +70,8 @@
   --color-brand-accent: var(--brand-accent);
   --color-burgundy: var(--burgundy);
   --color-burgundy-dark: var(--burgundy-dark);
+  --color-burgundy-light: var(--burgundy-light);
+  --color-burgundy-tint: var(--burgundy-tint);
   --color-champagne: var(--champagne);
   --color-gold: var(--gold-text);
   --color-ivory: var(--ivory);

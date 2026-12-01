@@ -1,42 +1,50 @@
 import Link from "next/link";
-import { Plane, Hotel, FileCheck2, ShieldPlus, Building2, Palmtree, Star } from "lucide-react";
-import { HeroSlider, type Slide } from "@/components/home/hero-slider";
-import { QuickEnquiryBar } from "@/components/home/quick-enquiry-bar";
+import {
+  Plane,
+  Hotel,
+  FileCheck2,
+  ShieldPlus,
+  Car,
+  Palmtree,
+  Star,
+  MessageCircle,
+  Phone,
+  BadgeCheck,
+  Headset,
+  Search,
+} from "lucide-react";
+import { FlightHero } from "@/components/flights/flight-hero";
+import { FlightSearch } from "@/components/flights/flight-search";
+import { PopularRoutes } from "@/components/flights/popular-routes";
 import { OfferBand } from "@/components/home/offer-band";
 import { Counter } from "@/components/home/counter";
 import { DealsCarousel } from "@/components/deals/deals-carousel";
-import { DestinationCard } from "@/components/destination-card";
 import { NewsletterCta } from "@/components/home/newsletter-cta";
 import { TrustStrip } from "@/components/trust-strip";
+import { JsonLd } from "@/components/JsonLd";
+import { TrackedWhatsApp } from "@/components/whatsapp-button";
 import { Section, SectionTitle } from "@/components/section";
 import { L } from "@/lib/use-lang";
-import { destinations, getDestination } from "@/lib/travel-data";
-import { siteConfig } from "@/lib/site-config";
-import { activeDeals, activePromotions, publishedPackages } from "@/lib/server/store";
+import { getDestination } from "@/lib/travel-data";
+import { siteConfig, hasPhone, hasWhatsapp } from "@/lib/site-config";
+import { activeDeals, activePromotions, activeRoutes } from "@/lib/server/store";
 import { getReviews } from "@/lib/server/reviews";
-import { pageMeta } from "@/lib/seo";
+import { flightServiceLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Luxury Holiday Packages from Abu Dhabi & Dubai | Aerovy",
+  title: "Cheap Flights & Travel Agency in Abu Dhabi | Aerovy Travels",
   description:
-    "Handcrafted holiday packages, flights, hotels and visas for UAE residents. Georgia, Turkey, Maldives, Thailand and more. Get a free quote on WhatsApp.",
+    "Flight tickets from Abu Dhabi & Dubai at the best fares, plus visas, hotels and insurance for UAE residents. Get a quote from our agents in 30 minutes.",
   path: "/",
 });
 
 const services = [
   {
-    Icon: Palmtree,
-    en: "Holiday Packages",
-    ar: "باقات العطلات",
-    href: "/holidays",
-    d: "Handcrafted trips with hotels, transfers and tours.",
-  },
-  {
     Icon: Plane,
     en: "Flights",
     ar: "الطيران",
     href: "/flights",
-    d: "Competitive fares from Abu Dhabi and Dubai.",
+    d: "Best fares from Abu Dhabi and Dubai to 120+ airports.",
   },
   {
     Icon: Hotel,
@@ -47,8 +55,8 @@ const services = [
   },
   {
     Icon: FileCheck2,
-    en: "Visa",
-    ar: "التأشيرات",
+    en: "Visa Services",
+    ar: "خدمات التأشيرة",
     href: "/visa",
     d: "Fast, guided visa applications for UAE residents.",
   },
@@ -60,77 +68,81 @@ const services = [
     d: "Cover for medical, baggage and cancellations.",
   },
   {
-    Icon: Building2,
-    en: "Corporate & Group",
-    ar: "الشركات والمجموعات",
-    href: "/corporate",
-    d: "Tailored itineraries for teams and families.",
+    Icon: Car,
+    en: "Airport Transfers",
+    ar: "التوصيل من وإلى المطار",
+    href: "/transfers",
+    d: "Meet-and-greet and private transfers at both ends.",
+  },
+  {
+    Icon: Palmtree,
+    en: "Holiday Packages",
+    ar: "باقات العطلات",
+    href: "/holidays",
+    d: "Handcrafted trips with hotels, transfers and tours.",
   },
 ];
 
+const visaSlugs = ["georgia", "turkey", "egypt", "thailand", "azerbaijan", "armenia"];
+
 export default async function HomePage() {
-  const [pkgs, deals, banners, reviewData] = await Promise.all([
-    publishedPackages(),
+  const [routes, deals, banners, reviewData] = await Promise.all([
+    activeRoutes(),
     activeDeals(),
     activePromotions("banner"),
     getReviews(),
   ]);
-  const from = (slug: string) => pkgs.find((p) => p.destination === slug)?.priceFrom;
-  const heroSlugs = ["maldives", "georgia", "switzerland"];
-  const slides: Slide[] = heroSlugs.map((slug) => {
-    const d = getDestination(slug)!;
-    const price = from(slug);
-    return {
-      slug,
-      image: d.image,
-      title: `Discover ${d.name}`,
-      titleAr: `اكتشف ${d.name}`,
-      offer: price ? `Holiday packages from AED ${price.toLocaleString("en")} per person` : d.blurb,
-      offerAr: price ? `باقات تبدأ من ${price.toLocaleString("en")} درهم للشخص` : d.blurb,
-      href: `/holidays/${d.region}/${d.slug}`,
-    };
-  });
-  const popular = destinations.slice(0, 8);
   const banner = banners[0];
+  const visaDests = visaSlugs.map((s) => getDestination(s)).filter((d) => d !== undefined);
+  const points = [
+    { Icon: Search, en: "Best-fare check across airlines", ar: "مقارنة الأسعار بين شركات الطيران" },
+    { Icon: Headset, en: "24/7 WhatsApp support", ar: "دعم واتساب على مدار الساعة" },
+    siteConfig.licence && {
+      Icon: BadgeCheck,
+      en: "Licensed UAE travel agency",
+      ar: "وكالة سفر مرخصة في الإمارات",
+    },
+  ].filter(Boolean) as { Icon: typeof Search; en: string; ar: string }[];
 
   return (
     <>
-      <HeroSlider slides={slides} />
-      <QuickEnquiryBar />
+      <JsonLd data={flightServiceLd()} />
+      <FlightHero />
 
-      {deals.length > 0 && (
-        <Section>
-          <div className="relative">
+      <section className="bg-burgundy px-4 pt-0 pb-14 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto -mt-16 max-w-6xl">
+          <FlightSearch />
+        </div>
+      </section>
+
+      {routes.length > 0 && (
+        <section className="bg-burgundy-dark px-4 py-16 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl">
             <SectionTitle
-              eyebrow={<L en="Limited-time offers" ar="عروض لفترة محدودة" />}
-              title={<L en="Featured Travel Deals" ar="أبرز عروض السفر" />}
+              light
+              eyebrow={<L en="Popular routes" ar="وجهات رائجة" />}
+              title={<L en="Where our travellers fly" ar="وجهات مسافرينا" />}
+              sub={
+                <L
+                  en="Pick a route and we prefill the search for you."
+                  ar="اختر وجهتك ونعبّئ البحث لك."
+                />
+              }
             />
-            <DealsCarousel deals={deals.map((d) => ({ ...d }))} />
-            <div className="mt-2 text-center">
-              <Link
-                href="/deals"
-                className="btn-lux text-burgundy text-xs font-semibold underline underline-offset-4"
-              >
-                <L en="See all deals" ar="عرض كل العروض" />
-              </Link>
-            </div>
+            <PopularRoutes
+              routes={routes.map(({ code, city, country, image, fareFrom }) => ({
+                code,
+                city,
+                country,
+                image,
+                fareFrom,
+              }))}
+            />
           </div>
-        </Section>
+        </section>
       )}
 
       {banner && <OfferBand banner={{ ...banner }} />}
-
-      <Section className="bg-ivory">
-        <SectionTitle
-          eyebrow={<L en="Where to next" ar="وجهتك القادمة" />}
-          title={<L en="Popular Destinations" ar="الوجهات الأكثر طلباً" />}
-        />
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-          {popular.map((d) => (
-            <DestinationCard key={d.slug} d={d} from={from(d.slug)} />
-          ))}
-        </div>
-      </Section>
 
       <Section>
         <SectionTitle
@@ -139,34 +151,32 @@ export default async function HomePage() {
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ Icon, en, ar, href, d }) => (
-            <Link key={href} href={href} className="card-lux text-ink block bg-white p-6">
-              <span className="bg-champagne/25 text-burgundy flex size-14 items-center justify-center rounded-full">
+            <Link
+              key={href}
+              href={href}
+              className="card-lux text-ink block border border-[#efe6d8] bg-white p-6"
+            >
+              <span className="border-champagne text-burgundy flex size-14 items-center justify-center rounded-full border-2 bg-white">
                 <Icon className="size-6" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 text-xl font-semibold">
+              <h3 className="text-burgundy mt-4 text-xl font-semibold">
                 <L en={en} ar={ar} />
               </h3>
-              <p className="text-ink/70 mt-1 text-sm">{d}</p>
+              <p className="text-ink/75 mt-1 text-sm">{d}</p>
             </Link>
           ))}
         </div>
       </Section>
 
-      <section className="bg-burgundy-dark px-4 py-16 text-white sm:px-6 lg:px-8">
+      <section className="bg-burgundy px-4 py-16 text-white sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionTitle
             light
             eyebrow={<L en="Why Aerovy" ar="لماذا أيروفي" />}
             title={<L en="Travel, handled with care" ar="سفر بعناية واهتمام" />}
-            sub={
-              <L
-                en="We are a UAE-based team that plans every trip personally, from the first message to your safe return. No call-centre scripts, just people who know the destinations."
-                ar="فريق مقره الإمارات يخطط كل رحلة بشكل شخصي من أول رسالة حتى عودتك بسلام."
-              />
-            }
           />
           {Object.values(siteConfig.stats).some(Boolean) && (
-            <dl className="grid grid-cols-2 gap-6 text-center lg:grid-cols-4">
+            <dl className="mb-10 grid grid-cols-2 gap-6 text-center lg:grid-cols-4">
               {(
                 [
                   ["travellers", "Happy travellers", "مسافر سعيد"],
@@ -177,22 +187,77 @@ export default async function HomePage() {
               )
                 .filter(([k]) => siteConfig.stats[k])
                 .map(([k, en, ar]) => (
-                  <div key={k} className="rounded-2xl border border-white/15 p-6">
+                  <div key={k} className="rounded-2xl border border-white/25 p-6">
                     <dd className="font-display text-champagne text-4xl font-bold">
                       <Counter value={siteConfig.stats[k]} />
                     </dd>
-                    <dt className="mt-1 text-sm text-white/80">
+                    <dt className="mt-1 text-sm text-white/90">
                       <L en={en} ar={ar} />
                     </dt>
                   </div>
                 ))}
             </dl>
           )}
+          <ul className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-3">
+            {points.map(({ Icon, en, ar }) => (
+              <li key={en} className="flex items-center gap-3 rounded-2xl bg-white/10 p-5">
+                <Icon className="text-champagne size-7 shrink-0" aria-hidden="true" />
+                <span className="font-medium">
+                  <L en={en} ar={ar} />
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
+      <Section className="bg-burgundy-tint">
+        <SectionTitle
+          eyebrow={<L en="Visa help" ar="مساعدة التأشيرات" />}
+          title={<L en="Visas for UAE residents" ar="تأشيرات لمقيمي الإمارات" />}
+        />
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {visaDests.map((d) => (
+            <li key={d.slug}>
+              <Link
+                href={`/visa/${d.slug}`}
+                className="text-burgundy hover:border-burgundy block rounded-xl border border-[#e3cfd4] bg-white px-4 py-4 text-center text-sm font-semibold transition-colors"
+              >
+                {d.country}
+                <span className="text-ink/70 mt-0.5 block text-xs font-normal">
+                  <L en="Visa guide" ar="دليل التأشيرة" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-center">
+          <Link href="/visa" className="text-burgundy text-sm font-semibold underline">
+            <L en="All visa services" ar="كل خدمات التأشيرة" />
+          </Link>
+        </p>
+      </Section>
+
+      {deals.length > 0 && (
+        <Section>
+          <SectionTitle
+            eyebrow={<L en="Limited-time offers" ar="عروض لفترة محدودة" />}
+            title={<L en="Featured holiday deals" ar="أبرز عروض العطلات" />}
+          />
+          <DealsCarousel deals={deals.slice(0, 3).map((d) => ({ ...d }))} />
+          <p className="mt-2 text-center">
+            <Link
+              href="/holidays"
+              className="text-burgundy text-sm font-semibold underline underline-offset-4"
+            >
+              <L en="View all holidays" ar="عرض كل العطلات" />
+            </Link>
+          </p>
+        </Section>
+      )}
+
       {reviewData && (
-        <Section className="bg-ivory">
+        <Section className="bg-burgundy-tint">
           <SectionTitle
             eyebrow={<L en="Reviews" ar="آراء العملاء" />}
             title={<L en="What our travellers say" ar="ماذا يقول مسافرونا" />}
@@ -205,13 +270,13 @@ export default async function HomePage() {
           <div className="grid gap-5 md:grid-cols-3">
             {reviewData.reviews.slice(0, 3).map((r, i) => (
               <figure key={i} className="card-lux text-ink bg-white p-6">
-                <div className="text-champagne flex" aria-label={`${r.rating} out of 5 stars`}>
+                <div className="text-burgundy flex" aria-label={`${r.rating} out of 5 stars`}>
                   {Array.from({ length: Math.round(r.rating) }).map((_, s) => (
                     <Star key={s} className="size-4 fill-current" aria-hidden="true" />
                   ))}
                 </div>
                 <blockquote className="mt-3 text-sm leading-relaxed">{r.text}</blockquote>
-                <figcaption className="text-ink/60 mt-4 text-xs font-semibold">
+                <figcaption className="text-ink/70 mt-4 text-xs font-semibold">
                   {r.author}
                 </figcaption>
               </figure>
@@ -221,6 +286,46 @@ export default async function HomePage() {
       )}
 
       <TrustStrip />
+
+      <section className="bg-burgundy px-4 py-14 text-center text-white sm:px-6 lg:px-8">
+        <h2 className="text-3xl font-semibold sm:text-4xl">
+          <L en="Need a fare today?" ar="تحتاج سعراً اليوم؟" />
+        </h2>
+        <p className="mx-auto mt-3 max-w-xl text-white/90">
+          <L
+            en="Message an agent with your route and dates. We reply with the best options."
+            ar="راسل أحد وكلائنا بمسارك وتواريخك وسنرد بأفضل الخيارات."
+          />
+        </p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <a
+            href="#search"
+            className="btn-lux text-burgundy-dark inline-flex h-12 items-center rounded-full bg-white px-8 text-xs font-semibold hover:bg-[#f6edef]"
+          >
+            <L en="Search Flights" ar="ابحث عن رحلات" />
+          </a>
+          {hasWhatsapp && (
+            <TrackedWhatsApp
+              message="Hi Aerovy, I need a flight fare today."
+              event="cta_band_whatsapp"
+              className="btn-lux hover:text-burgundy-dark inline-flex h-12 items-center gap-2 rounded-full border border-white px-8 text-xs font-semibold text-white hover:bg-white"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
+              WhatsApp
+            </TrackedWhatsApp>
+          )}
+          {hasPhone && (
+            <a
+              href={`tel:${siteConfig.phone}`}
+              className="btn-lux border-champagne hover:bg-champagne hover:text-burgundy-dark inline-flex h-12 items-center gap-2 rounded-full border px-8 text-xs font-semibold text-white"
+            >
+              <Phone className="size-4" aria-hidden="true" />
+              <L en="Call" ar="اتصل" />
+            </a>
+          )}
+        </div>
+      </section>
+
       <NewsletterCta />
     </>
   );

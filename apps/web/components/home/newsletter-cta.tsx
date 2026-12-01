@@ -2,15 +2,18 @@ import { L } from "@/lib/use-lang";
 
 export function NewsletterCta() {
   return (
-    <section className="bg-white">
+    <section className="bg-burgundy-dark text-white">
       <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
-        <h2 className="text-burgundy text-3xl font-semibold sm:text-4xl">
-          <L en="Holiday offers, straight to your inbox" ar="عروض العطلات إلى بريدك" />
-        </h2>
-        <p className="text-ink/70 mt-3">
+        <h2 className="text-3xl font-semibold text-white sm:text-4xl">
           <L
-            en="New packages and limited-time deals for UAE travellers. Unsubscribe any time."
-            ar="باقات جديدة وعروض محدودة لمسافري الإمارات. يمكنك إلغاء الاشتراك في أي وقت."
+            en="Fare alerts & travel offers, straight to your inbox"
+            ar="تنبيهات الأسعار وعروض السفر إلى بريدك"
+          />
+        </h2>
+        <p className="mt-3 text-white/85">
+          <L
+            en="Fare drops, new packages and limited-time deals for UAE travellers. Unsubscribe any time."
+            ar="تخفيضات الأسعار وباقات جديدة وعروض محدودة لمسافري الإمارات. يمكنك إلغاء الاشتراك في أي وقت."
           />
         </p>
         <form
@@ -25,12 +28,12 @@ export function NewsletterCta() {
               name="email"
               required
               placeholder="you@example.com"
-              className="focus:border-burgundy text-ink h-12 w-full rounded-full border border-[#e9dfcf] px-5 text-sm outline-none"
+              className="focus:ring-champagne/50 text-ink h-12 w-full rounded-full border border-[#e9dfcf] bg-white px-5 text-sm outline-none focus:ring-4"
             />
           </label>
           <button
             type="submit"
-            className="btn-lux bg-champagne text-ink hover:bg-brand-accent h-12 rounded-full px-8 text-xs font-semibold"
+            className="btn-lux bg-champagne text-burgundy-dark hover:bg-brand-accent h-12 rounded-full px-8 text-xs font-semibold"
           >
             <L en="Subscribe" ar="اشترك" />
           </button>

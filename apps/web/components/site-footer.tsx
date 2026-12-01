@@ -16,10 +16,11 @@ import { L } from "@/lib/use-lang";
 
 const quick = [
   { href: "/", en: "Home", ar: "الرئيسية" },
+  { href: "/flights", en: "Flights", ar: "الطيران" },
+  { href: "/hotels", en: "Hotels", ar: "الفنادق" },
+  { href: "/visa", en: "Visa", ar: "التأشيرات" },
   { href: "/holidays", en: "Holidays", ar: "العطلات" },
   { href: "/deals", en: "Deals", ar: "العروض" },
-  { href: "/visa", en: "Visa", ar: "التأشيرات" },
-  { href: "/flights", en: "Flights & Hotels", ar: "الطيران والفنادق" },
   { href: "/about", en: "About", ar: "من نحن" },
   { href: "/contact", en: "Contact", ar: "اتصل بنا" },
 ];

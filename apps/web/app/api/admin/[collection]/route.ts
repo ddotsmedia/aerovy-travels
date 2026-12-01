@@ -8,6 +8,21 @@ const strs = z.array(str).max(60);
 const date = z.string().max(40);
 
 const schemas = {
+  routes: z.object({
+    id: z.string().optional(),
+    code: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{3}$/),
+    city: str.min(2),
+    country: str,
+    image: str,
+    fareFrom: z.coerce.number().min(0).optional(),
+    order: z.coerce.number().int(),
+    active: z.boolean(),
+    sample: z.boolean().optional(),
+  }),
   packages: z.object({
     id: z.string().optional(),
     title: str.min(2),
@@ -65,6 +80,7 @@ const schemas = {
 
 type Editable = keyof typeof schemas;
 const readable: CollectionName[] = [
+  "routes",
   "packages",
   "deals",
   "promotions",

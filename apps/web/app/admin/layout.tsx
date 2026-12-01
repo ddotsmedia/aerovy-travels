@@ -22,6 +22,7 @@ import {
   FileText,
   Tag,
   UserCog,
+  Plane,
 } from "lucide-react";
 import { Button } from "@aerovy/ui";
 import { AdminToaster } from "@/components/admin/toaster";
@@ -41,15 +42,16 @@ const navItems = [
   { href: "/admin/promotions", label: "Promo codes", icon: Tag },
   { href: "/admin/promotions/messages", label: "Ticker & banners", icon: Megaphone },
   { href: "/admin/deals", label: "Deals", icon: Percent },
+  { href: "/admin/routes", label: "Flight routes", icon: Plane },
   { href: "/admin/staff", label: "Staff", icon: UserCog },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 const adminStyles = `
-  .admin-dark { background-color: #1F1015; color: white; }
-  .admin-sidebar { background-color: #4A1420; border-color: rgba(255,255,255,0.1); }
-  .admin-card { background-color: #2B1A20; border-color: rgba(255,255,255,0.1); }
-  .admin-input { background-color: #4A1420; border-color: rgba(255,255,255,0.1); color: white; }
+  .admin-dark { background-color: #3A0F1A; color: white; }
+  .admin-sidebar { background-color: #6B1E2E; border-color: rgba(255,255,255,0.1); }
+  .admin-card { background-color: #4A1420; border-color: rgba(255,255,255,0.1); }
+  .admin-input { background-color: #3A0F1A; border-color: rgba(255,255,255,0.1); color: white; }
   .admin-input:focus { border-color: #D4B483; }
   .admin-accent { color: #D4B483; }
   .admin-accent-bg { background-color: rgba(205, 160, 32, 0.15); }

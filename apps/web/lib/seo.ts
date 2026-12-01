@@ -50,6 +50,31 @@ export const agencyLd = () => ({
   sameAs: Object.values(siteConfig.social).filter(Boolean),
 });
 
+export const flightServiceLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Flight booking",
+  serviceType: "Flight ticket booking",
+  provider: { "@type": "TravelAgency", name: siteConfig.name, url: SITE_URL },
+  areaServed: [
+    { "@type": "City", name: "Abu Dhabi" },
+    { "@type": "City", name: "Dubai" },
+  ],
+  description:
+    "Flight tickets from Abu Dhabi and Dubai: our agents compare airlines and send the best fares, with hotels, visas and insurance handled by the same team.",
+  url: abs("/flights"),
+});
+
+export const faqLd = (faqs: { q: string; a: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+});
+
 export const breadcrumbLd = (items: { name: string; path: string }[]) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",

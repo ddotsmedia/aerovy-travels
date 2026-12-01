@@ -15,7 +15,11 @@ export function SectionTitle({
   return (
     <div className="mx-auto mb-10 max-w-2xl text-center">
       {eyebrow && (
-        <p className="text-gold text-xs font-semibold tracking-[0.3em] uppercase">{eyebrow}</p>
+        <p
+          className={`text-xs font-semibold tracking-[0.3em] uppercase ${light ? "text-champagne" : "text-burgundy-light"}`}
+        >
+          {eyebrow}
+        </p>
       )}
       <h2
         className={`mt-2 text-3xl font-semibold sm:text-4xl ${light ? "text-white" : "text-burgundy"}`}

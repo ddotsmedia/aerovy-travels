@@ -70,7 +70,7 @@ export default async function DestinationPage({ params }: P) {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href={`/contact?type=quote&dest=${d.slug}#enquiry`}
-            className="btn-lux bg-champagne text-ink inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold"
+            className="btn-lux bg-burgundy hover:bg-burgundy-dark inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold text-white"
           >
             Get a free quote
           </Link>

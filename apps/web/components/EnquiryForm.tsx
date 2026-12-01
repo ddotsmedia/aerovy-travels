@@ -201,7 +201,7 @@ export function EnquiryForm({
       <button
         type="submit"
         disabled={state === "sending"}
-        className={`btn-lux bg-champagne text-ink hover:bg-brand-accent shimmer-btn h-12 rounded-full px-6 text-xs font-semibold disabled:opacity-60 ${
+        className={`btn-lux bg-burgundy hover:bg-burgundy-dark shimmer-btn h-12 rounded-full px-6 text-xs font-semibold text-white disabled:opacity-60 ${
           bar ? "md:col-span-2 lg:col-span-2" : ""
         }`}
       >
