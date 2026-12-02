@@ -32,7 +32,10 @@ const arcs = DESTS.map((d, i) => {
   const dist = Math.hypot(x - A[0], y - A[1]);
   const cx = (A[0] + x) / 2;
   const cy = (A[1] + y) / 2 - Math.max(5, dist * 0.42);
-  return { ...d, x, y, d: `M${A[0]} ${A[1]}Q${f(cx)} ${f(cy)} ${x} ${y}`, i };
+  // Distinct durations (6.5-9.5s) and evenly spaced phases keep the planes spread along their arcs.
+  const dur = f(6.5 + (((i * 5) % 8) / 7) * 3);
+  const delay = -f((((i * 3) % 8) / 8) * dur);
+  return { ...d, x, y, dur, delay, d: `M${A[0]} ${A[1]}Q${f(cx)} ${f(cy)} ${x} ${y}`, i };
 });
 const pct = (v: number, max: number) => `${f((v / max) * 100)}%`;
 const PLANE =
@@ -152,8 +155,8 @@ export function RouteMapHero() {
                     className="rm-plane"
                     style={{
                       offsetPath: `path('${a.d}')`,
-                      animationDuration: `${6 + (a.i % 4)}s`,
-                      animationDelay: `${f(1.5 + a.i * 0.9)}s`,
+                      animationDuration: `${a.dur}s`,
+                      animationDelay: `${a.delay}s`,
                     }}
                   >
                     <path d={PLANE} fill="#fff" transform="scale(1.05)" />
