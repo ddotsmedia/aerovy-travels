@@ -13,8 +13,8 @@ import {
   Headset,
   Search,
 } from "lucide-react";
-import { FlightHero } from "@/components/flights/flight-hero";
-import { FlightSearchBox } from "@/components/flights/flight-search-shell";
+import { RouteMapHero } from "@/components/home/route-map-hero";
+import { QuickStart } from "@/components/home/quick-start";
 import { PopularRoutes } from "@/components/flights/popular-routes";
 import { OfferBand } from "@/components/home/offer-band";
 import { Counter } from "@/components/home/counter";
@@ -112,13 +112,8 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={flightServiceLd()} />
-      <FlightHero />
-
-      <section className="bg-burgundy px-4 pt-0 pb-14 sm:px-6 lg:px-8">
-        <div className="relative mx-auto -mt-16 max-w-6xl">
-          <FlightSearchBox />
-        </div>
-      </section>
+      <RouteMapHero />
+      <QuickStart />
 
       {routes.length > 0 && (
         <section className="bg-burgundy-dark px-4 py-16 sm:px-6 lg:px-8">
@@ -310,12 +305,12 @@ export default async function HomePage() {
           />
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <a
-            href="#search"
+          <Link
+            href="/flights"
             className="btn-lux text-burgundy-dark inline-flex h-12 items-center rounded-full bg-white px-8 text-xs font-semibold hover:bg-[#f6edef]"
           >
             <L en="Search Flights" ar="ابحث عن رحلات" />
-          </a>
+          </Link>
           {hasWhatsapp && (
             <TrackedWhatsApp
               message="Hi Aerovy, I need a flight fare today."

@@ -13,10 +13,15 @@ export type RouteCard = {
   fareFrom?: number;
 };
 
-// "Get best fare" prefills the flight search on the same page and scrolls to it.
+// "Get best fare" prefills the search on this page, or opens /flights with the route prefilled.
 function prefill(code: string) {
+  const box = document.getElementById("search");
+  if (!box) {
+    window.location.assign("/flights?to=" + encodeURIComponent(code));
+    return;
+  }
   window.dispatchEvent(new CustomEvent("aerovy:prefill", { detail: { to: code } }));
-  document.getElementById("search")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 export function PopularRoutes({ routes }: { routes: RouteCard[] }) {
