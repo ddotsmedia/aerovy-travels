@@ -49,13 +49,13 @@ export default function VisaPage() {
         <div className="mb-8 flex flex-wrap gap-3">
           <Link
             href="/visa/visa-free-countries-for-uae-residents"
-            className="border-burgundy/30 text-burgundy hover:bg-burgundy inline-flex min-h-11 items-center rounded-full border px-4 text-sm hover:text-white"
+            className="border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm"
           >
             Visa free countries for UAE residents
           </Link>
           <Link
             href="/visa/visa-on-arrival-for-uae-residents"
-            className="border-burgundy/30 text-burgundy hover:bg-burgundy inline-flex min-h-11 items-center rounded-full border px-4 text-sm hover:text-white"
+            className="border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm"
           >
             Visa on arrival for UAE residents
           </Link>
@@ -85,7 +85,7 @@ export default function VisaPage() {
         </div>
       </section>
 
-      <section id="enquiry" className="bg-ivory px-4 py-14 sm:px-6 lg:px-8">
+      <section id="enquiry" className="bg-neutral-50 px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-xl">
           <h2 className="text-burgundy text-center text-2xl font-semibold">
             Start your visa application

@@ -6,11 +6,11 @@ import { useLang } from "@/lib/use-lang";
 
 export type Banner = { id: string; text_en: string; text_ar: string; link: string; endsAt: string };
 
-// Animated burgundy band with a countdown to the offer expiry.
+// Gold-tint band with a countdown to the offer expiry.
 export function OfferBand({ banner }: { banner: Banner }) {
   const lang = useLang();
   return (
-    <section className="bg-burgundy text-champagne relative overflow-hidden py-6 text-center">
+    <section className="bg-gold-soft text-burgundy relative overflow-hidden border-y border-neutral-200 py-6 text-center">
       <div className="particles" aria-hidden="true">
         <i />
         <i />
@@ -26,11 +26,11 @@ export function OfferBand({ banner }: { banner: Banner }) {
         <CountdownTimer
           endDate={banner.endsAt}
           label={lang === "ar" ? "ينتهي خلال" : "Ends in"}
-          className="text-sm text-white"
+          className="text-burgundy text-sm"
         />
         <Link
           href={banner.link || "/deals"}
-          className="btn-lux border-champagne hover:bg-champagne hover:text-ink inline-flex h-11 items-center rounded-full border px-6 text-xs font-semibold"
+          className="btn-lux border-burgundy hover:bg-burgundy inline-flex h-11 items-center rounded-full border px-6 text-xs font-semibold hover:text-white"
         >
           {lang === "ar" ? "اكتشف العروض" : "View offers"}
         </Link>

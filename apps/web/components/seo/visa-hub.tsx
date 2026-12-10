@@ -130,7 +130,7 @@ export function VisaHub({
           <FaqList faqs={faqs} />
         </section>
       </article>
-      <section id="enquiry" className="bg-burgundy-tint px-4 py-14 sm:px-6 lg:px-8">
+      <section id="enquiry" className="bg-neutral-50 px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-xl">
           <h2 className="text-burgundy text-center text-2xl font-semibold">
             Check your visa with Aerovy

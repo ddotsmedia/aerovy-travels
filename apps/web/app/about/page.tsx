@@ -85,13 +85,13 @@ export default function AboutPage() {
         )}
       </section>
 
-      <section className="bg-ivory px-4 py-14 sm:px-6 lg:px-8">
+      <section className="bg-neutral-50 px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-burgundy mb-8 text-center text-3xl font-semibold">Why choose us</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {why.map(({ Icon, t, d }) => (
               <div key={t} className="card-lux text-ink bg-white p-6">
-                <span className="bg-champagne/25 text-burgundy flex size-12 items-center justify-center rounded-full">
+                <span className="bg-gold-soft text-gold-deep flex size-12 items-center justify-center rounded-full">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold">{t}</h3>

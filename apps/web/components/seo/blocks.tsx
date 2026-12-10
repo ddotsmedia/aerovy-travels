@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 // Answer-first block: 40-60 word direct answer, marked for speakable.
 export function QuickAnswer({ children }: { children: ReactNode }) {
   return (
-    <div className="quick-answer border-burgundy bg-burgundy-tint text-ink rounded-2xl border-s-4 p-5 text-base leading-relaxed">
-      <p className="text-burgundy mb-1 text-xs font-semibold tracking-widest uppercase">
+    <div className="quick-answer border-gold-accent bg-gold-soft text-ink rounded-2xl border-s-4 p-5 text-base leading-relaxed">
+      <p className="text-gold-deep mb-1 text-xs font-semibold tracking-widest uppercase">
         Quick answer
       </p>
       <p>{children}</p>
@@ -15,7 +15,7 @@ export function QuickAnswer({ children }: { children: ReactNode }) {
 
 export function FactsTable({ caption, rows }: { caption: string; rows: [string, ReactNode][] }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-[#e9dfcf] bg-white">
+    <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
       <table className="w-full text-start text-sm">
         <caption className="sr-only">{caption}</caption>
         <tbody className="divide-y divide-[#e9dfcf]">
@@ -35,7 +35,7 @@ export function FactsTable({ caption, rows }: { caption: string; rows: [string, 
 
 export function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
-    <div className="divide-y divide-[#e9dfcf] rounded-2xl border border-[#e9dfcf] bg-white">
+    <div className="divide-y divide-[#e9dfcf] rounded-2xl border border-neutral-200 bg-white">
       {faqs.map((f) => (
         <details key={f.q} className="group">
           <summary className="min-h-12 cursor-pointer px-5 py-3 font-medium">{f.q}</summary>
@@ -62,7 +62,7 @@ export function LinkList({
           <li key={l.href}>
             <Link
               href={l.href}
-              className="border-burgundy/30 text-burgundy hover:bg-burgundy inline-flex min-h-11 items-center rounded-full border px-4 text-sm hover:text-white"
+              className="border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm"
             >
               {l.label}
             </Link>

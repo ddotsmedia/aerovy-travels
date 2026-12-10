@@ -27,16 +27,16 @@ export function AnnouncementTicker({ items }: { items: TickerItem[] }) {
     <Link
       key={i.id}
       href={i.link || "/deals"}
-      className="hover:text-champagne inline-flex min-h-8 items-center px-8 text-xs tracking-wide whitespace-nowrap"
+      className="hover:text-gold-deep inline-flex min-h-8 items-center px-8 text-xs tracking-wide whitespace-nowrap"
     >
-      <span className="bg-champagne mr-3 inline-block size-1.5 rounded-full" aria-hidden="true" />
+      <span className="bg-gold-accent mr-3 inline-block size-1.5 rounded-full" aria-hidden="true" />
       {lang === "ar" ? i.text_ar || i.text_en : i.text_en}
     </Link>
   ));
 
   return (
     <div
-      className={`marquee bg-burgundy-dark relative overflow-hidden text-white ${paused ? "paused" : ""}`}
+      className={`marquee bg-gold-soft text-burgundy relative overflow-hidden border-b border-neutral-200 ${paused ? "paused" : ""}`}
       role="region"
       aria-label="Offers"
       onTouchStart={() => setPaused(true)}
@@ -64,7 +64,7 @@ export function AnnouncementTicker({ items }: { items: TickerItem[] }) {
             /* ignore */
           }
         }}
-        className="bg-burgundy-dark absolute inset-y-0 end-0 z-10 flex w-10 items-center justify-center text-white/80 hover:text-white"
+        className="bg-gold-soft text-burgundy/80 hover:text-burgundy absolute inset-y-0 end-0 z-10 flex w-10 items-center justify-center"
       >
         <X className="size-4" />
       </button>

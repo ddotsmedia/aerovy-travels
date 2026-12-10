@@ -63,16 +63,15 @@ export default async function FlightsPage() {
           { name: "Flights", path: "/flights" },
         ]}
       />
-      <section className="bg-burgundy px-4 py-10 sm:px-6 lg:px-8">
+      <section className="bg-neutral-50 px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <FlightSearchBox />
         </div>
       </section>
       {routes.length > 0 && (
-        <section className="bg-burgundy-dark px-4 py-16 sm:px-6 lg:px-8">
+        <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionTitle
-              light
               eyebrow="Popular routes"
               title="Where our travellers fly"
               sub="Pick a route and we prefill the search for you."
@@ -89,7 +88,7 @@ export default async function FlightsPage() {
           </div>
         </section>
       )}
-      <Section className="bg-white">
+      <Section className="bg-neutral-50">
         <SectionTitle
           eyebrow="Route guides"
           title="Find the cheapest flight from Abu Dhabi"
@@ -111,7 +110,7 @@ export default async function FlightsPage() {
                     <li key={r.code}>
                       <Link
                         href={routePath(r)}
-                        className="border-burgundy/30 text-burgundy hover:bg-burgundy inline-flex min-h-11 items-center rounded-full border px-4 text-sm hover:text-white"
+                        className="border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm"
                       >
                         Abu Dhabi to {r.city}
                       </Link>
@@ -124,7 +123,7 @@ export default async function FlightsPage() {
       </Section>
       <Section className="bg-white">
         <SectionTitle eyebrow="Good to know" title="Flight FAQs" />
-        <div className="mx-auto max-w-3xl divide-y divide-[#e9dfcf] rounded-2xl border border-[#e9dfcf]">
+        <div className="mx-auto max-w-3xl divide-y divide-[#e9dfcf] rounded-2xl border border-neutral-200">
           {faqs.map((f) => (
             <details key={f.q} className="group p-5">
               <summary className="text-burgundy cursor-pointer list-none font-semibold">
@@ -136,11 +135,11 @@ export default async function FlightsPage() {
         </div>
         <p className="text-ink/75 mt-6 text-center text-sm">
           Planning a hotel stay too? See our{" "}
-          <Link href="/hotels" className="text-burgundy font-semibold underline">
+          <Link href="/hotels" className="text-gold-deep font-semibold underline">
             hotels
           </Link>{" "}
           or{" "}
-          <Link href="/visa" className="text-burgundy font-semibold underline">
+          <Link href="/visa" className="text-gold-deep font-semibold underline">
             visa services
           </Link>
           .

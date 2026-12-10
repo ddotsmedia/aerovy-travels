@@ -30,7 +30,7 @@ export function FlightHero() {
           <L en="Abu Dhabi travel agency" ar="وكالة سفر في أبوظبي" />
         </p>
         <h1 className="mt-4 max-w-3xl text-[clamp(2rem,9vw,3.75rem)] leading-tight font-bold text-balance">
-          <L en="Flights & Travel, Sorted." ar="طيران وسفر، بلا عناء." />
+          <L en="Flights & Travel" ar="طيران وسفر" />
         </h1>
         <p className="mt-4 max-w-[65ch] text-base text-white/90 sm:text-lg">
           <L

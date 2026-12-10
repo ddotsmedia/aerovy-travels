@@ -16,7 +16,7 @@
   --bg: #ffffff;
   --surface: #faf8f3;
   --text: #2d151e;
-  --muted: #6b5a5f;
+  --muted: #6b6460;
   --border: #ece3d6;
   --ring: #cda020;
 
@@ -34,6 +34,14 @@
   --gold-text: #a8834a;
   --ivory: #faf7f2;
   --ink: #1f1a17;
+
+  /* Light premium theme: gold accents, neutral surfaces. */
+  --gold: #c5a253; /* fills, icons, dividers, borders (never text on white) */
+  --gold-deep: #9c7a2f; /* gold text on white, 4.5:1 */
+  --gold-soft: #f6efe0;
+  --neutral-50: #faf8f5;
+  --neutral-100: #f3f0eb;
+  --neutral-200: #e7e2da;
 
   /* Status colors (warm/desaturated to fit brand). */
   --success: #3f9b5d;
@@ -73,7 +81,14 @@
   --color-burgundy-light: var(--burgundy-light);
   --color-burgundy-tint: var(--burgundy-tint);
   --color-champagne: var(--champagne);
-  --color-gold: var(--gold-text);
+  /* `gold` is the text-safe gold (legacy text-gold usages); `gold-accent` is the fill colour. */
+  --color-gold: var(--gold-deep);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-accent: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-neutral-50: var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
   --color-ivory: var(--ivory);
   --color-ink: var(--ink);
 

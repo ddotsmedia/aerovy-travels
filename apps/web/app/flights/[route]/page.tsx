@@ -93,9 +93,9 @@ export default async function RoutePage({ params }: Props) {
         <p className="text-ink/60 text-xs">Last updated: {fmtDate(CONTENT_UPDATED)}</p>
       </section>
 
-      <section className="bg-burgundy px-4 py-10 sm:px-6 lg:px-8">
+      <section className="bg-neutral-50 px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <h2 className="mb-4 text-center text-2xl font-semibold text-white">
+          <h2 className="text-burgundy mb-4 text-center text-2xl font-semibold">
             Get fares for Abu Dhabi to {r.city}
           </h2>
           <FlightSearchBox defaultTo={r.code} />
@@ -104,7 +104,6 @@ export default async function RoutePage({ params }: Props) {
               name={`flights from Abu Dhabi (AUH) to ${r.city} (${r.code})`}
               path={path}
               label="Send route on WhatsApp"
-              light
             />
           </div>
         </div>

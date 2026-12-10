@@ -42,7 +42,7 @@ html {
 }
 .divider-champagne {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
   border: 0;
 }
 .card-lux {
@@ -54,7 +54,11 @@ html {
 }
 .card-lux:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 34px rgba(74, 20, 32, 0.16);
+  box-shadow: 0 14px 34px rgba(31, 26, 23, 0.12);
+}
+a.card-lux:hover,
+.card-lux:is(article, li):hover {
+  outline: 1px solid var(--gold);
 }
 
 /* ---- Animations (transform/opacity only) ---- */
@@ -364,16 +368,15 @@ body[data-cta] .btt {
   padding: 2px 8px;
   font-size: 11px;
   line-height: 16px;
-  color: rgb(255 255 255 / 0.9);
-  background: rgb(42 10 20 / 0.8);
-  border: 1px solid rgb(255 255 255 / 0.1);
-  backdrop-filter: blur(6px);
+  color: #6b6460;
+  background: rgb(255 255 255 / 0.85);
+  border: 1px solid #e7e2da;
 }
 .rm-origin {
   opacity: 1;
   animation: none;
-  color: #d4b483;
-  border-color: rgb(212 180 131 / 0.4);
+  color: #9c7a2f;
+  border-color: #c5a253;
 }
 .rm-pos-t {
   transform: translate(-50%, calc(-100% - 7px));

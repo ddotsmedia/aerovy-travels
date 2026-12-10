@@ -43,8 +43,8 @@ export default function HotelsPage() {
           { name: "Hotels", path: "/hotels" },
         ]}
       />
-      <section id="enquiry" className="bg-burgundy px-4 py-10 sm:px-6 lg:px-8">
-        <div className="text-ink mx-auto max-w-5xl rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
+      <section id="enquiry" className="bg-neutral-50 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="text-ink mx-auto max-w-5xl rounded-3xl border border-neutral-200 bg-white p-5 shadow-xl sm:p-6">
           <h2 className="text-burgundy text-xl font-semibold">Hotel enquiry</h2>
           <p className="text-ink/75 mb-4 text-sm">
             Add the city, your dates and number of guests. Our agents reply with the best rates.

@@ -40,15 +40,15 @@ const tiles = [
 /** "Quick start" strip that overlaps the bottom of the hero. */
 export function QuickStart() {
   return (
-    <section className="bg-burgundy px-4 pb-14 sm:px-6 lg:px-8" aria-label="Quick start">
-      <ul className="relative mx-auto -mt-16 grid max-w-6xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <section className="bg-white px-4 py-10 sm:px-6 lg:px-8" aria-label="Quick start">
+      <ul className="relative mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {tiles.map(({ Icon, href, en, ar, d, da }) => (
           <li key={href}>
             <Link
               href={href}
-              className="group text-ink flex h-full min-h-44 flex-col rounded-2xl border border-white/60 bg-white p-4 shadow-[0_18px_40px_-18px_rgba(42,10,20,.55)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-18px_rgba(42,10,20,.65)] sm:p-6"
+              className="group text-ink hover:border-gold-accent flex h-full min-h-40 flex-col rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-6"
             >
-              <span className="border-champagne text-burgundy flex size-12 items-center justify-center rounded-full border-2 bg-white">
+              <span className="bg-gold-soft text-gold-deep flex size-12 items-center justify-center rounded-full">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <span className="font-display text-burgundy mt-3 text-lg font-semibold sm:text-xl">
@@ -58,7 +58,7 @@ export function QuickStart() {
                 <L en={d} ar={da} />
               </span>
               <ArrowRight
-                className="text-burgundy mt-auto size-5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                className="text-gold-deep mt-auto size-5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                 aria-hidden="true"
               />
             </Link>

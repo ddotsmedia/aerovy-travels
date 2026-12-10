@@ -62,7 +62,7 @@ const trips: { key: Trip; en: string; ar: string }[] = [
 const cabins: Cabin[] = ["Economy", "Premium Economy", "Business", "First"];
 
 const field =
-  "border-[#d9cdbb] bg-white text-ink placeholder:text-ink/55 focus:border-burgundy focus:ring-burgundy/25 h-12 w-full rounded-xl border px-3 text-base outline-none focus:ring-2";
+  "border-neutral-200 bg-white text-ink placeholder:text-ink/55 focus:border-burgundy focus:ring-burgundy/25 h-12 w-full rounded-xl border px-3 text-base outline-none focus:ring-2";
 const labelCls = "text-ink/80 mb-1 block text-sm font-semibold md:text-xs";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -99,7 +99,7 @@ function AirportPicker({
       <button
         type="button"
         onClick={() => onPick(a)}
-        className="active:bg-burgundy-tint flex min-h-14 w-full items-center justify-between gap-3 border-b border-[#efe6d8] px-4 py-2 text-start"
+        className="flex min-h-14 w-full items-center justify-between gap-3 border-b border-neutral-200 px-4 py-2 text-start active:bg-neutral-100"
       >
         <span className="min-w-0">
           <span className="block text-base font-semibold">{a.city}</span>
@@ -185,7 +185,7 @@ function AirportPicker({
 }
 
 /** Airport autocomplete (ARIA combobox on desktop, full-screen picker on phones). Value is an airport code or "". */
-function AirportInput({
+export function AirportInput({
   label,
   value,
   onChange,
@@ -306,7 +306,7 @@ function AirportInput({
         <ul
           id={`${id}-list`}
           role="listbox"
-          className="text-ink absolute z-30 mt-1 max-h-64 w-full min-w-64 overflow-auto rounded-xl border border-[#d9cdbb] bg-white p-1 text-sm shadow-xl"
+          className="text-ink absolute z-30 mt-1 max-h-64 w-full min-w-64 overflow-auto rounded-xl border border-neutral-200 bg-white p-1 text-sm shadow-xl"
         >
           {results.map((a, i) => (
             <li
@@ -338,7 +338,7 @@ function AirportInput({
   );
 }
 
-function Stepper({
+export function Stepper({
   label,
   hint,
   value,
@@ -738,7 +738,7 @@ export function FlightSearch({
                     ref={paxSheet}
                     role="dialog"
                     aria-label="Passengers"
-                    className="sheet-in fixed inset-x-0 bottom-0 z-[80] rounded-t-2xl border border-[#d9cdbb] bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-xl md:absolute md:inset-x-auto md:bottom-auto md:z-30 md:mt-1 md:w-72 md:animate-none md:rounded-xl md:p-4 md:pb-4"
+                    className="sheet-in fixed inset-x-0 bottom-0 z-[80] rounded-t-2xl border border-neutral-200 bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-xl md:absolute md:inset-x-auto md:bottom-auto md:z-30 md:mt-1 md:w-72 md:animate-none md:rounded-xl md:p-4 md:pb-4"
                   >
                     <h3 className="text-burgundy mb-1 text-lg font-semibold md:hidden">
                       Passengers

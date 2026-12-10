@@ -109,7 +109,7 @@ export default async function PackagePage({ params }: P) {
               {p.itinerary.map((it) => (
                 <details key={it.day} className="group" open={it.day === 1}>
                   <summary className="flex min-h-12 cursor-pointer items-center gap-3 px-5 py-3 font-medium">
-                    <span className="bg-champagne/30 text-burgundy flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold">
+                    <span className="bg-gold-soft text-gold-deep flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold">
                       {it.day}
                     </span>
                     {it.title}
