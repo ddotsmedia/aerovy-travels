@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Clock, Globe2, MessageCircle } from "lucide-react";
+import { HomeFlightPanel } from "./home-flight-panel";
 import { L } from "@/lib/use-lang";
 import { WhatsAppCta } from "@/components/whatsapp-button";
 import { hasWhatsapp } from "@/lib/site-config";
@@ -43,166 +43,160 @@ const PLANE =
 
 export function RouteMapHero() {
   return (
-    <section
-      className="rm-hero relative isolate -mt-[calc(4rem+env(safe-area-inset-top))] overflow-hidden text-white md:-mt-[calc(76px+env(safe-area-inset-top))]"
-      style={{
-        background: "radial-gradient(ellipse 75% 85% at 68% 50%, #6B1E2E 0%, #2A0A14 80%)",
-      }}
-    >
-      <div className="rm-grain absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pt-28 pb-28 sm:px-6 md:pt-[150px] lg:min-h-[88vh] lg:grid-cols-[5fr_7fr] lg:gap-6 lg:px-8 lg:pt-[130px] lg:pb-32">
-        <div>
-          <p className="text-champagne text-base font-semibold tracking-[0.2em] uppercase sm:text-lg">
-            <L en="Travel agency in Abu Dhabi" ar="وكالة سفر في أبوظبي" />
-          </p>
-          <h1 className="font-display mt-4 text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.08] font-bold text-balance text-white">
-            <L en="Flights & Travel, Sorted." ar="طيران وسفر، بلا عناء." />
-          </h1>
-          <p className="mt-5 max-w-[48ch] text-base text-white/85 sm:text-lg">
-            <L
-              en="Best fares from Abu Dhabi & Dubai, plus hotels, visas and insurance, handled by one team."
-              ar="أفضل الأسعار من أبوظبي ودبي، مع الفنادق والتأشيرات والتأمين، عبر فريق واحد."
-            />
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/flights"
-              className="btn-lux bg-champagne text-burgundy-dark inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold hover:brightness-105 active:scale-[.98]"
+    <section className="rm-hero relative overflow-hidden bg-gradient-to-b from-white to-neutral-50">
+      <div
+        className="pointer-events-none absolute inset-y-0 end-0 hidden w-[70%] items-center opacity-60 md:flex"
+        aria-hidden="true"
+      >
+        <div className="w-full">
+          <RouteMapMotion>
+            <p className="sr-only">
+              <L en="Map of popular routes from Abu Dhabi" ar="خريطة أشهر الوجهات من أبوظبي" />
+            </p>
+            <div
+              className="relative w-full"
+              style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}` }}
+              aria-hidden="true"
             >
-              <L en="Get Best Fares" ar="احصل على أفضل الأسعار" />
-            </Link>
-            {hasWhatsapp && (
-              <WhatsAppCta
-                light
-                name="a flight booking"
-                path="/"
-                label="WhatsApp an Agent"
-                className="shrink-0 bg-white/10 backdrop-blur-sm"
-              />
-            )}
-          </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/80">
-            <li className="flex items-center gap-2">
-              <Globe2 className="text-champagne size-4" aria-hidden="true" />
-              <L en="120+ airports" ar="أكثر من 120 مطاراً" />
-            </li>
-            <li className="flex items-center gap-2">
-              <Clock className="text-champagne size-4" aria-hidden="true" />
-              <L en="Reply within 30 min" ar="رد خلال 30 دقيقة" />
-            </li>
-            {hasWhatsapp && (
-              <li className="flex items-center gap-2">
-                <MessageCircle className="text-champagne size-4" aria-hidden="true" />
-                <L en="24/7 WhatsApp" ar="واتساب 24/7" />
-              </li>
-            )}
-          </ul>
-        </div>
-
-        <RouteMapMotion>
-          <p className="sr-only">
-            <L en="Map of popular routes from Abu Dhabi" ar="خريطة أشهر الوجهات من أبوظبي" />
-          </p>
-          <div
-            className="relative w-full"
-            style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}` }}
-            aria-hidden="true"
-          >
-            <svg
-              viewBox={`0 0 ${WORLD_W} ${WORLD_H}`}
-              className="absolute inset-0 size-full overflow-visible"
-              fill="none"
-              strokeLinecap="round"
-            >
-              <defs>
-                {arcs.map((a) => (
-                  <linearGradient
-                    key={a.code}
-                    id={`rmg-${a.code}`}
-                    gradientUnits="userSpaceOnUse"
-                    x1={A[0]}
-                    y1={A[1]}
-                    x2={a.x}
-                    y2={a.y}
-                  >
-                    <stop offset="0" stopColor="#D4B483" stopOpacity="0.1" />
-                    <stop offset="0.45" stopColor="#D4B483" stopOpacity="0.85" />
-                    <stop offset="1" stopColor="#D4B483" />
-                  </linearGradient>
-                ))}
-              </defs>
-              <path d={WORLD_BASE} stroke="#fff" strokeOpacity="0.14" strokeWidth="0.55" />
-              <path d={WORLD_NEAR} stroke="#fff" strokeOpacity="0.2" strokeWidth="0.55" />
-              {arcs.map((a) => (
-                <g key={a.code} className={a.mobile ? "" : "rm-d"}>
-                  <path
-                    d={a.d}
-                    className="rm-arc"
-                    pathLength={1}
-                    stroke={`url(#rmg-${a.code})`}
-                    strokeWidth="0.28"
-                    style={{ animationDelay: `${f(a.i * 0.35)}s` }}
-                  />
-                  <circle
-                    cx={a.x}
-                    cy={a.y}
-                    r="0.7"
-                    fill="#fff"
-                    className="rm-fade"
-                    style={{ animationDelay: `${f(1.2 + a.i * 0.35)}s` }}
-                  />
-                  <g
-                    className="rm-plane"
-                    style={{
-                      offsetPath: `path('${a.d}')`,
-                      animationDuration: `${a.dur}s`,
-                      animationDelay: `${a.delay}s`,
-                    }}
-                  >
-                    <path d={PLANE} fill="#fff" transform="scale(1.05)" />
-                  </g>
-                </g>
-              ))}
-              <circle
-                cx={A[0]}
-                cy={A[1]}
-                r="1.5"
-                className="rm-pulse"
-                stroke="#D4B483"
-                strokeWidth="0.25"
-              />
-              <circle
-                cx={A[0]}
-                cy={A[1]}
-                r="1.5"
-                className="rm-pulse"
-                stroke="#D4B483"
-                strokeWidth="0.25"
-                style={{ animationDelay: "1.5s" }}
-              />
-              <circle cx={A[0]} cy={A[1]} r="1" fill="#D4B483" />
-            </svg>
-            {arcs.map((a) => (
-              <span
-                key={a.code}
-                className={`rm-label rm-pos-${a.pos} ${a.m ? `rm-m-${a.m}` : ""} ${a.mobile ? "" : "rm-d"}`}
-                style={{
-                  left: pct(a.x, WORLD_W),
-                  top: pct(a.y, WORLD_H),
-                  animationDelay: `${f(1.2 + a.i * 0.35)}s`,
-                }}
+              <svg
+                viewBox={`0 0 ${WORLD_W} ${WORLD_H}`}
+                className="absolute inset-0 size-full overflow-visible"
+                fill="none"
+                strokeLinecap="round"
               >
-                {a.city} · {a.code}
+                <defs>
+                  {arcs.map((a) => (
+                    <linearGradient
+                      key={a.code}
+                      id={`rmg-${a.code}`}
+                      gradientUnits="userSpaceOnUse"
+                      x1={A[0]}
+                      y1={A[1]}
+                      x2={a.x}
+                      y2={a.y}
+                    >
+                      <stop offset="0" stopColor="#C5A253" stopOpacity="0.05" />
+                      <stop offset="0.45" stopColor="#C5A253" stopOpacity="0.5" />
+                      <stop offset="1" stopColor="#C5A253" stopOpacity="0.5" />
+                    </linearGradient>
+                  ))}
+                </defs>
+                <path d={WORLD_BASE} stroke="#E7E2DA" strokeOpacity="1" strokeWidth="0.55" />
+                <path d={WORLD_NEAR} stroke="#E7E2DA" strokeOpacity="1" strokeWidth="0.55" />
+                {arcs.map((a) => (
+                  <g key={a.code} className={a.mobile ? "" : "rm-d"}>
+                    <path
+                      d={a.d}
+                      className="rm-arc"
+                      pathLength={1}
+                      stroke={`url(#rmg-${a.code})`}
+                      strokeWidth="0.28"
+                      style={{ animationDelay: `${f(a.i * 0.35)}s` }}
+                    />
+                    <circle
+                      cx={a.x}
+                      cy={a.y}
+                      r="0.7"
+                      fill="#C5A253"
+                      className="rm-fade"
+                      style={{ animationDelay: `${f(1.2 + a.i * 0.35)}s` }}
+                    />
+                    <g
+                      className="rm-plane"
+                      style={{
+                        offsetPath: `path('${a.d}')`,
+                        animationDuration: `${a.dur}s`,
+                        animationDelay: `${a.delay}s`,
+                      }}
+                    >
+                      <path d={PLANE} fill="#9C7A2F" transform="scale(1.05)" />
+                    </g>
+                  </g>
+                ))}
+                <circle
+                  cx={A[0]}
+                  cy={A[1]}
+                  r="1.5"
+                  className="rm-pulse"
+                  stroke="#C5A253"
+                  strokeWidth="0.25"
+                />
+                <circle
+                  cx={A[0]}
+                  cy={A[1]}
+                  r="1.5"
+                  className="rm-pulse"
+                  stroke="#C5A253"
+                  strokeWidth="0.25"
+                  style={{ animationDelay: "1.5s" }}
+                />
+                <circle cx={A[0]} cy={A[1]} r="1" fill="#9C7A2F" />
+              </svg>
+              {arcs.map((a) => (
+                <span
+                  key={a.code}
+                  className={`rm-label rm-pos-${a.pos} ${a.m ? `rm-m-${a.m}` : ""} ${a.mobile ? "" : "rm-d"}`}
+                  style={{
+                    left: pct(a.x, WORLD_W),
+                    top: pct(a.y, WORLD_H),
+                    animationDelay: `${f(1.2 + a.i * 0.35)}s`,
+                  }}
+                >
+                  {a.city} · {a.code}
+                </span>
+              ))}
+              <span
+                className="rm-label rm-pos-b rm-origin"
+                style={{ left: pct(A[0], WORLD_W), top: pct(A[1], WORLD_H) }}
+              >
+                Abu Dhabi · AUH
               </span>
-            ))}
-            <span
-              className="rm-label rm-pos-b rm-origin"
-              style={{ left: pct(A[0], WORLD_W), top: pct(A[1], WORLD_H) }}
-            >
-              Abu Dhabi · AUH
-            </span>
+            </div>
+          </RouteMapMotion>
+        </div>
+      </div>
+      <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 md:pt-10 md:pb-14 lg:px-8">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 md:mb-7">
+          <div>
+            <p className="text-gold-deep text-sm font-semibold tracking-widest uppercase sm:text-base">
+              <L en="Travel agency in Abu Dhabi" ar="وكالة سفر في أبوظبي" />
+            </p>
+            <h1 className="font-display text-burgundy mt-1 text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.1] font-bold text-balance">
+              <L en="Flights & Travel" ar="طيران وسفر" />
+            </h1>
+            <p className="text-ink/75 mt-2 max-w-[60ch] text-sm sm:text-base">
+              <L
+                en="Best fares from Abu Dhabi & Dubai, plus hotels, visas and insurance, handled by one team."
+                ar="أفضل الأسعار من أبوظبي ودبي، مع الفنادق والتأشيرات والتأمين، عبر فريق واحد."
+              />
+            </p>
           </div>
-        </RouteMapMotion>
+          {hasWhatsapp && (
+            <WhatsAppCta
+              name="a flight booking"
+              path="/"
+              label="WhatsApp an Agent"
+              className="!text-gold-deep hover:!text-burgundy shrink-0 !border-0 !px-0 underline hover:!bg-transparent max-md:!hidden"
+            />
+          )}
+        </div>
+        <HomeFlightPanel />
+        <ul className="text-ink/75 mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs">
+          <li className="flex items-center gap-2">
+            <Globe2 className="text-gold-accent size-4" aria-hidden="true" />
+            <L en="120+ airports" ar="أكثر من 120 مطاراً" />
+          </li>
+          <li className="flex items-center gap-2">
+            <Clock className="text-gold-accent size-4" aria-hidden="true" />
+            <L en="Reply within 30 min" ar="رد خلال 30 دقيقة" />
+          </li>
+          {hasWhatsapp && (
+            <li className="flex items-center gap-2">
+              <MessageCircle className="text-gold-accent size-4" aria-hidden="true" />
+              <L en="24/7 WhatsApp" ar="واتساب 24/7" />
+            </li>
+          )}
+        </ul>
       </div>
     </section>
   );

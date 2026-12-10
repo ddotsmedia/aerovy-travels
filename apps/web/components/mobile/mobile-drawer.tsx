@@ -14,6 +14,7 @@ import { LangToggle } from "@/components/lang-toggle";
 import { SocialIcons } from "@/components/social-icons";
 
 const before = [
+  { href: "/", en: "Home", ar: "الرئيسية" },
   { href: "/flights", en: "Flights", ar: "الطيران" },
   { href: "/hotels", en: "Hotels", ar: "الفنادق" },
   { href: "/visa", en: "Visa", ar: "التأشيرات" },
@@ -24,7 +25,7 @@ const after = [
   { href: "/contact", en: "Contact", ar: "اتصل بنا" },
 ];
 const row =
-  "flex min-h-12 items-center border-b border-[#e9dfcf] py-3 text-lg active:bg-burgundy-tint";
+  "flex min-h-12 items-center border-b border-neutral-200 py-3 text-lg active:bg-neutral-100";
 
 /** Slide-in menu (from the end edge: right in LTR, left in RTL): swipe to close, focus trap, Esc, scroll lock. */
 export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -77,9 +78,9 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
             <Image
               src="/brand/aerovy-logo.svg"
               alt="Aerovy Travels"
-              width={62}
-              height={44}
-              className="h-11 w-auto"
+              width={73}
+              height={52}
+              className="h-[52px] w-auto"
             />
             <button
               className="flex size-12 items-center justify-center rounded-full active:bg-black/5"
@@ -105,7 +106,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
               <ChevronDown className={`size-5 transition-transform ${acc ? "rotate-180" : ""}`} />
             </button>
             {acc && (
-              <div className="bg-ivory px-3 py-2 text-base">
+              <div className="bg-neutral-50 px-3 py-2 text-base">
                 <Link
                   href="/holidays"
                   className="text-burgundy flex min-h-11 items-center font-semibold"

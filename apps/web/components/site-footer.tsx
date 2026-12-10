@@ -59,9 +59,9 @@ export function SiteFooter() {
             <Image
               src="/brand/aerovy-logo-white.svg"
               alt="Aerovy Travels"
-              width={90}
-              height={64}
-              className="h-16 w-auto"
+              width={113}
+              height={80}
+              className="h-20 w-auto"
             />
             <p className="mt-4 max-w-sm text-sm text-white/70">
               <L

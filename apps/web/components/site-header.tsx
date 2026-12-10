@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, MessageCircle } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle, Settings2 } from "lucide-react";
 import { regions, destinationsByRegion } from "@/lib/travel-data";
 import { CurrencySelector } from "./currency-selector";
 import { LangToggle } from "./lang-toggle";
@@ -13,6 +13,7 @@ import { TrackedWhatsApp } from "./whatsapp-button";
 import { MobileDrawer } from "./mobile/mobile-drawer";
 
 const before = [
+  { href: "/", en: "Home", ar: "الرئيسية" },
   { href: "/flights", en: "Flights", ar: "الطيران" },
   { href: "/hotels", en: "Hotels", ar: "الفنادق" },
   { href: "/visa", en: "Visa", ar: "التأشيرات" },
@@ -41,8 +42,8 @@ function NavLink({
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`hover:text-champagne inline-flex min-h-11 items-center gap-1 border-b-2 transition-colors ${
-        active ? "border-champagne" : "border-transparent"
+      className={`hover:text-burgundy inline-flex min-h-11 items-center gap-1 border-b-2 transition-colors ${
+        active ? "border-gold-accent text-burgundy" : "text-ink border-transparent"
       }`}
       {...rest}
     >
@@ -74,37 +75,38 @@ export function SiteHeader() {
     setDrawer(false);
   }, [pathname]);
 
-  // Transparent over the homepage hero, solid white elsewhere / after 80px.
-  const overHero = pathname === "/" && !scrolled && !mega && !drawer;
-
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
-          overHero
-            ? "bg-gradient-to-b from-[rgba(74,20,32,0.92)] to-[rgba(74,20,32,0)] text-white"
-            : "bg-burgundy text-white shadow-md"
+        className={`sticky top-0 z-40 w-full border-b border-neutral-200 bg-white pt-[env(safe-area-inset-top)] transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_6px_20px_-12px_rgba(31,26,23,.25)]" : ""
         }`}
         onMouseLeave={() => setMega(false)}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:h-[76px] lg:px-8">
-          <Link href="/" className="flex h-11 shrink-0 items-center" aria-label="Aerovy Travels">
+        <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:h-[88px] lg:px-8">
+          <Link href="/" className="flex shrink-0 items-center" aria-label="Aerovy Travels">
             <Image
-              src="/brand/aerovy-logo-white.svg"
+              src="/brand/aerovy-logo.svg"
               alt="Aerovy Travels"
-              width={62}
-              height={44}
+              width={90}
+              height={64}
               priority
-              className="h-9 w-auto lg:h-11"
+              className={`h-[52px] w-auto origin-left transition-transform duration-300 md:h-16 ${
+                scrolled ? "scale-[0.82]" : "scale-100"
+              }`}
             />
           </Link>
 
           <nav
-            className="hidden items-center gap-7 text-sm font-medium lg:flex"
+            className="text-ink hidden items-center gap-5 text-sm font-medium lg:flex xl:gap-7"
             aria-label="Primary"
           >
             {before.map((l) => (
-              <NavLink key={l.href} href={l.href} active={pathname.startsWith(l.href)}>
+              <NavLink
+                key={l.href}
+                href={l.href}
+                active={l.href === "/" ? pathname === "/" : pathname.startsWith(l.href)}
+              >
                 {lang === "ar" ? l.ar : l.en}
               </NavLink>
             ))}
@@ -128,28 +130,40 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="hidden md:block">
-              <CurrencySelector glass />
+            <div className="hidden xl:block">
+              <CurrencySelector />
             </div>
-            <div className="hidden md:block">
-              <LangToggle glass />
+            <div className="hidden xl:block">
+              <LangToggle />
             </div>
+            <details className="relative hidden md:block xl:hidden">
+              <summary
+                aria-label="Currency and language"
+                className="text-ink flex size-11 cursor-pointer list-none items-center justify-center rounded-full hover:bg-neutral-100 [&::-webkit-details-marker]:hidden"
+              >
+                <Settings2 className="size-5" aria-hidden="true" />
+              </summary>
+              <div className="absolute end-0 top-full z-50 mt-2 flex gap-2 rounded-xl border border-neutral-200 bg-white p-3 shadow-xl">
+                <CurrencySelector />
+                <LangToggle />
+              </div>
+            </details>
             <TrackedWhatsApp
               message={HELP_MSG}
               aria-label="WhatsApp"
-              className="hidden size-11 items-center justify-center rounded-full hover:bg-white/10 lg:flex"
+              className="text-burgundy hidden size-11 items-center justify-center rounded-full hover:bg-neutral-100 lg:flex"
               event="header_whatsapp"
             >
               <MessageCircle className="size-5" aria-hidden="true" />
             </TrackedWhatsApp>
             <Link
               href="/contact?type=quote#enquiry"
-              className="btn-lux border-champagne hover:bg-champagne hover:text-burgundy-dark hidden h-11 items-center rounded-full border-2 px-6 text-xs font-semibold text-white md:inline-flex"
+              className="btn-lux bg-burgundy hover:bg-burgundy-dark hidden h-11 items-center rounded-full px-6 text-xs font-semibold text-white md:inline-flex"
             >
               <L en="Get a Quote" ar="احصل على عرض" />
             </Link>
             <button
-              className="flex size-12 items-center justify-center rounded-full active:bg-white/10 lg:hidden"
+              className="text-burgundy flex size-12 items-center justify-center rounded-full active:bg-neutral-100 lg:hidden"
               aria-label="Open menu"
               aria-expanded={drawer}
               onClick={() => setDrawer(true)}
@@ -160,7 +174,7 @@ export function SiteHeader() {
         </div>
 
         {mega && (
-          <div className="text-ink absolute inset-x-0 top-full hidden border-t border-[#e9dfcf] bg-white shadow-xl lg:block">
+          <div className="text-ink absolute inset-x-0 top-full hidden border-t border-neutral-200 bg-white shadow-xl lg:block">
             <div className="mx-auto grid max-w-7xl grid-cols-5 gap-6 px-8 py-8">
               {regions.map((r) => (
                 <div key={r.slug}>
@@ -176,7 +190,7 @@ export function SiteHeader() {
                       <li key={d.slug}>
                         <Link
                           href={`/holidays/${r.slug}/${d.slug}`}
-                          className="text-ink/80 hover:text-gold"
+                          className="text-ink/80 hover:text-gold-deep"
                         >
                           {d.name}
                         </Link>
@@ -186,7 +200,7 @@ export function SiteHeader() {
                 </div>
               ))}
             </div>
-            <div className="bg-ivory py-3 text-center text-xs tracking-widest uppercase">
+            <div className="bg-neutral-50 py-3 text-center text-xs tracking-widest uppercase">
               <Link href="/holidays" className="text-burgundy font-semibold">
                 <L en="View all holiday packages" ar="عرض جميع باقات العطلات" /> →
               </Link>

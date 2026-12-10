@@ -122,10 +122,9 @@ export default async function HomePage() {
       <QuickStart />
 
       {routes.length > 0 && (
-        <section className="bg-burgundy-dark px-4 py-16 sm:px-6 lg:px-8">
+        <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionTitle
-              light
               eyebrow={<L en="Popular routes" ar="وجهات رائجة" />}
               title={<L en="Where our travellers fly" ar="وجهات مسافرينا" />}
               sub={
@@ -158,7 +157,7 @@ export default async function HomePage() {
             <li key={r.code}>
               <Link
                 href={routePath(r)}
-                className="border-burgundy/30 text-burgundy hover:bg-burgundy inline-flex min-h-11 items-center rounded-full border px-4 text-sm hover:text-white"
+                className="border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm"
               >
                 Abu Dhabi to {r.city}
               </Link>
@@ -187,9 +186,9 @@ export default async function HomePage() {
             <Link
               key={href}
               href={href}
-              className="card-lux text-ink block border border-[#efe6d8] bg-white p-6"
+              className="card-lux text-ink hover:border-gold-accent block border border-neutral-200 bg-white p-6"
             >
-              <span className="border-champagne text-burgundy flex size-14 items-center justify-center rounded-full border-2 bg-white">
+              <span className="bg-gold-soft text-gold-deep flex size-14 items-center justify-center rounded-full">
                 <Icon className="size-6" aria-hidden="true" />
               </span>
               <h3 className="text-burgundy mt-4 text-xl font-semibold">
@@ -201,10 +200,9 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      <section className="bg-burgundy px-4 py-16 text-white sm:px-6 lg:px-8">
+      <section className="bg-neutral-50 px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionTitle
-            light
             eyebrow={<L en="Why Aerovy" ar="لماذا أيروفي" />}
             title={<L en="Travel, handled with care" ar="سفر بعناية واهتمام" />}
           />
@@ -220,11 +218,11 @@ export default async function HomePage() {
               )
                 .filter(([k]) => siteConfig.stats[k])
                 .map(([k, en, ar]) => (
-                  <div key={k} className="rounded-2xl border border-white/25 p-6">
-                    <dd className="font-display text-champagne text-4xl font-bold">
+                  <div key={k} className="rounded-2xl border border-neutral-200 bg-white p-6">
+                    <dd className="font-display text-gold-deep text-4xl font-bold">
                       <Counter value={siteConfig.stats[k]} />
                     </dd>
-                    <dt className="mt-1 text-sm text-white/90">
+                    <dt className="text-ink/75 mt-1 text-sm">
                       <L en={en} ar={ar} />
                     </dt>
                   </div>
@@ -235,9 +233,11 @@ export default async function HomePage() {
             {points.map(({ Icon, en, ar }) => (
               <li
                 key={en}
-                className="flex w-full items-center gap-3 rounded-2xl bg-white/10 p-5 sm:w-72"
+                className="flex w-full items-center gap-3 rounded-2xl border border-neutral-200 bg-white p-5 sm:w-72"
               >
-                <Icon className="text-champagne size-7 shrink-0" aria-hidden="true" />
+                <span className="bg-gold-soft text-gold-deep flex size-11 shrink-0 items-center justify-center rounded-full">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
                 <span className="font-medium">
                   <L en={en} ar={ar} />
                 </span>
@@ -247,7 +247,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Section className="bg-burgundy-tint">
+      <Section className="bg-neutral-50">
         <SectionTitle
           eyebrow={<L en="Visa help" ar="مساعدة التأشيرات" />}
           title={<L en="Visas for UAE residents" ar="تأشيرات لمقيمي الإمارات" />}
@@ -261,7 +261,7 @@ export default async function HomePage() {
             <div key={d.slug}>
               <Link
                 href={visaPath(d)}
-                className="text-burgundy hover:border-burgundy block rounded-xl border border-[#e3cfd4] bg-white px-4 py-4 text-center text-sm font-semibold transition-colors"
+                className="text-burgundy hover:border-gold-accent block rounded-xl border border-neutral-200 bg-white px-4 py-4 text-center text-sm font-semibold transition-colors"
               >
                 {d.country}
                 <span className="text-ink/70 mt-0.5 block text-xs font-normal">
@@ -272,7 +272,7 @@ export default async function HomePage() {
           ))}
         </SnapCarousel>
         <p className="mt-6 text-center">
-          <Link href="/visa" className="text-burgundy text-sm font-semibold underline">
+          <Link href="/visa" className="text-gold-deep text-sm font-semibold underline">
             <L en="All visa guides for UAE residents" ar="كل خدمات التأشيرة" />
           </Link>
         </p>
@@ -288,7 +288,7 @@ export default async function HomePage() {
           <p className="mt-2 text-center">
             <Link
               href="/holidays"
-              className="text-burgundy text-sm font-semibold underline underline-offset-4"
+              className="text-gold-deep text-sm font-semibold underline underline-offset-4"
             >
               <L en="View all holidays" ar="عرض كل العطلات" />
             </Link>
@@ -297,7 +297,7 @@ export default async function HomePage() {
       )}
 
       {reviewData && (
-        <Section className="bg-burgundy-tint">
+        <Section className="bg-neutral-50">
           <SectionTitle
             eyebrow={<L en="Reviews" ar="آراء العملاء" />}
             title={<L en="What our travellers say" ar="ماذا يقول مسافرونا" />}
@@ -310,7 +310,7 @@ export default async function HomePage() {
           <SnapCarousel label="Reviews" grid="md:grid-cols-3" itemClass="w-[86%] max-w-sm">
             {reviewData.reviews.slice(0, 3).map((r, i) => (
               <figure key={i} className="card-lux text-ink h-full bg-white p-6">
-                <div className="text-burgundy flex" aria-label={`${r.rating} out of 5 stars`}>
+                <div className="text-gold-accent flex" aria-label={`${r.rating} out of 5 stars`}>
                   {Array.from({ length: Math.round(r.rating) }).map((_, s) => (
                     <Star key={s} className="size-4 fill-current" aria-hidden="true" />
                   ))}
@@ -327,11 +327,11 @@ export default async function HomePage() {
 
       <TrustStrip />
 
-      <section className="bg-burgundy px-4 py-14 text-center text-white sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-semibold sm:text-4xl">
+      <section className="border-gold-accent border-y bg-white px-4 py-14 text-center sm:px-6 lg:px-8">
+        <h2 className="text-burgundy text-3xl font-semibold sm:text-4xl">
           <L en="Need a fare today?" ar="تحتاج سعراً اليوم؟" />
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-white/90">
+        <p className="text-ink/75 mx-auto mt-3 max-w-xl">
           <L
             en="Message an agent with your route and dates. We reply with the best options."
             ar="راسل أحد وكلائنا بمسارك وتواريخك وسنرد بأفضل الخيارات."
@@ -340,7 +340,7 @@ export default async function HomePage() {
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             href="/flights"
-            className="btn-lux text-burgundy-dark inline-flex h-12 items-center rounded-full bg-white px-8 text-xs font-semibold hover:bg-[#f6edef]"
+            className="btn-lux bg-burgundy hover:bg-burgundy-dark inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold text-white"
           >
             <L en="Search Flights" ar="ابحث عن رحلات" />
           </Link>
@@ -348,7 +348,7 @@ export default async function HomePage() {
             <TrackedWhatsApp
               message="Hi Aerovy, I need a flight fare today."
               event="cta_band_whatsapp"
-              className="btn-lux hover:text-burgundy-dark inline-flex h-12 items-center gap-2 rounded-full border border-white px-8 text-xs font-semibold text-white hover:bg-white"
+              className="btn-lux border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex h-12 items-center gap-2 rounded-full border bg-white px-8 text-xs font-semibold"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
               WhatsApp
@@ -357,7 +357,7 @@ export default async function HomePage() {
           {hasPhone && (
             <a
               href={`tel:${siteConfig.phone}`}
-              className="btn-lux border-champagne hover:bg-champagne hover:text-burgundy-dark inline-flex h-12 items-center gap-2 rounded-full border px-8 text-xs font-semibold text-white"
+              className="btn-lux border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex h-12 items-center gap-2 rounded-full border bg-white px-8 text-xs font-semibold"
             >
               <Phone className="size-4" aria-hidden="true" />
               <L en="Call" ar="اتصل" />
