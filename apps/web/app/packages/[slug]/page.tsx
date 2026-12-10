@@ -21,10 +21,12 @@ export async function generateMetadata({ params }: P) {
   if (!p) return {};
   const d = getDestination(p.destination);
   return pageMeta({
-    title: `${d?.name ?? p.title} Holiday Packages from Abu Dhabi | Aerovy`,
-    description: `${p.title}: ${p.nights} nights from AED ${p.priceFrom.toLocaleString("en")} per person. ${p.highlights.slice(0, 2).join(", ")}.`,
+    title: p.seoTitle || `${d?.name ?? p.title} Holiday Packages from Abu Dhabi | Aerovy`,
+    description:
+      p.seoDescription ||
+      `${p.title}: ${p.nights} nights from AED ${p.priceFrom.toLocaleString("en")} per person. ${p.highlights.slice(0, 2).join(", ")}.`,
     path: `/packages/${p.slug}`,
-    image: p.images[0],
+    image: p.ogImage || p.images[0],
   });
 }
 

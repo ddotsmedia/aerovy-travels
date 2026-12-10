@@ -27,6 +27,13 @@ export default function AdminRoutes() {
         { key: "fareFrom", label: "Fare from, AED (0 or empty hides the price)", type: "number" },
         { key: "order", label: "Order", type: "number" },
         { key: "active", label: "Show on site", type: "checkbox" },
+        { key: "seoTitle", label: "SEO title override (max 60, optional)", type: "text" },
+        {
+          key: "seoDescription",
+          label: "SEO description override (max 155, optional)",
+          type: "textarea",
+        },
+        { key: "ogImage", label: "Social share image URL (optional)", type: "text" },
       ]}
     />
   );

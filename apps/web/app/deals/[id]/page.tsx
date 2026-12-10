@@ -20,10 +20,12 @@ export async function generateMetadata({ params }: P) {
   const d = (await activeDeals()).find((x) => x.id === id);
   if (!d) return {};
   return pageMeta({
-    title: `${d.title} Deal from the UAE | Aerovy Travels`,
-    description: `${d.title} from AED ${d.priceNow.toLocaleString("en")} per person. Limited-time offer. Enquire or book on WhatsApp.`,
+    title: d.seoTitle || `${d.title} Deal from the UAE | Aerovy Travels`,
+    description:
+      d.seoDescription ||
+      `${d.title} from AED ${d.priceNow.toLocaleString("en")} per person. Limited-time offer. Enquire or book on WhatsApp.`,
     path: `/deals/${d.id}`,
-    image: d.image,
+    image: d.ogImage || d.image,
   });
 }
 

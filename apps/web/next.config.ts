@@ -13,7 +13,44 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: resolve(__dirname, "../.."),
   async redirects() {
     // Old menu routes that no longer exist.
+    const visaSlugs = [
+      "oman",
+      "saudi",
+      "japan",
+      "turkey",
+      "montenegro",
+      "albania",
+      "georgia",
+      "qatar",
+      "thailand",
+      "armenia",
+      "azerbaijan",
+      "egypt",
+      "bahrain",
+      "kuwait",
+      "singapore",
+      "uzbekistan",
+      "kazakhstan",
+      "serbia",
+      "uk",
+      "vietnam",
+      "china",
+    ];
+    const visaRedirects = [
+      ...visaSlugs.map((s) => ({
+        source: `/visa/${s}`,
+        destination: `/visa/${s}-visa-for-uae-residents`,
+        permanent: true,
+      })),
+      // Old destination guides without a new page fall back to the hub.
+      ...["maldives", "sri-lanka", "bali", "malaysia", "kenya", "switzerland"].map((s) => ({
+        source: `/visa/${s}`,
+        destination: "/visa",
+        permanent: true,
+      })),
+    ];
     return [
+      ...visaRedirects,
       { source: "/packages", destination: "/holidays", permanent: true },
       { source: "/experiences", destination: "/holidays", permanent: true },
       { source: "/experiences/:path*", destination: "/holidays", permanent: true },
@@ -25,6 +62,9 @@ const nextConfig: NextConfig = {
       { source: "/signup", destination: "/contact", permanent: false },
       { source: "/plan", destination: "/contact?type=quote", permanent: true },
     ];
+  },
+  async rewrites() {
+    return [{ source: "/sitemap/:id.xml", destination: "/sitemap/:id" }];
   },
   async headers() {
     return [

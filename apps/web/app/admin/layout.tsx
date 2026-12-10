@@ -24,6 +24,7 @@ import {
   Tag,
   UserCog,
   Plane,
+  Search,
 } from "lucide-react";
 import { Button } from "@aerovy/ui";
 import { AdminToaster } from "@/components/admin/toaster";
@@ -45,6 +46,7 @@ const navItems = [
   { href: "/admin/promotions/messages", label: "Ticker & banners", icon: Megaphone },
   { href: "/admin/deals", label: "Deals", icon: Percent },
   { href: "/admin/routes", label: "Flight routes", icon: Plane },
+  { href: "/admin/seo", label: "SEO", icon: Search },
   { href: "/admin/staff", label: "Staff", icon: UserCog },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];

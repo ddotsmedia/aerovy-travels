@@ -13,8 +13,32 @@ env:
   IMAGE: ghcr.io/ddotsmedia/aerovy-travels/web
 
 jobs:
+  seo-audit:
+    name: SEO audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @aerovy/web build
+        env:
+          NEXT_PUBLIC_APP_URL: http://localhost:3131
+      - name: Start site and run audit
+        env:
+          DATA_DIR: ${{ runner.temp }}/data
+        run: |
+          pnpm --filter @aerovy/web exec next start -p 3131 &
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://localhost:3131 && break; sleep 2; done
+          BASE_URL=http://localhost:3131 node scripts/seo-audit.mjs
+
   build:
     name: Build & push image
+    needs: seo-audit
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -52,6 +76,8 @@ jobs:
             NEXT_PUBLIC_STAT_DESTINATIONS=${{ secrets.NEXT_PUBLIC_STAT_DESTINATIONS }}
             NEXT_PUBLIC_STAT_YEARS=${{ secrets.NEXT_PUBLIC_STAT_YEARS }}
             NEXT_PUBLIC_STAT_SUPPORT=${{ secrets.NEXT_PUBLIC_STAT_SUPPORT }}
+            NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
+            NEXT_PUBLIC_BING_SITE_VERIFICATION=${{ secrets.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -78,13 +104,14 @@ jobs:
           TELR_STORE_ID: ${{ secrets.TELR_STORE_ID }}
           TELR_AUTH_KEY: ${{ secrets.TELR_AUTH_KEY }}
           TELR_LIVE: ${{ secrets.TELR_LIVE }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           # Passed as shell env; docker picks them up via `-e NAME`, so the
           # values never appear on the docker command line or in logs.
-          envs: GHCR_TOKEN,ADMIN_EMAIL,ADMIN_PASSWORD_HASH,SESSION_SECRET,ENQUIRY_NOTIFY_EMAILS,SMTP_HOST,SMTP_PORT,SMTP_USER,SMTP_PASS,GOOGLE_PLACES_API_KEY,GOOGLE_PLACE_ID,TELR_STORE_ID,TELR_AUTH_KEY,TELR_LIVE
+          envs: GHCR_TOKEN,ADMIN_EMAIL,ADMIN_PASSWORD_HASH,SESSION_SECRET,ENQUIRY_NOTIFY_EMAILS,SMTP_HOST,SMTP_PORT,SMTP_USER,SMTP_PASS,GOOGLE_PLACES_API_KEY,GOOGLE_PLACE_ID,TELR_STORE_ID,TELR_AUTH_KEY,TELR_LIVE,INDEXNOW_KEY
           script: |
             set -e
             mkdir -p /opt/aerovy
@@ -121,6 +148,7 @@ jobs:
               -e TELR_STORE_ID \
               -e TELR_AUTH_KEY \
               -e TELR_LIVE \
+              -e INDEXNOW_KEY \
               -e DATA_DIR=/data \
               -v aerovy-web-data:/data \
               ghcr.io/ddotsmedia/aerovy-travels/web:latest
@@ -164,3 +192,18 @@ jobs:
             EOF
               nginx -t && systemctl reload nginx
             fi
+
+  indexnow:
+    name: Submit URLs to IndexNow
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: IndexNow (skipped when INDEXNOW_KEY is unset)
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/indexnow.mjs

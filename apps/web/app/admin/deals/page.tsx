@@ -42,6 +42,13 @@ export default function AdminDeals() {
         { key: "route", label: "Route (flight deals)", type: "text" },
         { key: "seatsLeft", label: "Seats left (optional, 0 = hide)", type: "number" },
         { key: "active", label: "Active", type: "checkbox" },
+        { key: "seoTitle", label: "SEO title override (max 60, optional)", type: "text" },
+        {
+          key: "seoDescription",
+          label: "SEO description override (max 155, optional)",
+          type: "textarea",
+        },
+        { key: "ogImage", label: "Social share image URL (optional)", type: "text" },
       ]}
     />
   );

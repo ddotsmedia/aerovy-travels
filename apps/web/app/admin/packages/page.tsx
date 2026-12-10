@@ -58,6 +58,13 @@ export default function AdminPackages() {
         { key: "terms", label: "Terms", type: "textarea" },
         { key: "featured", label: "Featured", type: "checkbox" },
         { key: "status", label: "Status", type: "select", options: ["published", "draft"] },
+        { key: "seoTitle", label: "SEO title override (max 60, optional)", type: "text" },
+        {
+          key: "seoDescription",
+          label: "SEO description override (max 155, optional)",
+          type: "textarea",
+        },
+        { key: "ogImage", label: "Social share image URL (optional)", type: "text" },
       ]}
     />
   );

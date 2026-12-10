@@ -24,6 +24,9 @@ export type Package = {
   terms: string;
   featured: boolean;
   status: "published" | "draft";
+  seoTitle?: string;
+  seoDescription?: string;
+  ogImage?: string;
   sample?: boolean;
 };
 export type Deal = {
@@ -38,6 +41,9 @@ export type Deal = {
   route?: string;
   seatsLeft?: number;
   active: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
+  ogImage?: string;
   sample?: boolean;
 };
 export type Promotion = {
@@ -97,6 +103,9 @@ export type FlightRoute = {
   fareFrom?: number; // AED, optional: hidden on the site when empty or 0
   order: number;
   active: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
+  ogImage?: string;
   sample?: boolean;
 };
 
