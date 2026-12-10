@@ -26,16 +26,18 @@ import { TrackedWhatsApp } from "@/components/whatsapp-button";
 import { Section, SectionTitle } from "@/components/section";
 import { SnapCarousel } from "@/components/snap-carousel";
 import { L } from "@/lib/use-lang";
-import { getDestination } from "@/lib/travel-data";
+import { routes as seoRoutes, routePath } from "@/content/flights/routes";
+import { routeKeywords } from "@/content/seo/keywords";
+import { topVisas, visaPath } from "@/lib/visa-content";
 import { siteConfig, hasPhone, hasWhatsapp } from "@/lib/site-config";
 import { activeDeals, activePromotions, activeRoutes } from "@/lib/server/store";
 import { getReviews } from "@/lib/server/reviews";
 import { flightServiceLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Cheap Flights & Travel Agency in Abu Dhabi | Aerovy Travels",
+  title: "Travel Agency in Abu Dhabi | Cheap Flights & Visas | Aerovy",
   description:
-    "Flight tickets from Abu Dhabi & Dubai at the best fares, plus visas, hotels and insurance for UAE residents. Get a quote from our agents in 30 minutes.",
+    "Aerovy is a travel agency in Abu Dhabi: cheap flights, flight tickets, visas, hotels and insurance for UAE residents. Get fares from our agents in 30 minutes.",
   path: "/",
 });
 
@@ -84,7 +86,11 @@ const services = [
   },
 ];
 
-const visaSlugs = ["georgia", "turkey", "egypt", "thailand", "azerbaijan", "armenia"];
+const topRoutes = [...seoRoutes]
+  .sort(
+    (a, b) => (routeKeywords[b.code]?.primary.vol ?? 0) - (routeKeywords[a.code]?.primary.vol ?? 0),
+  )
+  .slice(0, 6);
 
 export default async function HomePage() {
   const [routes, deals, banners, reviewData] = await Promise.all([
@@ -94,7 +100,7 @@ export default async function HomePage() {
     getReviews(),
   ]);
   const banner = banners[0];
-  const visaDests = visaSlugs.map((s) => getDestination(s)).filter((d) => d !== undefined);
+  const visaDests = topVisas().slice(0, 6);
   const points = [
     { Icon: Search, en: "Best-fare check across airlines", ar: "مقارنة الأسعار بين شركات الطيران" },
     hasWhatsapp && {
@@ -141,6 +147,33 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <Section>
+        <SectionTitle
+          eyebrow="Flights from Abu Dhabi"
+          title="Cheap flights from Abu Dhabi to popular destinations"
+        />
+        <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-3">
+          {topRoutes.map((r) => (
+            <li key={r.code}>
+              <Link
+                href={routePath(r)}
+                className="border-burgundy/30 text-burgundy hover:bg-burgundy inline-flex min-h-11 items-center rounded-full border px-4 text-sm hover:text-white"
+              >
+                Abu Dhabi to {r.city}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              href="/flights"
+              className="bg-burgundy inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-white"
+            >
+              All flights from Abu Dhabi
+            </Link>
+          </li>
+        </ul>
+      </Section>
 
       {banner && <OfferBand banner={{ ...banner }} />}
 
@@ -227,7 +260,7 @@ export default async function HomePage() {
           {visaDests.map((d) => (
             <div key={d.slug}>
               <Link
-                href={`/visa/${d.slug}`}
+                href={visaPath(d)}
                 className="text-burgundy hover:border-burgundy block rounded-xl border border-[#e3cfd4] bg-white px-4 py-4 text-center text-sm font-semibold transition-colors"
               >
                 {d.country}
@@ -240,7 +273,7 @@ export default async function HomePage() {
         </SnapCarousel>
         <p className="mt-6 text-center">
           <Link href="/visa" className="text-burgundy text-sm font-semibold underline">
-            <L en="All visa services" ar="كل خدمات التأشيرة" />
+            <L en="All visa guides for UAE residents" ar="كل خدمات التأشيرة" />
           </Link>
         </p>
       </Section>

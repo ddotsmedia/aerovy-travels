@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,7 +16,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = posts.find((x) => x.slug === slug);
   if (!p) return { title: "Post not found" };
-  return { title: p.title, description: p.excerpt, openGraph: { images: [p.image] } };
+  return pageMeta({
+    title: `${p.title} | Aerovy`,
+    description: p.excerpt,
+    path: `/blog/${p.slug}`,
+    image: p.image,
+  });
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {

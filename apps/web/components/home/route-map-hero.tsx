@@ -52,8 +52,8 @@ export function RouteMapHero() {
       <div className="rm-grain absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pt-28 pb-28 sm:px-6 md:pt-[150px] lg:min-h-[88vh] lg:grid-cols-[5fr_7fr] lg:gap-6 lg:px-8 lg:pt-[130px] lg:pb-32">
         <div>
-          <p className="text-champagne text-xs font-semibold tracking-[0.3em] uppercase">
-            <L en="Abu Dhabi travel agency" ar="وكالة سفر في أبوظبي" />
+          <p className="text-champagne text-base font-semibold tracking-[0.2em] uppercase sm:text-lg">
+            <L en="Travel agency in Abu Dhabi" ar="وكالة سفر في أبوظبي" />
           </p>
           <h1 className="font-display mt-4 text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.08] font-bold text-balance text-white">
             <L en="Flights & Travel, Sorted." ar="طيران وسفر، بلا عناء." />

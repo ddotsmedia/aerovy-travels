@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TRPCProvider } from "@/lib/trpc/provider";
 import { AnnouncementTicker } from "@/components/AnnouncementTicker";
 import { JsonLd } from "@/components/JsonLd";
-import { agencyLd } from "@/lib/seo";
+import { agencyLd, websiteLd } from "@/lib/seo";
 import { activePromotions } from "@/lib/server/store";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -29,7 +29,13 @@ export const metadata: Metadata = {
     default: "Luxury Holiday Packages from Abu Dhabi & Dubai | Aerovy Travels",
     template: "%s | Aerovy Travels",
   },
-  alternates: { canonical: "/", languages: { "en-AE": "/", "ar-AE": "/" } },
+  alternates: { canonical: "/", languages: { "en-AE": "/", "ar-AE": "/", "x-default": "/" } },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   description: site.description,
   openGraph: {
     type: "website",
@@ -73,6 +79,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <AnnouncementTicker items={ticker} />
             </PublicOnly>
             <JsonLd data={agencyLd()} />
+            <JsonLd data={websiteLd()} />
             <div className="flex min-h-dvh flex-col">
               <PublicOnly>
                 <SiteHeader />

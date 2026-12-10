@@ -9,12 +9,26 @@ export default function NotFound() {
         <p className="text-muted-foreground text-lg">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
-        <Link
-          href="/"
-          className="bg-brand-primary text-brand-secondary inline-block rounded-lg px-6 py-3 font-semibold transition-opacity hover:opacity-90"
-        >
-          Back to Home
-        </Link>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link
+            href="/"
+            className="bg-brand-primary text-brand-secondary inline-block rounded-lg px-6 py-3 font-semibold transition-opacity hover:opacity-90"
+          >
+            Back to Home
+          </Link>
+          <Link
+            href="/flights"
+            className="border-brand-primary inline-block rounded-lg border px-6 py-3 font-semibold"
+          >
+            Flights from Abu Dhabi
+          </Link>
+          <Link
+            href="/visa"
+            className="border-brand-primary inline-block rounded-lg border px-6 py-3 font-semibold"
+          >
+            Visa guides
+          </Link>
+        </div>
       </div>
     </div>
   );

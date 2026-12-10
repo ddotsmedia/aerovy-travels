@@ -6,6 +6,19 @@ import { FooterAccordion } from "@/components/footer-accordion";
 import { SocialIcons } from "@/components/social-icons";
 import { waLink } from "@/lib/whatsapp";
 import { L } from "@/lib/use-lang";
+import { routes as seoRoutes, routePath } from "@/content/flights/routes";
+import { routeKeywords } from "@/content/seo/keywords";
+import { topVisas, visaPath } from "@/lib/visa-content";
+
+const popularFlights = [...seoRoutes]
+  .sort(
+    (a, b) => (routeKeywords[b.code]?.primary.vol ?? 0) - (routeKeywords[a.code]?.primary.vol ?? 0),
+  )
+  .slice(0, 6)
+  .map((r) => ({ href: routePath(r), en: `Abu Dhabi to ${r.city}`, ar: `أبوظبي إلى ${r.city}` }));
+const visaGuides = topVisas()
+  .slice(0, 6)
+  .map((v) => ({ href: visaPath(v), en: `${v.country} visa`, ar: `تأشيرة ${v.country}` }));
 
 const quick = [
   { href: "/", en: "Home", ar: "الرئيسية" },
@@ -41,7 +54,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-burgundy-dark text-white/85">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr_1.3fr]">
           <div>
             <Image
               src="/brand/aerovy-logo-white.svg"
@@ -60,6 +73,8 @@ export function SiteFooter() {
 
           <FooterCol title={<L en="Quick links" ar="روابط سريعة" />} items={quick} />
           <FooterCol title={<L en="Services" ar="الخدمات" />} items={services} />
+          <FooterCol title={<L en="Popular flights" ar="رحلات شائعة" />} items={popularFlights} />
+          <FooterCol title={<L en="Visa guides" ar="أدلة التأشيرات" />} items={visaGuides} />
 
           <div>
             <h3 className="font-display text-champagne text-base font-semibold">

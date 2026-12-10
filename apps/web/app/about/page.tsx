@@ -4,7 +4,9 @@ import { PageHero } from "@/components/page-hero";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { TrustStrip } from "@/components/trust-strip";
 import { siteConfig } from "@/lib/site-config";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMeta, webPageLd } from "@/lib/seo";
+import { CONTENT_UPDATED } from "@/content/seo/meta";
 
 export const metadata = pageMeta({
   title: "About Aerovy Travels | UAE Holiday Specialists",
@@ -40,6 +42,14 @@ export default function AboutPage() {
   const mapQuery = encodeURIComponent(siteConfig.address);
   return (
     <>
+      <JsonLd
+        data={webPageLd({
+          path: "/about",
+          name: "About Aerovy Travels",
+          description: "About Aerovy Travels, a travel agency in Abu Dhabi.",
+          modified: CONTENT_UPDATED,
+        })}
+      />
       <PageHero
         title="About Aerovy Travels"
         sub="A UAE-based team that believes a holiday should feel effortless from the first enquiry."
@@ -51,6 +61,12 @@ export default function AboutPage() {
         ]}
       />
       <section className="mx-auto max-w-4xl space-y-6 px-4 pb-12 sm:px-6">
+        <h2 className="text-burgundy text-3xl font-semibold">Who we are</h2>
+        <p className="text-ink/80 leading-relaxed">
+          Aerovy Travels is a travel agency in Abu Dhabi, UAE. We book flights, hotels, visas,
+          travel insurance and holiday packages for UAE residents. Our UAE-based travel agents reply
+          on WhatsApp, usually within 30 minutes. Our office is in Abu Dhabi.
+        </p>
         <h2 className="text-burgundy text-3xl font-semibold">Our story</h2>
         <p className="text-ink/80 leading-relaxed">
           Aerovy Travels was founded to make outbound travel simple for UAE residents. We combine
