@@ -15,12 +15,12 @@ type Summary = { from: string; to: string; date: string; pax: number };
  * Desktop: the flight search card inline. Mobile: a compact "Where to?" pill (plus recent-search chips)
  * that opens the same form as a full-screen sheet. One FlightSearch instance, so state is shared.
  */
-export function FlightSearchBox() {
+export function FlightSearchBox({ defaultTo = "" }: { defaultTo?: string }) {
   const mobile = useIsMobile();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [recent, setRecent] = useState<RecentSearch[]>([]);
-  const [sum, setSum] = useState<Summary>({ from: "AUH", to: "", date: "", pax: 1 });
+  const [sum, setSum] = useState<Summary>({ from: "AUH", to: defaultTo, date: "", pax: 1 });
   const sheet = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
   useModal(open && mobile, close, sheet);
@@ -128,7 +128,7 @@ export function FlightSearchBox() {
             </button>
           </div>
         )}
-        <FlightSearch />
+        <FlightSearch defaultTo={defaultTo} />
       </div>
     </div>
   );

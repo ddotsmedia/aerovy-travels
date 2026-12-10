@@ -7,12 +7,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { TrustStrip } from "@/components/trust-strip";
 import { Section, SectionTitle } from "@/components/section";
 import { activeRoutes } from "@/lib/server/store";
-import { faqLd, flightServiceLd, pageMeta } from "@/lib/seo";
+import { faqLd, flightServiceLd, itemListLd, pageMeta } from "@/lib/seo";
+import { GROUP_LABEL, GROUP_ORDER, routePath, routes as seoRoutes } from "@/content/flights/routes";
+import { routeKeywords } from "@/content/seo/keywords";
 
 export const metadata = pageMeta({
-  title: "Flight Tickets from Abu Dhabi & Dubai | Best Fares | Aerovy",
+  title: "Cheap Flights from Abu Dhabi | Flight Tickets | Aerovy",
   description:
-    "Flight tickets from Abu Dhabi and Dubai. Tell us your route and dates and our agents reply with the best fares, plus hotels, visas and insurance.",
+    "Looking for the cheapest flight from Abu Dhabi? Send your route and dates and our agents reply with the best fares within 30 minutes.",
   path: "/flights",
 });
 
@@ -45,9 +47,15 @@ export default async function FlightsPage() {
     <>
       <JsonLd data={flightServiceLd()} />
       <JsonLd data={faqLd(faqs)} />
+      <JsonLd
+        data={itemListLd(
+          "Flights from Abu Dhabi",
+          seoRoutes.map((r) => ({ name: `Abu Dhabi to ${r.city} flights`, path: routePath(r) })),
+        )}
+      />
       <PageHero
         title="Flight Tickets from Abu Dhabi & Dubai"
-        sub="We compare airlines for you and send the best fares with clear conditions. Hotels, visas and insurance are handled by the same team."
+        sub="Looking for cheap flights from Abu Dhabi? We compare airlines for you and send the best fares with clear conditions. Hotels, visas and insurance are handled by the same team."
       />
       <Breadcrumbs
         items={[
@@ -81,6 +89,39 @@ export default async function FlightsPage() {
           </div>
         </section>
       )}
+      <Section className="bg-white">
+        <SectionTitle
+          eyebrow="Route guides"
+          title="Find the cheapest flight from Abu Dhabi"
+          sub="Pick your destination for the distance, approximate flight time and an enquiry form. Fares change daily, so our agents send live prices."
+        />
+        <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2">
+          {GROUP_ORDER.map((g) => (
+            <div key={g}>
+              <h3 className="text-burgundy text-lg font-semibold">{GROUP_LABEL[g]}</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {seoRoutes
+                  .filter((r) => r.group === g)
+                  .sort(
+                    (a, b) =>
+                      (routeKeywords[b.code]?.primary.vol ?? 0) -
+                      (routeKeywords[a.code]?.primary.vol ?? 0),
+                  )
+                  .map((r) => (
+                    <li key={r.code}>
+                      <Link
+                        href={routePath(r)}
+                        className="border-burgundy/30 text-burgundy hover:bg-burgundy inline-flex min-h-11 items-center rounded-full border px-4 text-sm hover:text-white"
+                      >
+                        Abu Dhabi to {r.city}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
       <Section className="bg-white">
         <SectionTitle eyebrow="Good to know" title="Flight FAQs" />
         <div className="mx-auto max-w-3xl divide-y divide-[#e9dfcf] rounded-2xl border border-[#e9dfcf]">

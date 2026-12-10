@@ -28,6 +28,9 @@ IXC|Chandigarh|India|Chandigarh
 ATQ|Amritsar|India|Sri Guru Ram Dass Jee
 CJB|Coimbatore|India|Coimbatore
 IXE|Mangaluru|India|Mangalore International
+PAT|Patna|India|Jay Prakash Narayan International
+TRZ|Trichy|India|Tiruchirappalli International
+GOP|Gorakhpur|India|Gorakhpur
 KHI|Karachi|Pakistan|Jinnah International
 LHE|Lahore|Pakistan|Allama Iqbal International
 ISB|Islamabad|Pakistan|Islamabad International

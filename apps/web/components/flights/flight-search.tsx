@@ -389,14 +389,16 @@ function Stepper({
 export function FlightSearch({
   note = siteConfig.flightNote,
   id = "flight-search",
+  defaultTo = "",
 }: {
   note?: string;
   id?: string;
+  defaultTo?: string;
 }) {
   const [tab, setTab] = useState<Tab>("flights");
   const [trip, setTrip] = useState<Trip>("return");
   const [legs, setLegs] = useState<Leg[]>([
-    { from: "AUH", to: "", date: "" },
+    { from: "AUH", to: defaultTo, date: "" },
     { from: "", to: "", date: "" },
   ]);
   const [ret, setRet] = useState("");

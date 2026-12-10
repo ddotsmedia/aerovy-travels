@@ -10,6 +10,7 @@ export function pageMeta(opts: {
   description: string;
   path: string;
   image?: string;
+  noindex?: boolean;
 }): Metadata {
   const title = opts.title.length > 60 ? `${opts.title.slice(0, 57)}...` : opts.title;
   const description =
@@ -18,9 +19,10 @@ export function pageMeta(opts: {
   return {
     title: { absolute: title },
     description,
+    ...(opts.noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: opts.path,
-      languages: { "en-AE": opts.path, "ar-AE": opts.path },
+      languages: { "en-AE": opts.path, "ar-AE": opts.path, "x-default": opts.path },
     },
     openGraph: {
       title,
@@ -35,21 +37,110 @@ export function pageMeta(opts: {
   };
 }
 
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const SITE_ID = `${SITE_URL}/#website`;
+
+// One stable TravelAgency entity; other schemas reference it by @id.
 export const agencyLd = () => ({
   "@context": "https://schema.org",
-  "@type": ["TravelAgency", "LocalBusiness"],
+  "@type": "TravelAgency",
+  "@id": ORG_ID,
   name: siteConfig.name,
+  legalName: undefined as string | undefined,
   url: SITE_URL,
   logo: abs("/brand/aerovy-logo.png"),
   image: abs("/opengraph-image"),
   telephone: siteConfig.phone,
   email: siteConfig.email,
-  address: { "@type": "PostalAddress", streetAddress: siteConfig.address, addressCountry: "AE" },
-  areaServed: "AE",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: undefined as string | undefined,
+    addressLocality: "Abu Dhabi",
+    addressCountry: "AE",
+    description: siteConfig.address,
+  },
+  areaServed: ["AE"],
   ...(siteConfig.licence ? { identifier: siteConfig.licence } : {}),
   sameAs: [siteConfig.social.tiktok, siteConfig.social.linkedin, siteConfig.social.facebook].filter(
     Boolean,
   ),
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: siteConfig.whatsapp,
+      availableLanguage: ["en", "ar", "ml", "hi"],
+      areaServed: "AE",
+    },
+  ],
+  knowsAbout: ["flight booking", "UAE resident visas", "holiday packages", "travel insurance"],
+});
+
+export const websiteLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": SITE_ID,
+  url: SITE_URL,
+  name: siteConfig.name,
+  inLanguage: ["en-AE", "ar-AE"],
+  publisher: { "@id": ORG_ID },
+});
+
+export const webPageLd = (o: {
+  path: string;
+  name: string;
+  description: string;
+  modified: string;
+  speakable?: boolean;
+}) => ({
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${abs(o.path)}#webpage`,
+  url: abs(o.path),
+  name: o.name,
+  description: o.description,
+  inLanguage: "en-AE",
+  isPartOf: { "@id": SITE_ID },
+  publisher: { "@id": ORG_ID },
+  dateModified: o.modified,
+  ...(o.speakable
+    ? { speakable: { "@type": "SpeakableSpecification", cssSelector: [".quick-answer"] } }
+    : {}),
+});
+
+export const serviceLd = (o: {
+  name: string;
+  path: string;
+  description: string;
+  serviceType: string;
+}) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: o.name,
+  serviceType: o.serviceType,
+  description: o.description,
+  url: abs(o.path),
+  provider: { "@id": ORG_ID },
+  areaServed: { "@type": "Country", name: "United Arab Emirates" },
+});
+
+export const itemListLd = (name: string, items: { name: string; path: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name,
+  itemListElement: items.map((it, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: it.name,
+    url: abs(it.path),
+  })),
+});
+
+export const howToLd = (o: { name: string; steps: string[] }) => ({
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: o.name,
+  step: o.steps.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
 });
 
 export const flightServiceLd = () => ({
@@ -57,7 +148,7 @@ export const flightServiceLd = () => ({
   "@type": "Service",
   name: "Flight booking",
   serviceType: "Flight ticket booking",
-  provider: { "@type": "TravelAgency", name: siteConfig.name, url: SITE_URL },
+  provider: { "@id": ORG_ID },
   areaServed: [
     { "@type": "City", name: "Abu Dhabi" },
     { "@type": "City", name: "Dubai" },
