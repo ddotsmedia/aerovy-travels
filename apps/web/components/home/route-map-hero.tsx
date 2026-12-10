@@ -37,7 +37,6 @@ const arcs = DESTS.map((d, i) => {
   const delay = -f((((i * 3) % 8) / 8) * dur);
   return { ...d, x, y, dur, delay, d: `M${A[0]} ${A[1]}Q${f(cx)} ${f(cy)} ${x} ${y}`, i };
 });
-const pct = (v: number, max: number) => `${f((v / max) * 100)}%`;
 const PLANE =
   "M2.1 0 .3-.4-.9-1.9-1.3-1.8-.7-.35-1.7-.3-2-.9-2.4-.85-2.1 0-2.4.85-2 .9-1.7.3-.7.35-1.3 1.8-.9 1.9.3.4Z";
 
@@ -45,7 +44,7 @@ export function RouteMapHero() {
   return (
     <section className="rm-hero relative overflow-hidden bg-gradient-to-b from-white to-neutral-50">
       <div
-        className="pointer-events-none absolute inset-y-0 end-0 hidden w-[70%] items-center opacity-60 md:flex"
+        className="pointer-events-none absolute end-0 top-0 hidden h-[215px] w-[55%] overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)] [mask-composite:intersect] opacity-60 md:block rtl:[mask-image:linear-gradient(to_left,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)]"
         aria-hidden="true"
       >
         <div className="w-full">
@@ -132,25 +131,6 @@ export function RouteMapHero() {
                 />
                 <circle cx={A[0]} cy={A[1]} r="1" fill="#9C7A2F" />
               </svg>
-              {arcs.map((a) => (
-                <span
-                  key={a.code}
-                  className={`rm-label rm-pos-${a.pos} ${a.m ? `rm-m-${a.m}` : ""} ${a.mobile ? "" : "rm-d"}`}
-                  style={{
-                    left: pct(a.x, WORLD_W),
-                    top: pct(a.y, WORLD_H),
-                    animationDelay: `${f(1.2 + a.i * 0.35)}s`,
-                  }}
-                >
-                  {a.city} · {a.code}
-                </span>
-              ))}
-              <span
-                className="rm-label rm-pos-b rm-origin"
-                style={{ left: pct(A[0], WORLD_W), top: pct(A[1], WORLD_H) }}
-              >
-                Abu Dhabi · AUH
-              </span>
             </div>
           </RouteMapMotion>
         </div>
