@@ -4,13 +4,15 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { WhatsAppCta } from "@/components/whatsapp-button";
 import { JsonLd } from "@/components/JsonLd";
 import { TrustStrip } from "@/components/trust-strip";
+import Link from "next/link";
 import { destinations } from "@/lib/travel-data";
-import { pageMeta } from "@/lib/seo";
+import { itemListLd, pageMeta } from "@/lib/seo";
+import { topVisas, visaPath, TYPE_LABEL } from "@/lib/visa-content";
 
 export const metadata = pageMeta({
   title: "Visa Services for UAE Residents | Aerovy Travels",
   description:
-    "Visa help for UAE residents travelling to Georgia, Turkey, Egypt, Thailand, Kenya, Switzerland and more. Send your documents on WhatsApp and we handle the rest.",
+    "Visa guides for UAE residents: Oman, Saudi, Japan, Turkey, Georgia and more, with official sources. Send your documents on WhatsApp and we handle the rest.",
   path: "/visa",
 });
 
@@ -44,15 +46,37 @@ export default function VisaPage() {
         ]}
       />
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-wrap gap-3">
+          <Link
+            href="/visa/visa-free-countries-for-uae-residents"
+            className="border-burgundy/30 text-burgundy hover:bg-burgundy inline-flex min-h-11 items-center rounded-full border px-4 text-sm hover:text-white"
+          >
+            Visa free countries for UAE residents
+          </Link>
+          <Link
+            href="/visa/visa-on-arrival-for-uae-residents"
+            className="border-burgundy/30 text-burgundy hover:bg-burgundy inline-flex min-h-11 items-center rounded-full border px-4 text-sm hover:text-white"
+          >
+            Visa on arrival for UAE residents
+          </Link>
+        </div>
         <h2 className="text-burgundy text-2xl font-semibold">Visa guide by destination</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {destinations.map((d) => (
-            <article key={d.slug} className="card-lux text-ink bg-white p-5">
-              <h3 className="text-lg font-semibold">{d.country} visa for UAE residents</h3>
-              <p className="text-ink/75 mt-2 text-sm">{d.visa}</p>
+          {topVisas().map((v) => (
+            <article key={v.slug} className="card-lux text-ink bg-white p-5">
+              <h3 className="text-lg font-semibold">
+                <Link href={visaPath(v)} className="hover:underline">
+                  {v.country} visa for UAE residents
+                </Link>
+              </h3>
+              <p className="text-ink/75 mt-2 text-sm">
+                {v.visaType === "unverified"
+                  ? "Message us for the current rules."
+                  : TYPE_LABEL[v.visaType]}
+              </p>
               <WhatsAppCta
-                name={`${d.country} visa`}
-                path="/visa"
+                name={`${v.country} visa`}
+                path={visaPath(v)}
                 label="Ask on WhatsApp"
                 className="mt-4 w-full"
               />
@@ -84,6 +108,15 @@ export default function VisaPage() {
         </div>
       </section>
       <TrustStrip />
+      <JsonLd
+        data={itemListLd(
+          "Visa guides for UAE residents",
+          topVisas().map((v) => ({
+            name: `${v.country} visa for UAE residents`,
+            path: visaPath(v),
+          })),
+        )}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",
