@@ -93,6 +93,7 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           ADMIN_PASSWORD_HASH: ${{ secrets.ADMIN_PASSWORD_HASH }}
+          ADMIN_PASSWORD_HASH_B64: ${{ secrets.ADMIN_PASSWORD_HASH_B64 }}
           SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
           ENQUIRY_NOTIFY_EMAILS: ${{ secrets.ENQUIRY_NOTIFY_EMAILS }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -111,7 +112,7 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           # Passed as shell env; docker picks them up via `-e NAME`, so the
           # values never appear on the docker command line or in logs.
-          envs: GHCR_TOKEN,ADMIN_EMAIL,ADMIN_PASSWORD_HASH,SESSION_SECRET,ENQUIRY_NOTIFY_EMAILS,SMTP_HOST,SMTP_PORT,SMTP_USER,SMTP_PASS,GOOGLE_PLACES_API_KEY,GOOGLE_PLACE_ID,TELR_STORE_ID,TELR_AUTH_KEY,TELR_LIVE,INDEXNOW_KEY
+          envs: GHCR_TOKEN,ADMIN_EMAIL,ADMIN_PASSWORD_HASH,ADMIN_PASSWORD_HASH_B64,SESSION_SECRET,ENQUIRY_NOTIFY_EMAILS,SMTP_HOST,SMTP_PORT,SMTP_USER,SMTP_PASS,GOOGLE_PLACES_API_KEY,GOOGLE_PLACE_ID,TELR_STORE_ID,TELR_AUTH_KEY,TELR_LIVE,INDEXNOW_KEY
           script: |
             set -e
             mkdir -p /opt/aerovy
@@ -128,6 +129,7 @@ jobs:
               fi
             done
 
+            echo "hash_b64_len=${#ADMIN_PASSWORD_HASH_B64}"
             DOCKER_CONFIG=$AEROVY_DOCKER_CONFIG docker pull ghcr.io/ddotsmedia/aerovy-travels/web:latest
             rm -rf "$AEROVY_DOCKER_CONFIG"
 
@@ -137,6 +139,7 @@ jobs:
               -p 127.0.0.1:3130:3130 \
               -e ADMIN_EMAIL \
               -e ADMIN_PASSWORD_HASH \
+              -e ADMIN_PASSWORD_HASH_B64 \
               -e SESSION_SECRET \
               -e ENQUIRY_NOTIFY_EMAILS \
               -e SMTP_HOST \

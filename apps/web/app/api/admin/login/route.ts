@@ -6,6 +6,7 @@ import {
   createSessionToken,
   getSessionSecret,
 } from "@/lib/admin/session";
+import { resolveAdminEmail, resolveAdminHash } from "@/lib/admin/credentials";
 import { consumeLoginAttempt, getClientIp } from "@/lib/admin/rate-limit";
 
 export const runtime = "nodejs";
@@ -23,8 +24,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  const passwordHash = process.env.ADMIN_PASSWORD_HASH;
+  const adminEmail = resolveAdminEmail();
+  const passwordHash = resolveAdminHash();
   const secret = getSessionSecret();
   if (!adminEmail || !passwordHash || !secret) {
     // Logged server-side only; the client sees a generic message.
