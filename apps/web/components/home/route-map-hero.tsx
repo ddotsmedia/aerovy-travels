@@ -44,10 +44,10 @@ export function RouteMapHero() {
   return (
     <section className="rm-hero relative overflow-hidden bg-gradient-to-b from-white to-neutral-50">
       <div
-        className="pointer-events-none absolute end-0 top-0 hidden h-[215px] w-[55%] overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)] [mask-composite:intersect] opacity-60 md:block rtl:[mask-image:linear-gradient(to_left,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)]"
+        className="pointer-events-none relative h-[130px] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,#000_60%,transparent_100%)] md:absolute md:end-0 md:top-0 md:h-[230px] md:w-[55%] md:[mask-image:linear-gradient(to_right,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)] md:[mask-composite:intersect] md:rtl:[mask-image:linear-gradient(to_left,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)]"
         aria-hidden="true"
       >
-        <div className="w-full">
+        <div className="-mt-[13%] w-full">
           <RouteMapMotion>
             <p className="sr-only">
               <L en="Map of popular routes from Abu Dhabi" ar="خريطة أشهر الوجهات من أبوظبي" />
