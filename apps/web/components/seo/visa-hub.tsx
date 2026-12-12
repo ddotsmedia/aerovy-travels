@@ -86,7 +86,7 @@ export function VisaHub({
           {rows.length ? (
             <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e9dfcf] bg-white">
               <table className="w-full text-start text-sm">
-                <thead className="bg-burgundy-tint text-burgundy">
+                <thead className="bg-burgundy-100 text-burgundy">
                   <tr>
                     <th className="px-4 py-3 text-start">Country</th>
                     <th className="px-4 py-3 text-start">Type</th>

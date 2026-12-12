@@ -52,7 +52,7 @@ export default async function DealsPage({
               className={`btn-lux inline-flex min-h-11 items-center rounded-full border px-5 text-xs font-semibold ${
                 current === t.key
                   ? "bg-burgundy border-burgundy text-white"
-                  : "border-burgundy text-burgundy hover:bg-burgundy/5"
+                  : "border-burgundy text-burgundy hover:bg-burgundy-100"
               }`}
             >
               {t.label}

@@ -20,7 +20,7 @@ type Props = {
 
 const labelBase = "text-ink/80 mb-1 block text-sm font-semibold";
 const input =
-  "border-[#e9dfcf] bg-white text-ink placeholder:text-ink/45 focus:border-burgundy focus:ring-burgundy/20 h-12 w-full rounded-xl border px-4 text-base outline-none focus:ring-2";
+  "border-[#e9dfcf] bg-white text-ink placeholder:text-ink/45 focus:border-burgundy focus:ring-burgundy-200 h-12 w-full rounded-xl border px-4 text-base outline-none focus:ring-2";
 
 export function EnquiryForm({
   source,

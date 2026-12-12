@@ -30,6 +30,10 @@
   --burgundy-dark: #4a1420;
   --burgundy-light: #8a2e42;
   --burgundy-tint: #f6edef;
+  /* Lighter burgundy tints (backgrounds, borders, hovers; 300 is not text-safe on white). */
+  --burgundy-300: #c98a95;
+  --burgundy-200: #dfb3bb;
+  --burgundy-100: #f3dde1;
   --champagne: #d4b483;
   --gold-text: #a8834a;
   --ivory: #faf7f2;
@@ -80,6 +84,9 @@
   --color-burgundy-dark: var(--burgundy-dark);
   --color-burgundy-light: var(--burgundy-light);
   --color-burgundy-tint: var(--burgundy-tint);
+  --color-burgundy-300: var(--burgundy-300);
+  --color-burgundy-200: var(--burgundy-200);
+  --color-burgundy-100: var(--burgundy-100);
   --color-champagne: var(--champagne);
   /* `gold` is the text-safe gold (legacy text-gold usages); `gold-accent` is the fill colour. */
   --color-gold: var(--gold-deep);

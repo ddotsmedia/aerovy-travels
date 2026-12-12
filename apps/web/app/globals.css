@@ -502,3 +502,8 @@ body[data-cta] .btt {
     animation: none;
   }
 }
+
+::selection {
+  background: var(--burgundy-200);
+  color: var(--burgundy-dark);
+}

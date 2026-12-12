@@ -380,7 +380,7 @@ export function HomeFlightPanel() {
           <div
             role="radiogroup"
             aria-label="Trip type"
-            className="inline-flex w-full rounded-full bg-neutral-100 p-1 sm:w-auto sm:self-start"
+            className="bg-burgundy-100 inline-flex w-full rounded-full p-1 sm:w-auto sm:self-start"
           >
             {TRIPS.map((t) => (
               <button

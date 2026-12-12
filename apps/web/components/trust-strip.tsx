@@ -31,7 +31,7 @@ export function TrustStrip({ className = "" }: { className?: string }) {
   ].filter(Boolean) as { Icon: typeof ShieldCheck; en: string; ar: string }[];
   return (
     <ul
-      className={`text-ink flex flex-wrap items-center justify-center gap-x-8 gap-y-3 bg-neutral-50 px-4 py-5 text-sm ${className}`}
+      className={`text-ink bg-burgundy-100/60 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 px-4 py-5 text-sm ${className}`}
     >
       {items.map(({ Icon, en, ar }) => (
         <li key={en} className="flex items-center gap-2">

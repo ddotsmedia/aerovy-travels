@@ -2,7 +2,7 @@ import { L } from "@/lib/use-lang";
 
 export function NewsletterCta() {
   return (
-    <section className="border-t border-neutral-200 bg-neutral-50">
+    <section className="border-burgundy-200 bg-burgundy-100/60 border-t">
       <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <h2 className="text-burgundy text-3xl font-semibold sm:text-4xl">
           <L

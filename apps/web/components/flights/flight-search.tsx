@@ -62,7 +62,7 @@ const trips: { key: Trip; en: string; ar: string }[] = [
 const cabins: Cabin[] = ["Economy", "Premium Economy", "Business", "First"];
 
 const field =
-  "border-neutral-200 bg-white text-ink placeholder:text-ink/55 focus:border-burgundy focus:ring-burgundy/25 h-12 w-full rounded-xl border px-3 text-base outline-none focus:ring-2";
+  "border-neutral-200 bg-white text-ink placeholder:text-ink/55 focus:border-burgundy focus:ring-burgundy-200 h-12 w-full rounded-xl border px-3 text-base outline-none focus:ring-2";
 const labelCls = "text-ink/80 mb-1 block text-sm font-semibold md:text-xs";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -320,7 +320,7 @@ export function AirportInput({
               }}
               onMouseEnter={() => setActive(i)}
               className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 ${
-                i === active ? "bg-burgundy-tint" : ""
+                i === active ? "bg-burgundy-100" : ""
               }`}
             >
               <span>
@@ -579,7 +579,7 @@ export function FlightSearch({
             className={`btn-lux min-h-12 flex-1 rounded-full px-2 text-xs font-semibold transition-colors md:min-h-11 md:flex-none md:px-5 ${
               tab === t.key
                 ? "bg-burgundy text-white"
-                : "text-burgundy hover:bg-burgundy-tint bg-transparent"
+                : "text-burgundy hover:bg-burgundy-100 bg-transparent"
             }`}
           >
             <L en={t.en} ar={t.ar} />

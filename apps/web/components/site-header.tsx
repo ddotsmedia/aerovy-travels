@@ -139,7 +139,7 @@ export function SiteHeader() {
             <details className="relative hidden md:block xl:hidden">
               <summary
                 aria-label="Currency and language"
-                className="text-ink flex size-11 cursor-pointer list-none items-center justify-center rounded-full hover:bg-neutral-100 [&::-webkit-details-marker]:hidden"
+                className="text-ink hover:bg-burgundy-100 flex size-11 cursor-pointer list-none items-center justify-center rounded-full [&::-webkit-details-marker]:hidden"
               >
                 <Settings2 className="size-5" aria-hidden="true" />
               </summary>
@@ -151,7 +151,7 @@ export function SiteHeader() {
             <TrackedWhatsApp
               message={HELP_MSG}
               aria-label="WhatsApp"
-              className="text-burgundy hidden size-11 items-center justify-center rounded-full hover:bg-neutral-100 lg:flex"
+              className="text-burgundy hover:bg-burgundy-100 hidden size-11 items-center justify-center rounded-full lg:flex"
               event="header_whatsapp"
             >
               <MessageCircle className="size-5" aria-hidden="true" />
@@ -163,7 +163,7 @@ export function SiteHeader() {
               <L en="Get a Quote" ar="احصل على عرض" />
             </Link>
             <button
-              className="text-burgundy flex size-12 items-center justify-center rounded-full active:bg-neutral-100 lg:hidden"
+              className="text-burgundy active:bg-burgundy-100 flex size-12 items-center justify-center rounded-full lg:hidden"
               aria-label="Open menu"
               aria-expanded={drawer}
               onClick={() => setDrawer(true)}
