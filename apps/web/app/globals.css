@@ -109,6 +109,7 @@ html {
 }
 .card-lux {
   border-radius: 1rem;
+  border: 1px solid #e7e1d6;
   box-shadow: 0 2px 14px rgba(31, 26, 23, 0.07);
   transition:
     transform 0.3s ease,
@@ -120,7 +121,7 @@ html {
 }
 a.card-lux:hover,
 .card-lux:is(article, li):hover {
-  outline: 1px solid var(--gold);
+  outline: 1px solid rgba(197, 162, 83, 0.45);
 }
 
 /* ---- Animations (transform/opacity only) ---- */

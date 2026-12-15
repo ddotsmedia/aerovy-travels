@@ -166,7 +166,7 @@ export default async function HomePage() {
           <li>
             <Link
               href="/flights"
-              className="bg-burgundy inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-white"
+              className="border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm font-semibold"
             >
               All flights from Abu Dhabi
             </Link>

@@ -8,7 +8,7 @@ export function DestinationCard({ d, from }: { d: Destination; from?: number }) 
   return (
     <Link
       href={`/holidays/${d.region}/${d.slug}`}
-      className="card-lux group bg-burgundy-dark relative block aspect-[4/5] overflow-hidden"
+      className="card-lux group relative block aspect-[4/5] overflow-hidden bg-neutral-100"
     >
       <Image
         src={d.image}

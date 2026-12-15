@@ -17,7 +17,7 @@ export function PackageCard({ p, priority = false }: { p: Package; priority?: bo
           priority={priority}
           className="object-cover"
         />
-        <span className="bg-burgundy absolute start-3 top-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-white">
+        <span className="text-gold-deep ring-gold-accent absolute start-3 top-3 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold ring-1">
           <Moon className="size-3" aria-hidden="true" /> {p.nights} <L en="nights" ar="ليالٍ" />
         </span>
       </div>

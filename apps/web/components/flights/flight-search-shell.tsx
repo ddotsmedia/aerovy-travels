@@ -59,7 +59,7 @@ export function FlightSearchBox({ defaultTo = "" }: { defaultTo?: string }) {
           aria-haspopup="dialog"
           className="text-ink flex w-full items-center gap-3 rounded-2xl bg-white p-4 text-start shadow-2xl transition active:scale-[.98]"
         >
-          <span className="bg-burgundy flex size-11 shrink-0 items-center justify-center rounded-full text-white">
+          <span className="bg-gold-soft text-gold-deep ring-gold-accent flex size-11 shrink-0 items-center justify-center rounded-full ring-1">
             <Search className="size-5" aria-hidden="true" />
           </span>
           <span className="min-w-0">

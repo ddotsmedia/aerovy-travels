@@ -45,7 +45,7 @@ export function PopularRoutes({ routes }: { routes: RouteCard[] }) {
               loading={i < 2 ? "eager" : "lazy"}
               className="object-cover"
             />
-            <span className="bg-burgundy absolute start-2 top-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-white">
+            <span className="text-gold-deep ring-gold-accent absolute start-2 top-2 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold ring-1">
               <Plane className="size-3" aria-hidden="true" /> AUH/DXB → {r.code}
             </span>
           </div>
