@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Clock, Globe2, MessageCircle } from "lucide-react";
 import { HomeFlightPanel } from "./home-flight-panel";
 import { L } from "@/lib/use-lang";
@@ -137,7 +138,15 @@ export function RouteMapHero() {
       </div>
       <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 md:pt-10 md:pb-14 lg:px-8">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 md:mb-7">
-          <div>
+          <div className="relative isolate">
+            <Image
+              src="/brand/aerovy-mark.svg"
+              alt=""
+              aria-hidden="true"
+              width={560}
+              height={375}
+              className="pointer-events-none absolute start-1/2 top-1/2 -z-10 h-auto w-[60vw] max-w-[720px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]"
+            />
             <p className="text-gold-deep text-sm font-semibold tracking-widest uppercase sm:text-base">
               <L en="Travel agency in Abu Dhabi" ar="وكالة سفر في أبوظبي" />
             </p>

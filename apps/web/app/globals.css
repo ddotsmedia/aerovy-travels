@@ -40,6 +40,68 @@ html {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+/* Primary CTA: refined gold, white text (gradient darkened to keep AA contrast). */
+.btn-gold {
+  color: #fff;
+  border: 1px solid var(--gold);
+  background: linear-gradient(180deg, #8e6d2b 0%, #7a5c22 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background 200ms ease;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #826129 0%, #6e5220 100%);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+}
+.btn-gold:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold:hover {
+    transform: none;
+  }
+}
+/* Header logo: one gold sheen sweep on hover (every 6s). */
+.logo-shine {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+.logo-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 246, 214, 0.9) 50%,
+    transparent 65%
+  );
+  mix-blend-mode: overlay;
+  transform: translateX(-120%);
+}
+.logo-shine:hover::after {
+  animation: logo-sweep 6s ease-in-out infinite;
+}
+@keyframes logo-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  20%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-shine::after {
+    display: none;
+  }
+}
 .divider-champagne {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);

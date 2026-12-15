@@ -851,7 +851,7 @@ export function FlightSearch({
               <button
                 type="submit"
                 disabled={state === "sending"}
-                className="btn-lux bg-burgundy hover:bg-burgundy-dark focus-visible:ring-burgundy/40 h-14 w-full rounded-full px-8 text-sm font-semibold text-white focus-visible:ring-4 disabled:opacity-60 md:h-12 md:w-auto md:text-xs"
+                className="btn-lux btn-gold focus-visible:ring-gold/50 h-14 w-full rounded-full px-8 text-sm font-semibold text-white focus-visible:ring-4 disabled:opacity-60 md:h-12 md:w-auto md:text-xs"
               >
                 {state === "sending" ? "Sending..." : "Get best fares"}
               </button>

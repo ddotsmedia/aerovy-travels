@@ -369,7 +369,7 @@ export function HomeFlightPanel() {
           <button
             type="submit"
             disabled={sending}
-            className="btn-lux bg-burgundy hover:bg-burgundy-dark h-14 w-full rounded-full text-sm font-semibold text-white disabled:opacity-60"
+            className="btn-lux btn-gold h-14 w-full rounded-full text-sm font-semibold text-white disabled:opacity-60"
           >
             {sending ? "Sending..." : "Send my fare request"}
           </button>
@@ -584,7 +584,7 @@ export function HomeFlightPanel() {
             </div>
             <button
               type="submit"
-              className="btn-lux bg-burgundy hover:bg-burgundy-dark focus-visible:ring-burgundy/40 col-span-2 h-14 w-full rounded-full px-10 text-sm font-semibold text-white focus-visible:ring-4 md:col-span-1 md:w-auto"
+              className="btn-lux btn-gold focus-visible:ring-gold/50 col-span-2 h-14 w-full rounded-full px-10 text-sm font-semibold text-white focus-visible:ring-4 md:col-span-1 md:w-auto"
             >
               Search Flights
             </button>

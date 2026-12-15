@@ -78,6 +78,7 @@ jobs:
             NEXT_PUBLIC_STAT_SUPPORT=${{ secrets.NEXT_PUBLIC_STAT_SUPPORT }}
             NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
             NEXT_PUBLIC_BING_SITE_VERIFICATION=${{ secrets.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
+            NEXT_PUBLIC_INSTAGRAM_URL=${{ secrets.NEXT_PUBLIC_INSTAGRAM_URL }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

@@ -340,7 +340,7 @@ export default async function HomePage() {
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             href="/flights"
-            className="btn-lux bg-burgundy hover:bg-burgundy-dark inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold text-white"
+            className="btn-lux btn-gold inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold text-white"
           >
             <L en="Search Flights" ar="ابحث عن رحلات" />
           </Link>

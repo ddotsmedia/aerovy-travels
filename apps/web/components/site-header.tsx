@@ -85,16 +85,18 @@ export function SiteHeader() {
       >
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:h-[88px] lg:px-8">
           <Link href="/" className="flex shrink-0 items-center" aria-label="Aerovy Travels">
-            <Image
-              src="/brand/aerovy-logo.svg"
-              alt="Aerovy Travels"
-              width={90}
-              height={64}
-              priority
-              className={`h-[52px] w-auto origin-left transition-transform duration-300 md:h-16 ${
-                scrolled ? "scale-[0.82]" : "scale-100"
-              }`}
-            />
+            <span className="logo-shine">
+              <Image
+                src="/brand/aerovy-logo.svg"
+                alt="Aerovy Travels"
+                width={90}
+                height={64}
+                priority
+                className={`h-[62px] w-auto origin-left transition-transform duration-300 md:h-[77px] ${
+                  scrolled ? "scale-[0.82]" : "scale-100"
+                }`}
+              />
+            </span>
           </Link>
 
           <nav
@@ -158,7 +160,7 @@ export function SiteHeader() {
             </TrackedWhatsApp>
             <Link
               href="/contact?type=quote#enquiry"
-              className="btn-lux bg-burgundy hover:bg-burgundy-dark hidden h-11 items-center rounded-full px-6 text-xs font-semibold text-white md:inline-flex"
+              className="btn-lux btn-gold hidden h-11 items-center rounded-full px-6 text-xs font-semibold text-white md:inline-flex"
             >
               <L en="Get a Quote" ar="احصل على عرض" />
             </Link>

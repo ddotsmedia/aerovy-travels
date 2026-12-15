@@ -115,7 +115,7 @@ export default function AboutPage() {
         </div>
         <Link
           href="/contact"
-          className="btn-lux bg-burgundy hover:bg-burgundy-dark mt-6 inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold text-white"
+          className="btn-lux btn-gold mt-6 inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold text-white"
         >
           Contact us
         </Link>

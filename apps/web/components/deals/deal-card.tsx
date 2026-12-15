@@ -67,7 +67,7 @@ export function DealCard({ deal, priority = false }: { deal: DealView; priority?
         <div className="mt-auto grid gap-2 pt-4">
           <Link
             href={book}
-            className="btn-lux bg-burgundy hover:bg-burgundy-dark inline-flex h-12 items-center justify-center rounded-full text-xs font-semibold text-white"
+            className="btn-lux btn-gold inline-flex h-12 items-center justify-center rounded-full text-xs font-semibold text-white"
           >
             <L en="Book this deal" ar="احجز العرض" />
           </Link>

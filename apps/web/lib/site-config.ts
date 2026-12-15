@@ -22,9 +22,9 @@ export const siteConfig = {
   mapUrl: process.env.NEXT_PUBLIC_MAP_URL || "",
   // Shown under the flight search. No live fares are promised.
   flightNote: "Our agents reply with the best fares within 30 minutes",
-  // Empty handles are hidden (instagram handle pending).
+  // Empty handles are hidden. Instagram defaults to the Aerovy handle.
   social: {
-    instagram: "",
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/aerovytravels/",
     tiktok: "https://www.tiktok.com/@aerovy_travels",
     linkedin: "https://www.linkedin.com/in/aerovy-travels-077563329/",
     facebook: "https://www.facebook.com/profile.php?id=61565674692383",
