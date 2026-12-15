@@ -24,7 +24,7 @@ export const siteConfig = {
   flightNote: "Our agents reply with the best fares within 30 minutes",
   // Empty handles are hidden. Instagram defaults to the Aerovy handle.
   social: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/aerovytravels/",
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/aerovy_travels/",
     tiktok: "https://www.tiktok.com/@aerovy_travels",
     linkedin: "https://www.linkedin.com/in/aerovy-travels-077563329/",
     facebook: "https://www.facebook.com/profile.php?id=61565674692383",
