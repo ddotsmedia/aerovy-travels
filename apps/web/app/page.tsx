@@ -166,7 +166,7 @@ export default async function HomePage() {
           <li>
             <Link
               href="/flights"
-              className="border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm font-semibold"
+              className="border-burgundy-200 text-burgundy-light hover:bg-burgundy-tint inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm font-semibold"
             >
               All flights from Abu Dhabi
             </Link>
@@ -348,7 +348,7 @@ export default async function HomePage() {
             <TrackedWhatsApp
               message="Hi Aerovy, I need a flight fare today."
               event="cta_band_whatsapp"
-              className="btn-lux border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex h-12 items-center gap-2 rounded-full border bg-white px-8 text-xs font-semibold"
+              className="btn-lux border-burgundy-200 text-burgundy-light hover:bg-burgundy-tint inline-flex h-12 items-center gap-2 rounded-full border bg-white px-8 text-xs font-semibold"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
               WhatsApp
@@ -357,7 +357,7 @@ export default async function HomePage() {
           {hasPhone && (
             <a
               href={`tel:${siteConfig.phone}`}
-              className="btn-lux border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex h-12 items-center gap-2 rounded-full border bg-white px-8 text-xs font-semibold"
+              className="btn-lux border-burgundy-200 text-burgundy-light hover:bg-burgundy-tint inline-flex h-12 items-center gap-2 rounded-full border bg-white px-8 text-xs font-semibold"
             >
               <Phone className="size-4" aria-hidden="true" />
               <L en="Call" ar="اتصل" />

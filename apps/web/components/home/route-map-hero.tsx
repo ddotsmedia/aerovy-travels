@@ -45,7 +45,7 @@ export function RouteMapHero() {
   return (
     <section className="rm-hero relative overflow-hidden bg-gradient-to-b from-white to-neutral-50">
       <div
-        className="pointer-events-none relative h-[130px] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,#000_60%,transparent_100%)] md:absolute md:end-0 md:top-0 md:h-[230px] md:w-[55%] md:[mask-image:linear-gradient(to_right,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)] md:[mask-composite:intersect] md:rtl:[mask-image:linear-gradient(to_left,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)]"
+        className="pointer-events-none relative z-[1] h-[130px] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,#000_60%,transparent_100%)] md:absolute md:end-0 md:top-0 md:z-[1] md:h-[230px] md:w-[55%] md:[mask-image:linear-gradient(to_right,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)] md:[mask-composite:intersect] md:rtl:[mask-image:linear-gradient(to_left,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)]"
         aria-hidden="true"
       >
         <div className="-mt-[13%] w-full">
@@ -137,7 +137,7 @@ export function RouteMapHero() {
         </div>
       </div>
       <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 md:pt-10 md:pb-14 lg:px-8">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 md:mb-7">
+        <div className="relative z-[2] mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 md:mb-7">
           <div className="relative isolate">
             <Image
               src="/brand/aerovy-mark.svg"
@@ -147,7 +147,7 @@ export function RouteMapHero() {
               height={375}
               className="pointer-events-none absolute start-1/2 top-1/2 -z-10 h-auto w-[60vw] max-w-[720px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]"
             />
-            <p className="text-gold-deep text-sm font-semibold tracking-widest uppercase sm:text-base">
+            <p className="text-burgundy-light text-sm font-semibold tracking-widest uppercase sm:text-base">
               <L en="Travel agency in Abu Dhabi" ar="وكالة سفر في أبوظبي" />
             </p>
             <h1 className="font-display text-burgundy mt-1 text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.1] font-bold text-balance">

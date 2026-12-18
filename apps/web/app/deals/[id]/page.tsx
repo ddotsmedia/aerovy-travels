@@ -63,7 +63,7 @@ export default async function DealPage({ params }: P) {
             <Price aed={d.priceNow} className="text-burgundy text-3xl font-bold" />
             <Price aed={d.priceWas} className="text-ink/50 line-through" />
             {pct > 0 && (
-              <span className="text-gold-deep ring-gold-accent rounded-full bg-white px-3 py-1 text-xs font-semibold ring-1">
+              <span className="text-burgundy-light ring-burgundy-200 rounded-full bg-white px-3 py-1 text-xs font-semibold ring-1">
                 Save {pct}%
               </span>
             )}

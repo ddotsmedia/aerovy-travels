@@ -35,7 +35,7 @@ export function TrustStrip({ className = "" }: { className?: string }) {
     >
       {items.map(({ Icon, en, ar }) => (
         <li key={en} className="flex items-center gap-2">
-          <Icon className="text-gold size-5" aria-hidden="true" />
+          <Icon className="text-burgundy-light size-5" aria-hidden="true" />
           <L en={en} ar={ar} />
         </li>
       ))}

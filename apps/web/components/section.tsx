@@ -28,7 +28,7 @@ export function SectionTitle({
       </h2>
       <span
         aria-hidden="true"
-        className={`mx-auto mt-4 block h-0.5 w-12 ${light ? "bg-champagne/70" : "bg-gold-accent/70"}`}
+        className={`mx-auto mt-4 block h-0.5 w-12 ${light ? "bg-champagne/70" : "bg-burgundy-light/70"}`}
       />
       {sub && <p className={`mt-4 ${light ? "text-white/80" : "text-ink/70"}`}>{sub}</p>}
     </div>

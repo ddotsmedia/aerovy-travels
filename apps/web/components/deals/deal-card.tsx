@@ -36,7 +36,7 @@ export function DealCard({ deal, priority = false }: { deal: DealView; priority?
           className="object-cover"
         />
         {pct > 0 && (
-          <span className="text-gold-deep ring-gold-accent absolute start-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold ring-1">
+          <span className="text-burgundy-light ring-burgundy-200 absolute start-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold ring-1">
             <L en={`Save ${pct}%`} ar={`وفر ${pct}%`} />
           </span>
         )}
