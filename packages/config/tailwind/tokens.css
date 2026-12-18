@@ -13,7 +13,10 @@
 
 /* Light-mode semantic tokens (default). */
 :root {
-  --bg: #ffffff;
+  --bg: #fbf4f6;
+  --blush-50: #fbf4f6;
+  --blush-100: #f5e4e9;
+  --blush-200: #ebc9d2;
   --surface: #faf8f3;
   --text: #2d151e;
   --muted: #6b6460;
@@ -97,6 +100,9 @@
   --color-neutral-100: var(--neutral-100);
   --color-neutral-200: var(--neutral-200);
   --color-ivory: var(--ivory);
+  --color-blush-50: var(--blush-50);
+  --color-blush-100: var(--blush-100);
+  --color-blush-200: var(--blush-200);
   --color-ink: var(--ink);
 
   --color-success: var(--success);

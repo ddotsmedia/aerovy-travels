@@ -69,7 +69,7 @@ export default async function FlightsPage() {
         </div>
       </section>
       {routes.length > 0 && (
-        <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
+        <section className="bg-blush-100 px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionTitle
               eyebrow="Popular routes"
