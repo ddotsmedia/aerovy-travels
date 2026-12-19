@@ -16,7 +16,7 @@ export function SectionTitle({
     <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
       {eyebrow && (
         <p
-          className={`text-xs font-semibold tracking-widest uppercase ${light ? "text-champagne" : "text-gold-deep"}`}
+          className={`text-xs font-semibold tracking-widest uppercase ${light ? "text-champagne" : "text-burgundy-600"}`}
         >
           {eyebrow}
         </p>

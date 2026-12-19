@@ -44,98 +44,6 @@ const PLANE =
 export function RouteMapHero() {
   return (
     <section className="rm-hero relative overflow-hidden bg-gradient-to-b from-white to-neutral-50">
-      <div
-        className="pointer-events-none relative z-[1] h-auto w-full md:absolute md:end-0 md:top-0 md:z-[1] md:h-[230px] md:w-[55%] md:overflow-hidden md:[mask-image:linear-gradient(to_right,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)] md:[mask-composite:intersect] md:rtl:[mask-image:linear-gradient(to_left,transparent_0%,transparent_30%,#000_70%),linear-gradient(to_bottom,#000_60%,transparent_100%)]"
-        aria-hidden="true"
-      >
-        <div className="w-full md:-mt-[13%]">
-          <RouteMapMotion>
-            <p className="sr-only">
-              <L en="Map of popular routes from Abu Dhabi" ar="خريطة أشهر الوجهات من أبوظبي" />
-            </p>
-            <div
-              className="relative w-full"
-              style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}` }}
-              aria-hidden="true"
-            >
-              <svg
-                viewBox={`0 0 ${WORLD_W} ${WORLD_H}`}
-                className="absolute inset-0 size-full overflow-visible"
-                fill="none"
-                strokeLinecap="round"
-              >
-                <defs>
-                  {arcs.map((a) => (
-                    <linearGradient
-                      key={a.code}
-                      id={`rmg-${a.code}`}
-                      gradientUnits="userSpaceOnUse"
-                      x1={A[0]}
-                      y1={A[1]}
-                      x2={a.x}
-                      y2={a.y}
-                    >
-                      <stop offset="0" stopColor="#C5A253" stopOpacity="0.05" />
-                      <stop offset="0.45" stopColor="#C5A253" stopOpacity="0.5" />
-                      <stop offset="1" stopColor="#C5A253" stopOpacity="0.5" />
-                    </linearGradient>
-                  ))}
-                </defs>
-                <path d={WORLD_BASE} stroke="#E7E2DA" strokeOpacity="1" strokeWidth="0.55" />
-                <path d={WORLD_NEAR} stroke="#E7E2DA" strokeOpacity="1" strokeWidth="0.55" />
-                {arcs.map((a) => (
-                  <g key={a.code} className={a.mobile ? "" : "rm-d"}>
-                    <path
-                      d={a.d}
-                      className="rm-arc"
-                      pathLength={1}
-                      stroke={`url(#rmg-${a.code})`}
-                      strokeWidth="0.28"
-                      style={{ animationDelay: `${f(a.i * 0.35)}s` }}
-                    />
-                    <circle
-                      cx={a.x}
-                      cy={a.y}
-                      r="0.7"
-                      fill="#C5A253"
-                      className="rm-fade"
-                      style={{ animationDelay: `${f(1.2 + a.i * 0.35)}s` }}
-                    />
-                    <g
-                      className="rm-plane"
-                      style={{
-                        offsetPath: `path('${a.d}')`,
-                        animationDuration: `${a.dur}s`,
-                        animationDelay: `${a.delay}s`,
-                      }}
-                    >
-                      <path d={PLANE} fill="#9C7A2F" transform="scale(1.05)" />
-                    </g>
-                  </g>
-                ))}
-                <circle
-                  cx={A[0]}
-                  cy={A[1]}
-                  r="1.5"
-                  className="rm-pulse"
-                  stroke="#C5A253"
-                  strokeWidth="0.25"
-                />
-                <circle
-                  cx={A[0]}
-                  cy={A[1]}
-                  r="1.5"
-                  className="rm-pulse"
-                  stroke="#C5A253"
-                  strokeWidth="0.25"
-                  style={{ animationDelay: "1.5s" }}
-                />
-                <circle cx={A[0]} cy={A[1]} r="1" fill="#9C7A2F" />
-              </svg>
-            </div>
-          </RouteMapMotion>
-        </div>
-      </div>
       <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 md:pt-10 md:pb-14 lg:px-8">
         <div className="relative z-[2] mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 md:mb-7">
           <div className="relative isolate">
@@ -168,6 +76,95 @@ export function RouteMapHero() {
               className="!text-gold-deep hover:!text-burgundy shrink-0 !border-0 !px-0 underline hover:!bg-transparent max-md:!hidden"
             />
           )}
+        </div>
+        <div className="pointer-events-none relative z-[1] mb-6 w-full md:mb-8" aria-hidden="true">
+          <div className="w-full md:-mt-[13%]">
+            <RouteMapMotion>
+              <p className="sr-only">
+                <L en="Map of popular routes from Abu Dhabi" ar="خريطة أشهر الوجهات من أبوظبي" />
+              </p>
+              <div
+                className="relative w-full"
+                style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}` }}
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox={`0 0 ${WORLD_W} ${WORLD_H}`}
+                  className="absolute inset-0 size-full overflow-visible"
+                  fill="none"
+                  strokeLinecap="round"
+                >
+                  <defs>
+                    {arcs.map((a) => (
+                      <linearGradient
+                        key={a.code}
+                        id={`rmg-${a.code}`}
+                        gradientUnits="userSpaceOnUse"
+                        x1={A[0]}
+                        y1={A[1]}
+                        x2={a.x}
+                        y2={a.y}
+                      >
+                        <stop offset="0" stopColor="#C5A253" stopOpacity="0.05" />
+                        <stop offset="0.45" stopColor="#C5A253" stopOpacity="0.5" />
+                        <stop offset="1" stopColor="#C5A253" stopOpacity="0.5" />
+                      </linearGradient>
+                    ))}
+                  </defs>
+                  <path d={WORLD_BASE} stroke="#E7E2DA" strokeOpacity="1" strokeWidth="0.55" />
+                  <path d={WORLD_NEAR} stroke="#E7E2DA" strokeOpacity="1" strokeWidth="0.55" />
+                  {arcs.map((a) => (
+                    <g key={a.code} className={a.mobile ? "" : "rm-d"}>
+                      <path
+                        d={a.d}
+                        className="rm-arc"
+                        pathLength={1}
+                        stroke={`url(#rmg-${a.code})`}
+                        strokeWidth="0.28"
+                        style={{ animationDelay: `${f(a.i * 0.35)}s` }}
+                      />
+                      <circle
+                        cx={a.x}
+                        cy={a.y}
+                        r="0.7"
+                        fill="#C5A253"
+                        className="rm-fade"
+                        style={{ animationDelay: `${f(1.2 + a.i * 0.35)}s` }}
+                      />
+                      <g
+                        className="rm-plane"
+                        style={{
+                          offsetPath: `path('${a.d}')`,
+                          animationDuration: `${a.dur}s`,
+                          animationDelay: `${a.delay}s`,
+                        }}
+                      >
+                        <path d={PLANE} fill="#9C7A2F" transform="scale(1.05)" />
+                      </g>
+                    </g>
+                  ))}
+                  <circle
+                    cx={A[0]}
+                    cy={A[1]}
+                    r="1.5"
+                    className="rm-pulse"
+                    stroke="#C5A253"
+                    strokeWidth="0.25"
+                  />
+                  <circle
+                    cx={A[0]}
+                    cy={A[1]}
+                    r="1.5"
+                    className="rm-pulse"
+                    stroke="#C5A253"
+                    strokeWidth="0.25"
+                    style={{ animationDelay: "1.5s" }}
+                  />
+                  <circle cx={A[0]} cy={A[1]} r="1" fill="#9C7A2F" />
+                </svg>
+              </div>
+            </RouteMapMotion>
+          </div>
         </div>
         <HomeFlightPanel />
         <ul className="text-ink/75 mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs">

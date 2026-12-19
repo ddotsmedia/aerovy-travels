@@ -86,7 +86,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               </PublicOnly>
               <main className="flex-1">{children}</main>
               <PublicOnly>
-                <div className="footer-pad bg-burgundy-dark pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+                <div className="footer-pad bg-burgundy-800 pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
                   <SiteFooter />
                 </div>
               </PublicOnly>

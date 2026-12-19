@@ -31,6 +31,9 @@
   /* Aerovy luxury palette. */
   --burgundy: #6b1e2e;
   --burgundy-dark: #4a1420;
+  --burgundy-600: #7a2b3c;
+  --burgundy-700: #61202f;
+  --burgundy-800: #4a1a25;
   --burgundy-light: #8a2e42;
   --burgundy-tint: #f6edef;
   /* Lighter burgundy tints (backgrounds, borders, hovers; 300 is not text-safe on white). */
@@ -90,6 +93,9 @@
   --color-burgundy-300: var(--burgundy-300);
   --color-burgundy-200: var(--burgundy-200);
   --color-burgundy-100: var(--burgundy-100);
+  --color-burgundy-600: var(--burgundy-600);
+  --color-burgundy-700: var(--burgundy-700);
+  --color-burgundy-800: var(--burgundy-800);
   --color-champagne: var(--champagne);
   /* `gold` is the text-safe gold (legacy text-gold usages); `gold-accent` is the fill colour. */
   --color-gold: var(--gold-deep);
