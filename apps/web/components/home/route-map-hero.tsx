@@ -77,7 +77,7 @@ export function RouteMapHero() {
             />
           )}
         </div>
-        <div className="pointer-events-none relative z-[1] mb-6 w-full md:mb-8" aria-hidden="true">
+        <div className="pointer-events-none relative z-[1] mb-3 w-full md:mb-4" aria-hidden="true">
           <div className="w-full md:-mt-[13%]">
             <RouteMapMotion>
               <p className="sr-only">
