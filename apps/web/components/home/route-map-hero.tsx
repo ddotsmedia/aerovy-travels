@@ -55,7 +55,7 @@ export function RouteMapHero() {
               height={375}
               className="pointer-events-none absolute start-1/2 top-1/2 -z-10 h-auto w-[60vw] max-w-[720px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]"
             />
-            <p className="text-burgundy-light text-sm font-semibold tracking-widest uppercase sm:text-base">
+            <p className="text-burgundy-700 text-sm font-semibold tracking-widest uppercase sm:text-base">
               <L en="Travel agency in Abu Dhabi" ar="وكالة سفر في أبوظبي" />
             </p>
             <h1 className="font-display text-burgundy mt-1 text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.1] font-bold text-balance">
