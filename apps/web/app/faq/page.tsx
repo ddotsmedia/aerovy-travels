@@ -75,7 +75,7 @@ export default function FAQPage() {
   return (
     <main className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="bg-gradient-to-r from-indigo-600 to-indigo-700 px-4 py-16 text-center text-white md:py-24">
+      <section className="page-band px-4 py-16 text-center md:py-24">
         <h1 className="mb-4 text-4xl font-bold md:text-5xl">Frequently Asked Questions</h1>
         <p className="mx-auto max-w-2xl text-lg opacity-90">
           Find answers to common questions about bookings, experiences, and policies.
@@ -103,7 +103,7 @@ export default function FAQPage() {
       </section>
 
       {/* Contact CTA */}
-      <section className="bg-indigo-50 px-4 py-16 text-center md:py-20">
+      <section className="bg-ivory px-4 py-16 text-center md:py-20">
         <div className="mx-auto max-w-2xl">
           <h2 className="mb-4 text-3xl font-bold text-gray-900">Still have questions?</h2>
           <p className="mb-8 text-lg text-gray-600">
@@ -111,7 +111,7 @@ export default function FAQPage() {
           </p>
           <a
             href="/contact"
-            className="inline-block rounded-lg bg-indigo-600 px-8 py-3 font-semibold text-white transition hover:bg-indigo-700"
+            className="bg-burgundy-hero hover:bg-burgundy-dark inline-block rounded-lg px-8 py-3 font-semibold text-white transition"
           >
             Contact Support
           </a>

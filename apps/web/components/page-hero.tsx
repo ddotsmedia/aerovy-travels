@@ -14,7 +14,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-neutral-200 bg-neutral-50">
+    <section className="page-band relative overflow-hidden border-b">
       {image && (
         <Image src={image} alt="" fill sizes="100vw" priority className="object-cover opacity-10" />
       )}

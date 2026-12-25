@@ -42,7 +42,7 @@ const roles = [
 export default function CareersPage() {
   return (
     <>
-      <section className="bg-surface">
+      <section className="page-band">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <nav className="text-muted mb-4 text-sm">
             <Link href="/" className="hover:text-gold">
@@ -64,8 +64,8 @@ export default function CareersPage() {
               { k: "100%", v: "Visa + health cover" },
             ].map((s) => (
               <div key={s.v} className="border-border bg-bg rounded-xl border p-4">
-                <p className="text-gold text-2xl font-bold">{s.k}</p>
-                <p className="text-muted mt-1 text-xs">{s.v}</p>
+                <p className="!text-gold-deep text-2xl font-bold">{s.k}</p>
+                <p className="!text-ink/75 mt-1 text-xs">{s.v}</p>
               </div>
             ))}
           </div>

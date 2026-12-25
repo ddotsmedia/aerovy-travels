@@ -48,7 +48,7 @@ export function QuickStart() {
               href={href}
               className="group text-ink hover:border-gold-accent flex h-full min-h-40 flex-col rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-6"
             >
-              <span className="bg-gold-soft text-gold-deep flex size-12 items-center justify-center rounded-full">
+              <span className="bg-burgundy text-champagne flex size-12 items-center justify-center rounded-full">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <span className="font-display text-burgundy mt-3 text-lg font-semibold sm:text-xl">

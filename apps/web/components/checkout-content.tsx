@@ -53,7 +53,9 @@ export function CheckoutContent() {
             <div className="bg-surface flex size-16 items-center justify-center rounded-full">
               <ShoppingBag className="text-muted size-7" aria-hidden="true" />
             </div>
-            <h1 className="mt-5 text-2xl font-bold">Nothing to check out yet</h1>
+            <h1 className="page-band mt-5 rounded-xl px-5 py-3 text-2xl font-bold">
+              Nothing to check out yet
+            </h1>
             <p className="text-muted mt-2 text-sm">
               Add an experience to your cart, then come back here to complete your booking.
             </p>

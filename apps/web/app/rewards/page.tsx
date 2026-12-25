@@ -25,7 +25,7 @@ export default function RewardsPage() {
         "Priority support",
         "Exclusive deals",
       ],
-      color: "from-yellow-400 to-yellow-500",
+      color: "from-gold-deep to-gold-deep",
     },
     {
       name: "Platinum",
@@ -37,19 +37,19 @@ export default function RewardsPage() {
         "Upgrade perks",
         "Free cancellation",
       ],
-      color: "from-purple-400 to-purple-500",
+      color: "from-burgundy-hero to-burgundy-dark",
     },
   ];
 
   return (
     <main className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="bg-gradient-to-r from-amber-600 to-amber-700 px-4 py-16 text-center text-white md:py-24">
+      <section className="page-band px-4 py-16 text-center md:py-24">
         <h1 className="mb-4 text-4xl font-bold md:text-5xl">Aerovy Rewards</h1>
         <p className="mx-auto mb-8 max-w-2xl text-lg opacity-90">
           Earn points on every booking. Unlock exclusive benefits, upgrades, and VIP experiences.
         </p>
-        <button className="rounded-lg bg-amber-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-amber-700">
+        <button className="bg-champagne text-ink rounded-lg px-6 py-3 font-semibold transition-colors hover:brightness-95">
           Join Now
         </button>
       </section>
@@ -79,7 +79,7 @@ export default function RewardsPage() {
                 <ul className="space-y-3">
                   {tier.benefits.map((benefit, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="font-bold text-amber-600">✓</span>
+                      <span className="text-gold-deep font-bold">✓</span>
                       <span className="text-gray-700">{benefit}</span>
                     </li>
                   ))}
@@ -102,7 +102,7 @@ export default function RewardsPage() {
               { step: "Enjoy", desc: "Unlock VIP benefits as you climb tiers" },
             ].map((item, i) => (
               <div key={i} className="text-center">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-600 text-xl font-bold text-white">
+                <div className="bg-burgundy-hero mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-white">
                   {item.step[0]}
                 </div>
                 <h3 className="mb-2 text-lg font-semibold text-gray-900">{item.step}</h3>
@@ -121,10 +121,10 @@ export default function RewardsPage() {
           <div className="mb-4">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-sm font-semibold text-gray-700">Silver → Gold</span>
-              <span className="text-sm font-semibold text-amber-600">2,450 / 5,000 points</span>
+              <span className="text-gold-deep text-sm font-semibold">2,450 / 5,000 points</span>
             </div>
             <div className="h-4 w-full overflow-hidden rounded-full bg-gray-200">
-              <div className="h-full bg-gradient-to-r from-amber-400 to-amber-600" />
+              <div className="from-champagne to-gold-accent h-full bg-gradient-to-r" />
             </div>
           </div>
           <p className="text-sm text-gray-600">
@@ -134,12 +134,12 @@ export default function RewardsPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-amber-600 to-amber-700 px-4 py-16 text-center text-white md:py-20">
+      <section className="page-band px-4 py-16 text-center md:py-20">
         <h2 className="mb-4 text-3xl font-bold md:text-4xl">Start Earning Today</h2>
         <p className="mx-auto mb-8 max-w-2xl text-lg opacity-90">
           Join 50,000+ travelers who are already saving with Aerovy Rewards.
         </p>
-        <button className="rounded-lg bg-amber-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-amber-700">
+        <button className="bg-champagne text-ink rounded-lg px-6 py-3 font-semibold transition-colors hover:brightness-95">
           <Link href="/auth/register">Sign Up Now</Link>
         </button>
       </section>

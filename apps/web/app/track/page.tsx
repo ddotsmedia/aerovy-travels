@@ -20,7 +20,9 @@ export default function TrackPage() {
           <div className="bg-brand-primary/10 text-gold flex size-12 items-center justify-center rounded-xl">
             <SearchCheck className="size-6" aria-hidden="true" />
           </div>
-          <h1 className="mt-4 text-2xl font-bold tracking-tight">Find my booking</h1>
+          <h1 className="page-band mt-4 rounded-xl px-5 py-3 text-2xl font-bold tracking-tight">
+            Find my booking
+          </h1>
           <p className="text-muted mt-1 text-sm">
             No account needed. Enter your booking reference and the email you used.
           </p>

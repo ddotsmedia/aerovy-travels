@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Create account" };
 export default function SignUpPage() {
   return (
     <section className="mx-auto flex max-w-md flex-col justify-center px-4 py-16 sm:px-6">
-      <div className="border-border bg-surface rounded-2xl border p-8 shadow-sm">
+      <div className="page-band rounded-2xl p-8 shadow-sm">
         <h1 className="text-2xl font-bold tracking-tight">Create your account</h1>
         <p className="text-muted mt-1 text-sm">It takes 30 seconds. Passwordless by default.</p>
 

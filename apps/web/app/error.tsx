@@ -17,7 +17,7 @@ export default function Error({
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center">
       <div className="space-y-6">
-        <h1 className="text-gold text-6xl font-bold">Error</h1>
+        <h1 className="page-band rounded-xl px-5 py-3 text-6xl font-bold">Error</h1>
         <h2 className="text-3xl font-bold">Something went wrong</h2>
         <p className="text-muted-foreground text-lg">
           An unexpected error occurred. Please try again.

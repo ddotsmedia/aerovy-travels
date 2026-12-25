@@ -571,3 +571,36 @@ body[data-cta] .btt {
   background: var(--burgundy-200);
   color: var(--burgundy-dark);
 }
+
+/* Shared burgundy heading band for every public page except home. Colours only. */
+.page-band {
+  background-color: var(--burgundy-hero);
+  color: var(--white);
+  border-color: var(--champagne);
+}
+.page-band h1,
+.page-band h2,
+.page-band h3 {
+  color: var(--white);
+}
+.page-band p,
+.page-band li,
+.page-band nav,
+.page-band nav a,
+.page-band .text-muted {
+  color: var(--burgundy-100);
+}
+.page-band nav span {
+  color: var(--burgundy-100);
+}
+.page-band nav a:hover {
+  color: var(--white);
+}
+.page-band hr {
+  background-color: var(--champagne);
+}
+.page-band .text-gold,
+.page-band .text-gold-accent,
+.page-band .text-gold-deep {
+  color: var(--champagne);
+}

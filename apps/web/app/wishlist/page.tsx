@@ -55,7 +55,9 @@ export default function WishlistPage() {
       <main className="bg-ivory flex min-h-screen items-center justify-center">
         <div className="max-w-md text-center">
           <div className="mb-4 text-6xl">💔</div>
-          <h1 className="mb-2 text-3xl font-bold text-gray-900">Your Wishlist is Empty</h1>
+          <h1 className="page-band mb-2 rounded-xl px-5 py-3 text-3xl font-bold">
+            Your Wishlist is Empty
+          </h1>
           <p className="mb-8 text-gray-600">
             Start adding your favorite experiences to create the perfect trip.
           </p>
@@ -74,7 +76,9 @@ export default function WishlistPage() {
     <main className="bg-ivory min-h-screen">
       <section className="px-4 py-16 md:py-24">
         <div className="mx-auto max-w-6xl">
-          <h1 className="mb-4 text-4xl font-bold text-gray-900 md:text-5xl">My Wishlist</h1>
+          <h1 className="page-band mb-4 rounded-xl px-5 py-3 text-4xl font-bold md:text-5xl">
+            My Wishlist
+          </h1>
           <p className="mb-12 text-lg text-gray-600">
             {wishlistItems.length} experience{wishlistItems.length !== 1 ? "s" : ""} saved
           </p>

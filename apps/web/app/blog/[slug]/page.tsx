@@ -57,7 +57,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <span>· {p.author}</span>
       </div>
 
-      <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">{p.title}</h1>
+      <h1 className="page-band mt-4 rounded-xl px-5 py-4 text-3xl font-bold tracking-tight sm:text-5xl">
+        {p.title}
+      </h1>
       <p className="text-muted mt-4 text-xl">{p.excerpt}</p>
 
       <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-xl">

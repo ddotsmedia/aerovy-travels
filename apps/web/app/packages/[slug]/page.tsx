@@ -53,7 +53,7 @@ export default async function PackagePage({ params }: P) {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-[1fr_380px] lg:px-8">
         <div className="min-w-0 space-y-10">
           <header>
-            <h1 className="text-burgundy text-3xl font-bold sm:text-4xl">
+            <h1 className="page-band rounded-xl px-5 py-4 text-3xl font-bold sm:text-4xl">
               {p.title} from Abu Dhabi & Dubai
             </h1>
             <p className="text-ink/70 mt-3 flex flex-wrap items-center gap-4">
@@ -109,7 +109,7 @@ export default async function PackagePage({ params }: P) {
               {p.itinerary.map((it) => (
                 <details key={it.day} className="group" open={it.day === 1}>
                   <summary className="flex min-h-12 cursor-pointer items-center gap-3 px-5 py-3 font-medium">
-                    <span className="bg-gold-soft text-gold-deep flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold">
+                    <span className="bg-burgundy text-champagne flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold">
                       {it.day}
                     </span>
                     {it.title}

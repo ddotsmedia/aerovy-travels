@@ -91,7 +91,7 @@ export default function AboutPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {why.map(({ Icon, t, d }) => (
               <div key={t} className="card-lux text-ink bg-white p-6">
-                <span className="bg-gold-soft text-gold-deep flex size-12 items-center justify-center rounded-full">
+                <span className="bg-burgundy text-champagne flex size-12 items-center justify-center rounded-full">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold">{t}</h3>

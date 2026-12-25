@@ -69,7 +69,9 @@ export default async function HotelDetail({ params }: { params: Promise<{ slug: 
                 <Star key={i} className="size-4 fill-current" aria-hidden="true" />
               ))}
             </div>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{hotel.name}</h1>
+            <h1 className="page-band mt-2 rounded-xl px-5 py-4 text-3xl font-bold tracking-tight sm:text-4xl">
+              {hotel.name}
+            </h1>
             <p className="text-muted mt-2 inline-flex items-center gap-1.5 text-sm">
               <MapPin className="size-4" aria-hidden="true" />
               {hotel.district}

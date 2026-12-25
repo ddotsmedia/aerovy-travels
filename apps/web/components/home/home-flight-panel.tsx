@@ -380,7 +380,7 @@ export function HomeFlightPanel() {
           <div
             role="radiogroup"
             aria-label="Trip type"
-            className="bg-burgundy-100 inline-flex w-full rounded-full p-1 sm:w-auto sm:self-start"
+            className="bg-ivory border-champagne/50 inline-flex w-full rounded-full border p-1 sm:w-auto sm:self-start"
           >
             {TRIPS.map((t) => (
               <button
@@ -394,7 +394,7 @@ export function HomeFlightPanel() {
                 }}
                 className={`min-h-11 flex-1 rounded-full px-4 text-sm font-semibold transition-colors sm:flex-none sm:px-6 ${
                   trip === t.key
-                    ? "bg-gold-accent text-burgundy-dark shadow-sm"
+                    ? "bg-burgundy-hero text-white shadow-sm"
                     : "text-ink/75 hover:text-burgundy"
                 }`}
               >

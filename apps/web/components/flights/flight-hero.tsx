@@ -7,7 +7,7 @@ import { hasWhatsapp } from "@/lib/site-config";
 // Static, server-rendered hero: sky imagery under a burgundy gradient (left strong, right light).
 export function FlightHero() {
   return (
-    <section className="bg-burgundy-dark relative -mt-[calc(4rem+env(safe-area-inset-top))] overflow-hidden text-white md:-mt-[calc(76px+env(safe-area-inset-top))]">
+    <section className="page-band relative -mt-[calc(4rem+env(safe-area-inset-top))] overflow-hidden text-white md:-mt-[calc(76px+env(safe-area-inset-top))]">
       <Image
         src={HERO_IMAGE}
         quality={60}

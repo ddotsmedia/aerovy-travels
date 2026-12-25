@@ -112,7 +112,9 @@ export default async function ExperienceDetailPage({
               </span>
             </div>
 
-            <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{e.titleEn}</h1>
+            <h1 className="page-band mt-4 rounded-xl px-5 py-4 text-3xl font-bold tracking-tight sm:text-4xl">
+              {e.titleEn}
+            </h1>
             <p className="text-muted mt-3 text-lg">{e.summaryEn}</p>
 
             <div className="text-text/80 mt-5 flex flex-wrap items-center gap-6 text-sm">

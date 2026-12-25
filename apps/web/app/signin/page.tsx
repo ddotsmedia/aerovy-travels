@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Sign in" };
 export default function SignInPage() {
   return (
     <section className="mx-auto flex max-w-md flex-col justify-center px-4 py-16 sm:px-6">
-      <div className="border-border bg-surface rounded-2xl border p-8 shadow-sm">
+      <div className="page-band rounded-2xl p-8 shadow-sm">
         <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
         <p className="text-muted mt-1 text-sm">Sign in to manage your bookings and itineraries.</p>
 

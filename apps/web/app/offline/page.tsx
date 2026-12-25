@@ -14,10 +14,10 @@ export const metadata = {
 
 export default function OfflinePage() {
   return (
-    <section className="bg-burgundy-tint px-4 py-20 text-center">
+    <section className="page-band px-4 py-20 text-center">
       <div className="mx-auto max-w-md">
         <WifiOff className="text-burgundy mx-auto size-12" aria-hidden="true" />
-        <h1 className="text-burgundy mt-4 text-3xl font-semibold">You&apos;re offline</h1>
+        <h1 className="mt-4 text-3xl font-semibold">You&apos;re offline</h1>
         <p className="text-ink/80 mt-3">
           Check your connection and try again. Meanwhile, call or WhatsApp us and an agent will help
           right away.

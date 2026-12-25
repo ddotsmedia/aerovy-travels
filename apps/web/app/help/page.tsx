@@ -39,7 +39,7 @@ const popular = [
 export default function HelpPage() {
   return (
     <>
-      <section className="bg-brand-secondary text-bg relative overflow-hidden">
+      <section className="page-band relative overflow-hidden">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">How can we help?</h1>
           <p className="text-bg/80 mt-3">
@@ -67,7 +67,7 @@ export default function HelpPage() {
               href={t.href}
               className="border-border bg-surface hover:border-brand-primary flex items-center gap-4 rounded-xl border p-5 transition-colors"
             >
-              <div className="bg-brand-primary/10 text-gold flex size-10 items-center justify-center rounded-lg">
+              <div className="bg-burgundy text-champagne flex size-10 items-center justify-center rounded-lg">
                 <t.icon className="size-5" aria-hidden="true" />
               </div>
               <div className="flex-1">

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function PlanPage() {
   return (
     <>
-      <section className="bg-brand-secondary text-bg relative overflow-hidden">
+      <section className="page-band relative overflow-hidden">
         <div className="bg-brand-primary/20 pointer-events-none absolute -top-40 -right-40 -z-10 size-[32rem] rounded-full blur-3xl" />
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="bg-brand-primary/20 text-gold inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium tracking-wide uppercase">

@@ -56,7 +56,9 @@ export default async function DealPage({ params }: P) {
               className="object-cover"
             />
           </div>
-          <h1 className="text-burgundy mt-6 text-3xl font-bold sm:text-4xl">{d.title}</h1>
+          <h1 className="page-band mt-6 rounded-xl px-5 py-4 text-3xl font-bold sm:text-4xl">
+            {d.title}
+          </h1>
           {d.route && <p className="text-ink/70">{d.route}</p>}
           <ShareButton title={d.title} text={`${d.title} | Aerovy Travels`} className="mt-3" />
           <p className="mt-4 flex flex-wrap items-baseline gap-3">

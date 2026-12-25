@@ -188,7 +188,7 @@ export default async function HomePage() {
               href={href}
               className="card-lux text-ink hover:border-gold-accent block border border-neutral-200 bg-white p-6"
             >
-              <span className="bg-gold-soft text-gold-deep flex size-14 items-center justify-center rounded-full">
+              <span className="bg-burgundy text-champagne flex size-14 items-center justify-center rounded-full">
                 <Icon className="size-6" aria-hidden="true" />
               </span>
               <h3 className="text-burgundy mt-4 text-xl font-semibold">
@@ -235,7 +235,7 @@ export default async function HomePage() {
                 key={en}
                 className="flex w-full items-center gap-3 rounded-2xl border border-neutral-200 bg-white p-5 sm:w-72"
               >
-                <span className="bg-gold-soft text-gold-deep flex size-11 shrink-0 items-center justify-center rounded-full">
+                <span className="bg-burgundy text-champagne flex size-11 shrink-0 items-center justify-center rounded-full">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <span className="font-medium">
@@ -327,7 +327,7 @@ export default async function HomePage() {
 
       <TrustStrip />
 
-      <section className="border-gold-accent bg-ivory border-y px-4 py-14 text-center sm:px-6 lg:px-8">
+      <section className="page-band border-y px-4 py-14 text-center sm:px-6 lg:px-8">
         <h2 className="text-burgundy text-3xl font-semibold sm:text-4xl">
           <L en="Need a fare today?" ar="تحتاج سعراً اليوم؟" />
         </h2>

@@ -18,7 +18,7 @@ export default async function PaymentResult({
         className={`mx-auto size-14 ${ok ? "text-[#3f9b5d]" : pending ? "text-gold" : "text-danger"}`}
         aria-hidden="true"
       />
-      <h1 className="text-burgundy mt-4 text-3xl font-semibold">
+      <h1 className="page-band mt-4 rounded-xl px-5 py-3 text-3xl font-semibold">
         {ok ? "Payment received" : pending ? "Payment pending" : "Payment not completed"}
       </h1>
       <p className="text-ink/70 mt-2">

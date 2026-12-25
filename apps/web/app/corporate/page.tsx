@@ -29,13 +29,13 @@ export default function CorporatePage() {
   return (
     <main className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-16 text-center text-white md:py-24">
+      <section className="page-band px-4 py-16 text-center md:py-24">
         <h1 className="mb-4 text-4xl font-bold md:text-5xl">Corporate Travel Solutions</h1>
         <p className="mx-auto mb-8 max-w-2xl text-lg opacity-90">
           Streamlined group bookings, account management, and exclusive corporate rates for your
           team.
         </p>
-        <button className="rounded-lg border border-blue-600 bg-white px-6 py-3 font-semibold text-blue-600 transition-colors hover:bg-gray-50">
+        <button className="bg-champagne text-ink rounded-lg px-6 py-3 font-semibold transition-colors hover:brightness-95">
           Schedule a Demo
         </button>
       </section>
@@ -49,7 +49,7 @@ export default function CorporatePage() {
         <div className="grid gap-8 md:grid-cols-2">
           {benefits.map((benefit, idx) => (
             <div key={idx} className="flex gap-4">
-              <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-600">
+              <div className="bg-burgundy-100 text-burgundy-hero flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full font-bold">
                 {idx + 1}
               </div>
               <div>
@@ -89,12 +89,12 @@ export default function CorporatePage() {
           <div className="mb-6 grid gap-6 md:grid-cols-2">
             <input
               placeholder="Company Name *"
-              className="rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="focus:ring-burgundy-600 rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none"
               required
             />
             <input
               placeholder="Contact Name *"
-              className="rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="focus:ring-burgundy-600 rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none"
               required
             />
           </div>
@@ -103,13 +103,13 @@ export default function CorporatePage() {
             <input
               type="email"
               placeholder="Email Address *"
-              className="rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="focus:ring-burgundy-600 rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none"
               required
             />
             <input
               type="tel"
               placeholder="Phone Number"
-              className="rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="focus:ring-burgundy-600 rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none"
             />
           </div>
 
@@ -118,7 +118,7 @@ export default function CorporatePage() {
               type="number"
               placeholder="Approx. travelers per month *"
               min="1"
-              className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="focus:ring-burgundy-600 w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none"
               required
             />
           </div>
@@ -127,11 +127,11 @@ export default function CorporatePage() {
             <textarea
               placeholder="Tell us about your travel needs..."
               rows={4}
-              className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="focus:ring-burgundy-600 w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none"
             />
           </div>
 
-          <button className="w-full rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700">
+          <button className="bg-burgundy-hero hover:bg-burgundy-dark w-full rounded-lg px-6 py-3 font-semibold text-white transition-colors">
             Send Enquiry
           </button>
         </form>

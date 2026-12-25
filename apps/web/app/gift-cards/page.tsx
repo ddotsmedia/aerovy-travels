@@ -10,9 +10,9 @@ export default function GiftCardsPage() {
   const denominations = [250, 500, 1000, 5000];
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-purple-50 to-white">
+    <main className="bg-ivory min-h-screen">
       {/* Hero */}
-      <section className="px-4 py-16 text-center md:py-24">
+      <section className="page-band px-4 py-16 text-center md:py-24">
         <h1 className="mb-4 text-4xl font-bold text-gray-900 md:text-5xl">Gift Cards</h1>
         <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-600">
           The perfect gift for the traveler in your life. Use for flights, hotels, experiences, and
@@ -31,7 +31,7 @@ export default function GiftCardsPage() {
               {denominations.map((amount) => (
                 <button
                   key={amount}
-                  className="rounded-lg bg-purple-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-purple-700"
+                  className="bg-burgundy-hero hover:bg-burgundy-dark rounded-lg px-6 py-3 font-semibold text-white transition-colors"
                 >
                   AED {amount.toLocaleString()}
                 </button>
@@ -50,7 +50,7 @@ export default function GiftCardsPage() {
                   placeholder="Enter amount"
                   min="100"
                   max="10000"
-                  className="flex-1 rounded-lg border-2 border-gray-300 px-4 py-2 focus:border-purple-600 focus:outline-none"
+                  className="focus:border-burgundy-hero flex-1 rounded-lg border-2 border-gray-300 px-4 py-2 focus:outline-none"
                 />
               </div>
             </div>
@@ -63,7 +63,7 @@ export default function GiftCardsPage() {
                 </label>
                 <input
                   placeholder="Name"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-purple-600 focus:outline-none"
+                  className="focus:ring-burgundy-hero w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none"
                 />
               </div>
 
@@ -74,7 +74,7 @@ export default function GiftCardsPage() {
                 <input
                   type="email"
                   placeholder="Email"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-purple-600 focus:outline-none"
+                  className="focus:ring-burgundy-hero w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none"
                 />
               </div>
 
@@ -85,12 +85,12 @@ export default function GiftCardsPage() {
                 <textarea
                   placeholder="Add a personal note..."
                   rows={3}
-                  className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-purple-600 focus:outline-none"
+                  className="focus:ring-burgundy-hero w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none"
                 />
               </div>
             </div>
 
-            <button className="rounded-lg bg-purple-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-purple-700">
+            <button className="bg-burgundy-hero hover:bg-burgundy-dark rounded-lg px-6 py-3 font-semibold text-white transition-colors">
               Add to Cart
             </button>
           </div>
@@ -98,7 +98,7 @@ export default function GiftCardsPage() {
           {/* Right: Preview */}
           <div className="flex items-center justify-center">
             <div className="w-full max-w-sm" style={{ perspective: 1000 }}>
-              <div className="flex h-64 flex-col justify-between rounded-2xl bg-gradient-to-br from-purple-600 to-purple-800 p-8 text-white shadow-2xl">
+              <div className="from-burgundy-hero to-burgundy-dark flex h-64 flex-col justify-between rounded-2xl bg-gradient-to-br p-8 text-white shadow-2xl">
                 <div>
                   <div className="text-sm font-semibold opacity-75">AEROVY TRAVELS</div>
                   <div className="mt-2 text-3xl font-bold">Gift Card</div>
@@ -139,7 +139,7 @@ export default function GiftCardsPage() {
               { title: "Instant", desc: "Deliver digital cards instantly" },
             ].map((item, i) => (
               <div key={i} className="text-center">
-                <div className="mb-3 text-3xl font-bold text-purple-600">
+                <div className="text-burgundy-hero mb-3 text-3xl font-bold">
                   {String.fromCharCode(97 + i)}
                 </div>
                 <h3 className="mb-2 font-semibold text-gray-900">{item.title}</h3>

@@ -30,7 +30,7 @@ export function ConfirmationContent({ id }: { id: string }) {
   if (!order) {
     return (
       <section className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
-        <h1 className="text-2xl font-bold">Booking not found</h1>
+        <h1 className="page-band rounded-xl px-5 py-3 text-2xl font-bold">Booking not found</h1>
         <p className="text-muted mt-2 text-sm">
           We couldn&rsquo;t locate booking{" "}
           <code className="bg-surface rounded px-1.5 py-0.5 text-xs">{id}</code> in this browser. If
@@ -56,7 +56,9 @@ export function ConfirmationContent({ id }: { id: string }) {
             <div className="bg-brand-primary/15 text-gold flex size-16 items-center justify-center rounded-full">
               <CheckCircle2 className="size-8" aria-hidden="true" />
             </div>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight">You&rsquo;re booked.</h1>
+            <h1 className="page-band mt-4 rounded-xl px-5 py-3 text-3xl font-bold tracking-tight">
+              You&rsquo;re booked.
+            </h1>
             <p className="text-muted mt-2 max-w-md text-sm">
               Booking <strong className="text-text">{order.id}</strong> confirmed for{" "}
               {order.traveler.firstName} {order.traveler.lastName}. A voucher is on its way to{" "}

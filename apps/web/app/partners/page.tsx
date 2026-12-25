@@ -10,7 +10,7 @@ export default function PartnersPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center">
       <div className="space-y-6">
-        <h1 className="text-4xl font-bold">Partners</h1>
+        <h1 className="page-band rounded-xl px-5 py-3 text-4xl font-bold">Partners</h1>
         <p className="text-muted-foreground text-lg">
           Coming soon. We&apos;re building a partnership program.
         </p>

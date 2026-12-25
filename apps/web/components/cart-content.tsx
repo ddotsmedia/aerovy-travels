@@ -26,7 +26,9 @@ export function CartContent() {
         <span className="text-text">Cart</span>
       </nav>
       <div className="mt-2 flex items-end justify-between gap-4">
-        <h1 className="text-3xl font-bold tracking-tight">Your cart</h1>
+        <h1 className="page-band rounded-xl px-5 py-3 text-3xl font-bold tracking-tight">
+          Your cart
+        </h1>
         {hydrated && items.length > 0 && (
           <button onClick={clear} className="text-muted hover:text-danger text-sm">
             Clear cart

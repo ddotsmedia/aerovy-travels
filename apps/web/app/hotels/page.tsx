@@ -58,7 +58,7 @@ export default function HotelsPage() {
           {cities.map((c) => (
             <li
               key={c}
-              className="text-burgundy border-blush-200 flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-semibold"
+              className="text-burgundy border-champagne/50 flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-semibold"
             >
               <Hotel className="text-champagne size-4 shrink-0" aria-hidden="true" />
               {c}
