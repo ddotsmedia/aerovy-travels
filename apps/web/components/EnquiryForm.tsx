@@ -205,11 +205,7 @@ export function EnquiryForm({
       <label
         className={`text-ink/70 flex min-h-11 items-start gap-2 text-sm md:text-xs ${bar ? "md:col-span-2 lg:col-span-4" : ""}`}
       >
-        <input
-          type="checkbox"
-          name="consent"
-          className="mt-0.5 size-5 accent-[#6B1E2E] md:size-4"
-        />
+        <input type="checkbox" name="consent" className="accent-burgundy mt-0.5 size-5 md:size-4" />
         <span>
           <L en="Send me travel offers (optional)" ar="أرسل لي عروض السفر (اختياري)" />
         </span>
@@ -217,7 +213,7 @@ export function EnquiryForm({
       <button
         type="submit"
         disabled={state === "sending"}
-        className={`btn-lux btn-gold shimmer-btn h-14 w-full rounded-full px-6 text-sm font-semibold text-white disabled:opacity-60 md:h-12 md:text-xs ${
+        className={`btn-lux btn-gold shimmer-btn text-ink h-14 w-full rounded-full px-6 text-sm font-semibold disabled:opacity-60 md:h-12 md:text-xs ${
           bar ? "md:col-span-2 lg:col-span-2" : ""
         }`}
       >

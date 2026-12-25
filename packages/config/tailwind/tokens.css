@@ -41,13 +41,14 @@
   --burgundy-200: #dfb3bb;
   --burgundy-100: #f3dde1;
   --champagne: #d4b483;
-  --gold-text: #a8834a;
+  --gold-text: #7f6233;
+  --white: #ffffff;
   --ivory: #faf7f2;
   --ink: #1f1a17;
 
   /* Light premium theme: gold accents, neutral surfaces. */
   --gold: #c5a253; /* fills, icons, dividers, borders (never text on white) */
-  --gold-deep: #7a5c22; /* gold text on white, 4.5:1 */
+  --gold-deep: #7f6233; /* gold text on white, 4.5:1 */
   --gold-soft: #f6efe0;
   --neutral-50: #faf8f5;
   --neutral-100: #f3f0eb;

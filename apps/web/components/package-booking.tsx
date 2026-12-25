@@ -116,7 +116,7 @@ export function PackageBooking({
           </p>
           <button
             disabled={busy}
-            className="btn-lux btn-gold h-12 rounded-full text-xs font-semibold text-white disabled:opacity-60"
+            className="btn-lux btn-gold text-ink h-12 rounded-full text-xs font-semibold disabled:opacity-60"
           >
             {busy ? "Redirecting..." : "Continue to secure payment"}
           </button>

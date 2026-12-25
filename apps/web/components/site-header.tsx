@@ -160,7 +160,7 @@ export function SiteHeader() {
             </TrackedWhatsApp>
             <Link
               href="/contact?type=quote#enquiry"
-              className="btn-lux btn-gold hidden h-11 items-center rounded-full px-6 text-xs font-semibold text-white md:inline-flex"
+              className="btn-lux btn-gold text-ink hidden h-11 items-center rounded-full px-6 text-xs font-semibold md:inline-flex"
             >
               <L en="Get a Quote" ar="احصل على عرض" />
             </Link>

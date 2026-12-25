@@ -33,7 +33,7 @@ export function NewsletterCta() {
           </label>
           <button
             type="submit"
-            className="btn-lux btn-gold h-12 rounded-full px-8 text-xs font-semibold text-white"
+            className="btn-lux btn-gold text-ink h-12 rounded-full px-8 text-xs font-semibold"
           >
             <L en="Subscribe" ar="اشترك" />
           </button>

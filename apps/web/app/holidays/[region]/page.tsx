@@ -74,7 +74,7 @@ export default async function RegionPage({ params }: P) {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/contact?type=quote#enquiry"
-            className="btn-lux btn-gold inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold text-white"
+            className="btn-lux btn-gold text-ink inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold"
           >
             Get a free quote
           </Link>

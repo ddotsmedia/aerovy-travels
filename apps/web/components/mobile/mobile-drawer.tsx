@@ -182,7 +182,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
 
           <Link
             href="/contact?type=quote#enquiry"
-            className="btn-lux btn-gold mt-6 inline-flex h-12 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white"
+            className="btn-lux btn-gold text-ink mt-6 inline-flex h-12 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
           >
             <L en="Get a Quote" ar="احصل على عرض" />
           </Link>

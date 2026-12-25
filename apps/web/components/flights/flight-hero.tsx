@@ -41,7 +41,7 @@ export function FlightHero() {
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="#search"
-            className="btn-lux text-burgundy-dark inline-flex h-12 items-center rounded-full bg-white px-8 text-xs font-semibold hover:bg-[#f6edef] active:scale-[.98]"
+            className="btn-lux text-burgundy-dark hover:bg-burgundy-tint inline-flex h-12 items-center rounded-full bg-white px-8 text-xs font-semibold active:scale-[.98]"
           >
             <L en="Search Flights" ar="ابحث عن رحلات" />
           </a>

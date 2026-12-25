@@ -82,7 +82,7 @@ export default async function HolidaysPage({
               </option>
             ))}
           </select>
-          <button className="btn-lux btn-gold h-12 rounded-full text-xs font-semibold text-white">
+          <button className="btn-lux btn-gold text-ink h-12 rounded-full text-xs font-semibold">
             <L en="Filter" ar="تصفية" />
           </button>
         </form>

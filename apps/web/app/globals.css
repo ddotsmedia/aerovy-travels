@@ -40,11 +40,11 @@ html {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-/* Primary CTA: refined gold, white text (gradient darkened to keep AA contrast). */
+/* Primary CTA: champagne fill, ink text (8.7:1 AA). */
 .btn-gold {
-  color: #fff;
+  color: var(--ink);
   border: 1px solid var(--gold);
-  background: linear-gradient(180deg, #8e6d2b 0%, #7a5c22 100%);
+  background: var(--champagne);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
   transition:
     transform 200ms ease,
@@ -53,7 +53,7 @@ html {
 }
 .btn-gold:hover {
   transform: translateY(-2px);
-  background: linear-gradient(180deg, #826129 0%, #6e5220 100%);
+  filter: brightness(0.97);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
 }
 .btn-gold:focus-visible {
@@ -109,7 +109,7 @@ html {
 }
 .card-lux {
   border-radius: 1rem;
-  background-color: #fff;
+  background-color: var(--white);
   border: 1px solid var(--blush-200);
   box-shadow: 0 2px 14px rgba(31, 26, 23, 0.07);
   transition:
@@ -138,7 +138,7 @@ a.card-lux:hover,
   animation: kenburns 12s ease-out forwards;
 }
 .shimmer-text {
-  color: #fff;
+  color: var(--white);
 }
 .shimmer-btn {
   position: relative;
@@ -268,7 +268,7 @@ a.card-lux:hover,
     transform: none;
   }
   .shimmer-text {
-    color: #fff;
+    color: var(--white);
     background: none;
   }
 }
@@ -292,20 +292,20 @@ a.card-lux:hover,
   color: white;
 }
 .admin-input:focus {
-  border-color: #d4b483;
+  border-color: var(--champagne);
   outline: none;
 }
 .admin-input::placeholder {
   color: rgba(255, 255, 255, 0.4);
 }
 .admin-accent {
-  color: #d4b483;
+  color: var(--champagne);
 }
 .admin-accent-bg {
   background-color: rgba(212, 180, 131, 0.15);
 }
 .admin-button {
-  background-color: #d4b483;
+  background-color: var(--champagne);
   color: black;
 }
 .admin-button:hover {
@@ -432,15 +432,15 @@ body[data-cta] .btt {
   padding: 2px 8px;
   font-size: 11px;
   line-height: 16px;
-  color: #6b6460;
+  color: var(--muted);
   background: rgb(255 255 255 / 0.85);
-  border: 1px solid #e7e2da;
+  border: 1px solid var(--neutral-200);
 }
 .rm-origin {
   opacity: 1;
   animation: none;
-  color: #9c7a2f;
-  border-color: #c5a253;
+  color: var(--gold-deep);
+  border-color: var(--gold);
 }
 .rm-pos-t {
   transform: translate(-50%, calc(-100% - 7px));

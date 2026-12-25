@@ -105,14 +105,28 @@ export function RouteMapHero() {
                         x2={a.x}
                         y2={a.y}
                       >
-                        <stop offset="0" stopColor="#C5A253" stopOpacity="0.05" />
-                        <stop offset="0.45" stopColor="#C5A253" stopOpacity="0.5" />
-                        <stop offset="1" stopColor="#C5A253" stopOpacity="0.5" />
+                        <stop offset="0" style={{ stopColor: "var(--gold)" }} stopOpacity="0.05" />
+                        <stop
+                          offset="0.45"
+                          style={{ stopColor: "var(--gold)" }}
+                          stopOpacity="0.5"
+                        />
+                        <stop offset="1" style={{ stopColor: "var(--gold)" }} stopOpacity="0.5" />
                       </linearGradient>
                     ))}
                   </defs>
-                  <path d={WORLD_BASE} stroke="#E7E2DA" strokeOpacity="1" strokeWidth="0.55" />
-                  <path d={WORLD_NEAR} stroke="#E7E2DA" strokeOpacity="1" strokeWidth="0.55" />
+                  <path
+                    d={WORLD_BASE}
+                    style={{ stroke: "var(--neutral-200)" }}
+                    strokeOpacity="1"
+                    strokeWidth="0.55"
+                  />
+                  <path
+                    d={WORLD_NEAR}
+                    style={{ stroke: "var(--neutral-200)" }}
+                    strokeOpacity="1"
+                    strokeWidth="0.55"
+                  />
                   {arcs.map((a) => (
                     <g key={a.code} className={a.mobile ? "" : "rm-d"}>
                       <path
@@ -127,9 +141,8 @@ export function RouteMapHero() {
                         cx={a.x}
                         cy={a.y}
                         r="0.7"
-                        fill="#C5A253"
                         className="rm-fade"
-                        style={{ animationDelay: `${f(1.2 + a.i * 0.35)}s` }}
+                        style={{ fill: "var(--gold)", animationDelay: `${f(1.2 + a.i * 0.35)}s` }}
                       />
                       <g
                         className="rm-plane"
@@ -139,7 +152,11 @@ export function RouteMapHero() {
                           animationDelay: `${a.delay}s`,
                         }}
                       >
-                        <path d={PLANE} fill="#9C7A2F" transform="scale(1.05)" />
+                        <path
+                          d={PLANE}
+                          style={{ fill: "var(--gold-deep)" }}
+                          transform="scale(1.05)"
+                        />
                       </g>
                     </g>
                   ))}
@@ -148,7 +165,7 @@ export function RouteMapHero() {
                     cy={A[1]}
                     r="1.5"
                     className="rm-pulse"
-                    stroke="#C5A253"
+                    style={{ stroke: "var(--gold)" }}
                     strokeWidth="0.25"
                   />
                   <circle
@@ -156,11 +173,10 @@ export function RouteMapHero() {
                     cy={A[1]}
                     r="1.5"
                     className="rm-pulse"
-                    stroke="#C5A253"
                     strokeWidth="0.25"
-                    style={{ animationDelay: "1.5s" }}
+                    style={{ stroke: "var(--gold)", animationDelay: "1.5s" }}
                   />
-                  <circle cx={A[0]} cy={A[1]} r="1" fill="#9C7A2F" />
+                  <circle cx={A[0]} cy={A[1]} r="1" style={{ fill: "var(--gold-deep)" }} />
                 </svg>
               </div>
             </RouteMapMotion>

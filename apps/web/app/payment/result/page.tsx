@@ -30,7 +30,7 @@ export default async function PaymentResult({
       </p>
       <Link
         href="/holidays"
-        className="btn-lux btn-gold mt-6 inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold text-white"
+        className="btn-lux btn-gold text-ink mt-6 inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold"
       >
         Back to holidays
       </Link>

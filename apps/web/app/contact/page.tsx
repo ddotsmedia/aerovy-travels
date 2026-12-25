@@ -41,7 +41,7 @@ export default async function ContactPage({
           <div className="flex flex-wrap gap-3">
             <a
               href={`tel:${siteConfig.phone}`}
-              className="btn-gold inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold text-white active:scale-95"
+              className="btn-gold text-ink inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold active:scale-95"
             >
               <Phone className="size-4" aria-hidden="true" /> Call now
             </a>

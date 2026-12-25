@@ -25,7 +25,7 @@ export default function OfflinePage() {
         <div className="mt-7 flex flex-col gap-3">
           <a
             href={`tel:${siteConfig.phone}`}
-            className="btn-gold inline-flex h-14 items-center justify-center gap-2 rounded-full text-sm font-semibold text-white active:scale-[.98]"
+            className="btn-gold text-ink inline-flex h-14 items-center justify-center gap-2 rounded-full text-sm font-semibold active:scale-[.98]"
           >
             <Phone className="size-5" aria-hidden="true" />
             Call <bdi dir="ltr">{formatPhone(siteConfig.phone)}</bdi>
