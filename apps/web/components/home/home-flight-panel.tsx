@@ -286,7 +286,7 @@ export function HomeFlightPanel() {
               target="_blank"
               rel="noreferrer"
               onClick={() => trackLead("home_search_thankyou_whatsapp", "/")}
-              className="btn-lux mt-5 inline-flex h-12 items-center gap-2 rounded-full bg-[#1a7a43] px-6 text-xs font-semibold text-white"
+              className="btn-lux bg-champagne text-ink mt-5 inline-flex h-12 items-center gap-2 rounded-full px-6 text-xs font-semibold"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
               <L en="Continue on WhatsApp" ar="تابع عبر واتساب" />

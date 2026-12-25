@@ -105,7 +105,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <h2 className="text-burgundy text-3xl font-semibold">Visit our office</h2>
         <p className="text-ink/75 mt-2">{siteConfig.address}</p>
-        <div className="relative mt-5 aspect-[16/8] overflow-hidden rounded-2xl border border-[#e9dfcf]">
+        <div className="border-champagne/50 relative mt-5 aspect-[16/8] overflow-hidden rounded-2xl border">
           <iframe
             title="Aerovy Travels office map"
             loading="lazy"

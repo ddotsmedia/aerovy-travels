@@ -69,7 +69,7 @@ export default async function FlightsPage() {
         </div>
       </section>
       {routes.length > 0 && (
-        <section className="bg-blush-100 px-4 py-16 sm:px-6 lg:px-8">
+        <section className="bg-ivory px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionTitle
               eyebrow="Popular routes"
@@ -123,7 +123,7 @@ export default async function FlightsPage() {
       </Section>
       <Section className="bg-white">
         <SectionTitle eyebrow="Good to know" title="Flight FAQs" />
-        <div className="mx-auto max-w-3xl divide-y divide-[#e9dfcf] rounded-2xl border border-neutral-200">
+        <div className="divide-champagne/50 mx-auto max-w-3xl divide-y rounded-2xl border border-neutral-200">
           {faqs.map((f) => (
             <details key={f.q} className="group p-5">
               <summary className="text-burgundy cursor-pointer list-none font-semibold">

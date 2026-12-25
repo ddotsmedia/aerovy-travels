@@ -105,7 +105,7 @@ export default async function PackagePage({ params }: P) {
             <h2 id="it" className="text-burgundy text-2xl font-semibold">
               Day-by-day itinerary
             </h2>
-            <div className="mt-3 divide-y divide-[#e9dfcf] rounded-2xl border border-[#e9dfcf] bg-white">
+            <div className="divide-champagne/50 border-champagne/50 mt-3 divide-y rounded-2xl border bg-white">
               {p.itinerary.map((it) => (
                 <details key={it.day} className="group" open={it.day === 1}>
                   <summary className="flex min-h-12 cursor-pointer items-center gap-3 px-5 py-3 font-medium">

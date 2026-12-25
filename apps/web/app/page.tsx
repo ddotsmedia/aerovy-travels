@@ -122,7 +122,7 @@ export default async function HomePage() {
       <QuickStart />
 
       {routes.length > 0 && (
-        <section className="bg-blush-100 px-4 py-16 sm:px-6 lg:px-8">
+        <section className="bg-ivory px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionTitle
               eyebrow={<L en="Popular routes" ar="وجهات رائجة" />}
@@ -327,7 +327,7 @@ export default async function HomePage() {
 
       <TrustStrip />
 
-      <section className="border-gold-accent bg-blush-100 border-y px-4 py-14 text-center sm:px-6 lg:px-8">
+      <section className="border-gold-accent bg-ivory border-y px-4 py-14 text-center sm:px-6 lg:px-8">
         <h2 className="text-burgundy text-3xl font-semibold sm:text-4xl">
           <L en="Need a fare today?" ar="تحتاج سعراً اليوم؟" />
         </h2>

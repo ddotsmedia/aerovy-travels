@@ -78,7 +78,7 @@ export function SiteHeader() {
   return (
     <>
       <header
-        className={`border-blush-200 sticky top-0 z-40 w-full border-b bg-white pt-[env(safe-area-inset-top)] transition-shadow duration-300 ${
+        className={`border-champagne/50 sticky top-0 z-40 w-full border-b bg-white pt-[env(safe-area-inset-top)] transition-shadow duration-300 ${
           scrolled ? "shadow-[0_6px_20px_-12px_rgba(31,26,23,.25)]" : ""
         }`}
         onMouseLeave={() => setMega(false)}

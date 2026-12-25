@@ -32,7 +32,7 @@ export default function OfflinePage() {
           </a>
           <a
             href={waLink("Hi Aerovy, I need help with my travel plans.")}
-            className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#1a7a43] text-sm font-semibold text-white active:scale-[.98]"
+            className="bg-champagne text-ink inline-flex h-14 items-center justify-center gap-2 rounded-full text-sm font-semibold active:scale-[.98]"
           >
             <MessageCircle className="size-5" aria-hidden="true" />
             WhatsApp us

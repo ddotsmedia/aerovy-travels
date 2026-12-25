@@ -114,7 +114,7 @@ export function FlightSearchBox({ defaultTo = "" }: { defaultTo?: string }) {
         }
       >
         {open && (
-          <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#e9dfcf] bg-white px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 md:hidden">
+          <div className="border-champagne/50 sticky top-0 z-20 flex items-center justify-between border-b bg-white px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 md:hidden">
             <h2 className="text-burgundy text-lg font-semibold">
               <L en="Search" ar="بحث" />
             </h2>

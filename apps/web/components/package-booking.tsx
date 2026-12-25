@@ -53,7 +53,7 @@ export function PackageBooking({
   }
 
   const field =
-    "border-[#e9dfcf] text-ink h-12 w-full rounded-xl border bg-white px-4 text-sm outline-none focus:border-burgundy";
+    "border-champagne/50 text-ink h-12 w-full rounded-xl border bg-white px-4 text-sm outline-none focus:border-burgundy";
   return (
     <div className="card-lux text-ink bg-white p-5 shadow-xl">
       <p className="text-ink/60 text-xs">

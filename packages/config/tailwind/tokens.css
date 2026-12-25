@@ -40,6 +40,9 @@
   --burgundy-300: #c98a95;
   --burgundy-200: #dfb3bb;
   --burgundy-100: #f3dde1;
+  /* Balanced theme: hero + page heading bands, and world-map dots on the hero. */
+  --burgundy-hero: #7a2438;
+  --map-dot: #a9606f;
   --champagne: #d4b483;
   --gold-text: #7f6233;
   --white: #ffffff;
@@ -94,6 +97,8 @@
   --color-burgundy-300: var(--burgundy-300);
   --color-burgundy-200: var(--burgundy-200);
   --color-burgundy-100: var(--burgundy-100);
+  --color-burgundy-hero: var(--burgundy-hero);
+  --color-map-dot: var(--map-dot);
   --color-burgundy-600: var(--burgundy-600);
   --color-burgundy-700: var(--burgundy-700);
   --color-burgundy-800: var(--burgundy-800);

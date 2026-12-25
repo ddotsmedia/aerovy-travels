@@ -98,7 +98,7 @@ export default function VisaPage() {
 
       <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
         <h2 className="text-burgundy text-2xl font-semibold">Visa FAQs</h2>
-        <div className="mt-4 divide-y divide-[#e9dfcf] rounded-2xl border border-[#e9dfcf] bg-white">
+        <div className="divide-champagne/50 border-champagne/50 mt-4 divide-y rounded-2xl border bg-white">
           {faqs.map((f) => (
             <details key={f.q} className="group">
               <summary className="min-h-12 cursor-pointer px-5 py-3 font-medium">{f.q}</summary>

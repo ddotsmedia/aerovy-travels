@@ -40,7 +40,7 @@ const tiles = [
 /** "Quick start" strip that overlaps the bottom of the hero. */
 export function QuickStart() {
   return (
-    <section className="bg-blush-100 px-4 py-10 sm:px-6 lg:px-8" aria-label="Quick start">
+    <section className="bg-ivory px-4 py-10 sm:px-6 lg:px-8" aria-label="Quick start">
       <ul className="relative mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {tiles.map(({ Icon, href, en, ar, d, da }) => (
           <li key={href}>

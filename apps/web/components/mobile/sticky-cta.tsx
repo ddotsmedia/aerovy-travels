@@ -38,7 +38,7 @@ export function StickyCta({
   }, [href]);
   if (hide) return null;
   return (
-    <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-[#e9dfcf] bg-white px-4 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,.08)] md:hidden">
+    <div className="border-champagne/50 fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t bg-white px-4 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,.08)] md:hidden">
       <div className="min-w-0 flex-1 leading-tight">
         {price ? (
           <>

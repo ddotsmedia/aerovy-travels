@@ -43,7 +43,7 @@ const PLANE =
 
 export function RouteMapHero() {
   return (
-    <section className="rm-hero relative overflow-hidden bg-gradient-to-b from-white to-neutral-50">
+    <section className="rm-hero bg-burgundy-hero relative overflow-hidden text-white">
       <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 md:pt-10 md:pb-14 lg:px-8">
         <div className="relative z-[2] mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 md:mb-7">
           <div className="relative isolate">
@@ -55,13 +55,13 @@ export function RouteMapHero() {
               height={375}
               className="pointer-events-none absolute start-1/2 top-1/2 -z-10 h-auto w-[60vw] max-w-[720px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]"
             />
-            <p className="text-burgundy-700 text-sm font-semibold tracking-widest uppercase sm:text-base">
+            <p className="text-champagne text-sm font-semibold tracking-widest uppercase sm:text-base">
               <L en="Travel agency in Abu Dhabi" ar="وكالة سفر في أبوظبي" />
             </p>
-            <h1 className="font-display text-burgundy mt-1 text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.1] font-bold text-balance">
+            <h1 className="font-display mt-1 text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.1] font-bold text-balance text-white">
               <L en="Flights & Travel" ar="طيران وسفر" />
             </h1>
-            <p className="text-ink/75 mt-2 max-w-[60ch] text-sm sm:text-base">
+            <p className="text-burgundy-100 mt-2 max-w-[60ch] text-sm sm:text-base">
               <L
                 en="Best fares from Abu Dhabi & Dubai, plus hotels, visas and insurance, handled by one team."
                 ar="أفضل الأسعار من أبوظبي ودبي، مع الفنادق والتأشيرات والتأمين، عبر فريق واحد."
@@ -73,7 +73,7 @@ export function RouteMapHero() {
               name="a flight booking"
               path="/"
               label="WhatsApp an Agent"
-              className="!text-gold-deep hover:!text-burgundy shrink-0 !border-0 !px-0 underline hover:!bg-transparent max-md:!hidden"
+              className="!text-champagne shrink-0 !border-0 !px-0 underline hover:!bg-transparent hover:!text-white max-md:!hidden"
             />
           )}
         </div>
@@ -117,13 +117,13 @@ export function RouteMapHero() {
                   </defs>
                   <path
                     d={WORLD_BASE}
-                    style={{ stroke: "var(--neutral-200)" }}
+                    style={{ stroke: "var(--map-dot)" }}
                     strokeOpacity="1"
                     strokeWidth="0.55"
                   />
                   <path
                     d={WORLD_NEAR}
-                    style={{ stroke: "var(--neutral-200)" }}
+                    style={{ stroke: "var(--map-dot)" }}
                     strokeOpacity="1"
                     strokeWidth="0.55"
                   />
@@ -154,7 +154,7 @@ export function RouteMapHero() {
                       >
                         <path
                           d={PLANE}
-                          style={{ fill: "var(--gold-deep)" }}
+                          style={{ fill: "var(--champagne)" }}
                           transform="scale(1.05)"
                         />
                       </g>
@@ -176,25 +176,25 @@ export function RouteMapHero() {
                     strokeWidth="0.25"
                     style={{ stroke: "var(--gold)", animationDelay: "1.5s" }}
                   />
-                  <circle cx={A[0]} cy={A[1]} r="1" style={{ fill: "var(--gold-deep)" }} />
+                  <circle cx={A[0]} cy={A[1]} r="1" style={{ fill: "var(--champagne)" }} />
                 </svg>
               </div>
             </RouteMapMotion>
           </div>
         </div>
         <HomeFlightPanel />
-        <ul className="text-ink/75 mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs">
+        <ul className="text-burgundy-100 mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs">
           <li className="flex items-center gap-2">
-            <Globe2 className="text-gold-accent size-4" aria-hidden="true" />
+            <Globe2 className="text-champagne size-4" aria-hidden="true" />
             <L en="120+ airports" ar="أكثر من 120 مطاراً" />
           </li>
           <li className="flex items-center gap-2">
-            <Clock className="text-gold-accent size-4" aria-hidden="true" />
+            <Clock className="text-champagne size-4" aria-hidden="true" />
             <L en="Reply within 30 min" ar="رد خلال 30 دقيقة" />
           </li>
           {hasWhatsapp && (
             <li className="flex items-center gap-2">
-              <MessageCircle className="text-gold-accent size-4" aria-hidden="true" />
+              <MessageCircle className="text-champagne size-4" aria-hidden="true" />
               <L en="24/7 WhatsApp" ar="واتساب 24/7" />
             </li>
           )}

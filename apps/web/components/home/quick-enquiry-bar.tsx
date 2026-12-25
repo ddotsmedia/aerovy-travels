@@ -20,7 +20,7 @@ export function QuickEnquiryBar() {
         <div
           role="tablist"
           aria-label="Enquiry type"
-          className="mb-4 flex flex-wrap gap-1 border-b border-[#e9dfcf]"
+          className="border-champagne/50 mb-4 flex flex-wrap gap-1 border-b"
         >
           {tabs.map((t) => (
             <button

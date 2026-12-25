@@ -52,7 +52,7 @@ export default function WishlistPage() {
 
   if (wishlistItems.length === 0) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-pink-50 to-white">
+      <main className="bg-ivory flex min-h-screen items-center justify-center">
         <div className="max-w-md text-center">
           <div className="mb-4 text-6xl">💔</div>
           <h1 className="mb-2 text-3xl font-bold text-gray-900">Your Wishlist is Empty</h1>
@@ -61,7 +61,7 @@ export default function WishlistPage() {
           </p>
           <Link
             href="/experiences"
-            className="inline-block rounded-lg bg-pink-600 px-6 py-3 font-medium text-white transition-colors hover:bg-pink-700"
+            className="bg-burgundy hover:bg-burgundy-700 inline-block rounded-lg px-6 py-3 font-medium text-white transition-colors"
           >
             Browse Experiences
           </Link>
@@ -71,7 +71,7 @@ export default function WishlistPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-pink-50 to-white">
+    <main className="bg-ivory min-h-screen">
       <section className="px-4 py-16 md:py-24">
         <div className="mx-auto max-w-6xl">
           <h1 className="mb-4 text-4xl font-bold text-gray-900 md:text-5xl">My Wishlist</h1>
@@ -89,7 +89,7 @@ export default function WishlistPage() {
                 className="overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg"
               >
                 {/* Image placeholder */}
-                <div className="flex h-48 items-center justify-center bg-gradient-to-br from-pink-200 to-red-200 text-6xl">
+                <div className="bg-burgundy-100 flex h-48 items-center justify-center bg-gradient-to-br text-6xl">
                   {item.image}
                 </div>
 
@@ -111,7 +111,7 @@ export default function WishlistPage() {
                   <div className="flex gap-2">
                     <Link
                       href={`/experiences/${item.slug}`}
-                      className="block flex-1 rounded bg-pink-600 px-4 py-2 text-center font-medium text-white transition-colors hover:bg-pink-700"
+                      className="bg-burgundy hover:bg-burgundy-700 block flex-1 rounded px-4 py-2 text-center font-medium text-white transition-colors"
                     >
                       View
                     </Link>
@@ -128,14 +128,14 @@ export default function WishlistPage() {
           </div>
 
           {/* Save total */}
-          <div className="mt-12 rounded-lg border border-pink-200 bg-pink-50 p-6 text-center">
+          <div className="border-champagne bg-ivory mt-12 rounded-lg border p-6 text-center">
             <p className="mb-2 text-gray-600">Estimated total for all experiences</p>
-            <p className="mb-4 text-4xl font-bold text-pink-600">
+            <p className="text-burgundy mb-4 text-4xl font-bold">
               AED {wishlistItems.reduce((sum, item) => sum + item.price, 0)}
             </p>
             <Link
               href="/checkout"
-              className="inline-block rounded-lg bg-pink-600 px-6 py-3 font-medium text-white transition-colors hover:bg-pink-700"
+              className="bg-burgundy hover:bg-burgundy-700 inline-block rounded-lg px-6 py-3 font-medium text-white transition-colors"
             >
               Book All Experiences
             </Link>

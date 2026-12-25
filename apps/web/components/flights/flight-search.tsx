@@ -119,7 +119,7 @@ function AirportPicker({
       aria-label={label}
       className="text-ink fixed inset-0 z-[80] flex flex-col bg-white"
     >
-      <div className="flex items-center gap-2 border-b border-[#e9dfcf] px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2">
+      <div className="border-champagne/50 flex items-center gap-2 border-b px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2">
         <ArrowLeft
           className="text-burgundy ms-1 size-5 shrink-0 rtl:rotate-180"
           aria-hidden="true"
@@ -615,7 +615,7 @@ export function FlightSearch({
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => trackLead("flight_thankyou_whatsapp", "hero-flights")}
-                className="btn-lux mt-4 inline-flex h-12 items-center gap-2 rounded-full bg-[#1a7a43] px-6 text-xs font-semibold text-white"
+                className="btn-lux bg-champagne text-ink mt-4 inline-flex h-12 items-center gap-2 rounded-full px-6 text-xs font-semibold"
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 <L en="Continue on WhatsApp" ar="تابع عبر واتساب" />
@@ -833,7 +833,7 @@ export function FlightSearch({
               </p>
             )}
 
-            <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-3 border-t border-[#e9dfcf] bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 md:static md:mx-0 md:flex-row md:items-center md:justify-between md:border-0 md:p-0">
+            <div className="border-champagne/50 sticky bottom-0 z-10 -mx-4 flex flex-col gap-3 border-t bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 md:static md:mx-0 md:flex-row md:items-center md:justify-between md:border-0 md:p-0">
               <label className="text-ink/80 flex min-h-11 items-start gap-2 text-sm md:max-w-md md:text-xs">
                 <input
                   type="checkbox"

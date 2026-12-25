@@ -49,7 +49,7 @@ export default async function ContactPage({
               href={`https://wa.me/${waDigits(siteConfig.whatsapp)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#1a7a43] px-6 text-sm font-semibold text-white active:scale-95"
+              className="bg-champagne text-ink inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold active:scale-95"
             >
               <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
             </a>
@@ -98,7 +98,7 @@ export default async function ContactPage({
           </ul>
           <WhatsAppCta name="a holiday enquiry" path="/contact" label="Chat on WhatsApp" />
           <SocialIcons className="text-burgundy" />
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#e9dfcf]">
+          <div className="border-champagne/50 relative aspect-[16/10] overflow-hidden rounded-2xl border">
             <iframe
               title="Office location map"
               loading="lazy"

@@ -84,7 +84,7 @@ export function VisaHub({
             {TYPE_LABEL[type]} countries for UAE residents
           </h2>
           {rows.length ? (
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e9dfcf] bg-white">
+            <div className="border-champagne/50 mt-4 overflow-x-auto rounded-2xl border bg-white">
               <table className="w-full text-start text-sm">
                 <thead className="bg-burgundy-100 text-burgundy">
                   <tr>
@@ -94,7 +94,7 @@ export function VisaHub({
                     <th className="px-4 py-3 text-start">Condition</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e9dfcf]">
+                <tbody className="divide-champagne/50 divide-y">
                   {rows.map((r) => (
                     <tr key={r.slug}>
                       <td className="px-4 py-3 font-medium">

@@ -18,7 +18,7 @@ export function FactsTable({ caption, rows }: { caption: string; rows: [string, 
     <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
       <table className="w-full text-start text-sm">
         <caption className="sr-only">{caption}</caption>
-        <tbody className="divide-y divide-[#e9dfcf]">
+        <tbody className="divide-champagne/50 divide-y">
           {rows.map(([k, v]) => (
             <tr key={k}>
               <th scope="row" className="text-ink/70 w-2/5 px-4 py-3 text-start font-medium">
@@ -35,7 +35,7 @@ export function FactsTable({ caption, rows }: { caption: string; rows: [string, 
 
 export function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
-    <div className="divide-y divide-[#e9dfcf] rounded-2xl border border-neutral-200 bg-white">
+    <div className="divide-champagne/50 divide-y rounded-2xl border border-neutral-200 bg-white">
       {faqs.map((f) => (
         <details key={f.q} className="group">
           <summary className="min-h-12 cursor-pointer px-5 py-3 font-medium">{f.q}</summary>

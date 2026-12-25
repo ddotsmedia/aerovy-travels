@@ -20,7 +20,7 @@ type Props = {
 
 const labelBase = "text-ink/80 mb-1 block text-sm font-semibold";
 const input =
-  "border-[#e9dfcf] bg-white text-ink placeholder:text-ink/45 focus:border-burgundy focus:ring-burgundy-200 h-12 w-full rounded-xl border px-4 text-base outline-none focus:ring-2";
+  "border-champagne/50 bg-white text-ink placeholder:text-ink/45 focus:border-burgundy focus:ring-burgundy-200 h-12 w-full rounded-xl border px-4 text-base outline-none focus:ring-2";
 
 export function EnquiryForm({
   source,
@@ -95,7 +95,7 @@ export function EnquiryForm({
               target="_blank"
               rel="noreferrer"
               onClick={() => trackLead("thankyou_whatsapp", source)}
-              className="btn-lux inline-flex h-12 items-center gap-2 rounded-full bg-[#1a7a43] px-6 text-xs font-semibold text-white"
+              className="btn-lux bg-champagne text-ink inline-flex h-12 items-center gap-2 rounded-full px-6 text-xs font-semibold"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
               <L en="Continue on WhatsApp" ar="تابع عبر واتساب" />

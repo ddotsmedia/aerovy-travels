@@ -52,7 +52,7 @@ export function SiteFooter() {
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`;
 
   return (
-    <footer className="bg-burgundy-800 text-white/85">
+    <footer className="bg-burgundy-dark text-white/85">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr_1.3fr]">
           <div>
