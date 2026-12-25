@@ -10,7 +10,7 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "clean": "rimraf .next .turbo",
-    "test": "node --test lib/admin/credentials.test.ts"
+    "test": "tsx --test lib/admin/credentials.test.ts"
   },
   "dependencies": {
     "@aerovy/api": "workspace:*",
@@ -53,6 +53,7 @@
     "postcss": "^8.5.24",
     "rimraf": "^6.0.1",
     "tailwindcss": "^4.0.0",
+    "tsx": "4",
     "typescript": "^5.6.3"
   }
 }
