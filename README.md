@@ -247,8 +247,8 @@ Configure these secrets in GitHub Settings → Secrets and variables → Actions
 
 | Secret                | Value                      |
 | --------------------- | -------------------------- |
-| `VPS_HOST`            | `194.164.151.202`          |
-| `VPS_USER`            | `root`                     |
+| `VPS_HOST`            | `<vps-ip>`                 |
+| `VPS_USER`            | `<vps-user>`               |
 | `VPS_SSH_KEY`         | (Paste private SSH key)    |
 | `NEXT_PUBLIC_APP_URL` | `https://abucoffeemile.ae` |
 

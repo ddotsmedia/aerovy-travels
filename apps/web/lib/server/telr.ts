@@ -12,7 +12,12 @@ export const telrEnabled = () => Boolean(process.env.TELR_STORE_ID && process.en
 export const telrTest = () => (process.env.TELR_LIVE === "1" ? "0" : "1");
 
 // Signs the callback URLs we hand to Telr so only our own callbacks are accepted.
-const secret = () => process.env.SESSION_SECRET || "dev-secret-change-me";
+// No default: signing with a public fallback would let anyone forge callback signatures.
+const secret = () => {
+  const value = process.env.SESSION_SECRET;
+  if (!value) throw new Error("SESSION_SECRET is not set");
+  return value;
+};
 export const signBooking = (id: string) =>
   createHmac("sha256", secret()).update(`telr:${id}`).digest("hex").slice(0, 32);
 export function verifySig(id: string, sig: string | null) {
