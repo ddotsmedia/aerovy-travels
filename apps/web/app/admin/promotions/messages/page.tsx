@@ -13,6 +13,7 @@ export default function AdminTicker() {
         collection="promotions"
         title="Ticker messages & offer banners"
         sampleBadge
+        toggle={{ key: "active", on: true, off: false }}
         blank={{
           kind: "ticker",
           text_en: "",

@@ -9,6 +9,7 @@ export default function AdminPackages() {
       collection="packages"
       title="Holiday packages"
       sampleBadge
+      toggle={{ key: "status", on: "published", off: "draft" }}
       blank={{
         title: "",
         slug: "",

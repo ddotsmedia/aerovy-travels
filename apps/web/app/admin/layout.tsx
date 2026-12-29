@@ -25,11 +25,27 @@ import {
   UserCog,
   Plane,
   Search,
+  Globe,
+  ListChecks,
+  CalendarDays,
 } from "lucide-react";
 import { Button } from "@aerovy/ui";
 import { AdminToaster } from "@/components/admin/toaster";
 import { ResponsiveTables } from "@/components/admin/responsive-tables";
 import { useNotificationStore, unreadCount } from "@/lib/store/notifications";
+
+// Screens backed by lib/admin/mock.ts or localStorage (not the live website data).
+const SAMPLE_SCREENS = [
+  "/admin/bookings",
+  "/admin/customers",
+  "/admin/staff",
+  "/admin/reports",
+  "/admin/analytics",
+  "/admin/experiences",
+  "/admin/settings",
+];
+const isSampleScreen = (p: string) =>
+  p === "/admin/promotions" || SAMPLE_SCREENS.some((s) => p.startsWith(s));
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -45,6 +61,9 @@ const navItems = [
   { href: "/admin/promotions", label: "Promo codes", icon: Tag },
   { href: "/admin/promotions/messages", label: "Ticker & banners", icon: Megaphone },
   { href: "/admin/deals", label: "Deals", icon: Percent },
+  { href: "/admin/pages", label: "Pages", icon: Globe },
+  { href: "/admin/listings", label: "Listings", icon: ListChecks },
+  { href: "/admin/holidays", label: "Holidays", icon: CalendarDays },
   { href: "/admin/routes", label: "Flight routes", icon: Plane },
   { href: "/admin/seo", label: "SEO", icon: Search },
   { href: "/admin/staff", label: "Staff", icon: UserCog },
@@ -296,7 +315,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </header>
 
           <main className="flex-1 overflow-x-hidden overflow-y-auto">
-            <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-6">{children}</div>
+            <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-6">
+              {isSampleScreen(pathname) && (
+                <p
+                  role="note"
+                  className="admin-accent-bg admin-accent mb-4 rounded-md px-4 py-2 text-sm"
+                >
+                  Sample screen: changes here do not affect the website
+                </p>
+              )}
+              {children}
+            </div>
           </main>
           <AdminToaster />
         </div>

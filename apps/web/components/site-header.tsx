@@ -11,6 +11,8 @@ import { LangToggle } from "./lang-toggle";
 import { L, useLang } from "@/lib/use-lang";
 import { TrackedWhatsApp } from "./whatsapp-button";
 import { MobileDrawer } from "./mobile/mobile-drawer";
+import { usePages } from "./pages-context";
+import { isHidden } from "@/lib/pages";
 
 const before = [
   { href: "/", en: "Home", ar: "الرئيسية" },
@@ -55,8 +57,11 @@ function NavLink({
 export function SiteHeader() {
   const pathname = usePathname();
   const lang = useLang();
+  const { hidden, menu } = usePages();
+  const show = (href: string) => !isHidden(href, hidden);
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(false);
+  const [more, setMore] = useState(false);
   const [drawer, setDrawer] = useState(false);
 
   useEffect(() => {
@@ -72,6 +77,7 @@ export function SiteHeader() {
   }, []);
   useEffect(() => {
     setMega(false);
+    setMore(false);
     setDrawer(false);
   }, [pathname]);
 
@@ -103,32 +109,69 @@ export function SiteHeader() {
             className="text-ink hidden items-center gap-5 text-sm font-medium lg:flex xl:gap-7"
             aria-label="Primary"
           >
-            {before.map((l) => (
-              <NavLink
-                key={l.href}
-                href={l.href}
-                active={l.href === "/" ? pathname === "/" : pathname.startsWith(l.href)}
+            {before
+              .filter((l) => show(l.href))
+              .map((l) => (
+                <NavLink
+                  key={l.href}
+                  href={l.href}
+                  active={l.href === "/" ? pathname === "/" : pathname.startsWith(l.href)}
+                >
+                  {lang === "ar" ? l.ar : l.en}
+                </NavLink>
+              ))}
+            {show("/holidays") && (
+              <div onMouseEnter={() => setMega(true)}>
+                <NavLink
+                  href="/holidays"
+                  active={pathname.startsWith("/holidays")}
+                  aria-expanded={mega}
+                  aria-haspopup="true"
+                  onFocus={() => setMega(true)}
+                >
+                  <L en="Holidays" ar="العطلات" />
+                  <ChevronDown className="size-3.5" aria-hidden="true" />
+                </NavLink>
+              </div>
+            )}
+            {after
+              .filter((l) => show(l.href))
+              .map((l) => (
+                <NavLink key={l.href} href={l.href} active={pathname.startsWith(l.href)}>
+                  {lang === "ar" ? l.ar : l.en}
+                </NavLink>
+              ))}
+            {menu.length > 0 && (
+              <div
+                className="relative"
+                onMouseEnter={() => setMore(true)}
+                onMouseLeave={() => setMore(false)}
               >
-                {lang === "ar" ? l.ar : l.en}
-              </NavLink>
-            ))}
-            <div onMouseEnter={() => setMega(true)}>
-              <NavLink
-                href="/holidays"
-                active={pathname.startsWith("/holidays")}
-                aria-expanded={mega}
-                aria-haspopup="true"
-                onFocus={() => setMega(true)}
-              >
-                <L en="Holidays" ar="العطلات" />
-                <ChevronDown className="size-3.5" aria-hidden="true" />
-              </NavLink>
-            </div>
-            {after.map((l) => (
-              <NavLink key={l.href} href={l.href} active={pathname.startsWith(l.href)}>
-                {lang === "ar" ? l.ar : l.en}
-              </NavLink>
-            ))}
+                <button
+                  type="button"
+                  aria-expanded={more}
+                  aria-haspopup="true"
+                  onFocus={() => setMore(true)}
+                  className="text-ink hover:text-burgundy inline-flex min-h-11 items-center gap-1 border-b-2 border-transparent"
+                >
+                  <L en="More" ar="المزيد" />
+                  <ChevronDown className="size-3.5" aria-hidden="true" />
+                </button>
+                {more && (
+                  <div className="absolute end-0 top-full z-50 min-w-56 rounded-xl border border-neutral-200 bg-white p-2 shadow-xl">
+                    {menu.map((m) => (
+                      <Link
+                        key={m.href}
+                        href={m.href}
+                        className="hover:bg-burgundy-100 text-ink block rounded-lg px-3 py-2 text-sm"
+                      >
+                        {lang === "ar" ? m.ar : m.en}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -175,7 +218,7 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {mega && (
+        {mega && show("/holidays") && (
           <div className="text-ink absolute inset-x-0 top-full hidden border-t border-neutral-200 bg-white shadow-xl lg:block">
             <div className="mx-auto grid max-w-7xl grid-cols-5 gap-6 px-8 py-8">
               {regions.map((r) => (

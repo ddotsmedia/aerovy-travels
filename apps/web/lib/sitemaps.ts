@@ -7,8 +7,18 @@ import { visaList } from "@/content/visa";
 import { CONTENT_UPDATED } from "@/content/seo/meta";
 import { isVerified, visaPath } from "@/lib/visa-content";
 import { visaHubRows } from "@/components/seo/visa-hub";
+import { getPages } from "@/lib/server/pages";
+import { NEW_PAGE_IDS, hiddenPaths, isHidden, type SitePage } from "@/lib/pages";
 
 export const SITEMAP_IDS = ["pages", "flights", "visas", "holidays"];
+
+/** Sitemap without hidden pages (admin "hide" removes them from every sitemap). */
+export async function getSitemap(id: string): Promise<MetadataRoute.Sitemap> {
+  const pages = await getPages();
+  const hidden = hiddenPaths(pages);
+  const items = await buildSitemap(id, pages);
+  return items.filter((i) => !isHidden(new URL(i.url).pathname, hidden));
+}
 
 const BLOG = [
   "liwa-overnight-safari",
@@ -18,7 +28,7 @@ const BLOG = [
   "corniche-sunset-walk",
 ];
 
-export async function getSitemap(id: string): Promise<MetadataRoute.Sitemap> {
+async function buildSitemap(id: string, pages: SitePage[]): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const content = new Date(`${CONTENT_UPDATED}T00:00:00Z`);
   const e = (
@@ -83,6 +93,7 @@ export async function getSitemap(id: string): Promise<MetadataRoute.Sitemap> {
     e("/corporate", 0.4),
     e("/faq", 0.4),
     ...BLOG.map((s) => e(`/blog/${s}`, 0.4)),
+    ...pages.filter((p) => p.visible && NEW_PAGE_IDS.includes(p.id)).map((p) => e(p.path, 0.6)),
   ];
 }
 

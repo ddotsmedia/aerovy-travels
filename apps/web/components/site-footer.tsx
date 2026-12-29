@@ -9,6 +9,8 @@ import { L } from "@/lib/use-lang";
 import { routes as seoRoutes, routePath } from "@/content/flights/routes";
 import { routeKeywords } from "@/content/seo/keywords";
 import { topVisas, visaPath } from "@/lib/visa-content";
+import { getPages } from "@/lib/server/pages";
+import { hiddenPaths, isHidden } from "@/lib/pages";
 
 const popularFlights = [...seoRoutes]
   .sort(
@@ -45,7 +47,13 @@ const legal = [
   { href: "/cancellation", label: "Cancellation" },
 ];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const pages = await getPages();
+  const hidden = hiddenPaths(pages);
+  const show = <T extends { href: string }>(xs: T[]) => xs.filter((x) => !isHidden(x.href, hidden));
+  const menu = pages
+    .filter((p) => p.visible && p.inMenu)
+    .map((p) => ({ href: p.path, en: p.title_en, ar: p.title_ar || p.title_en }));
   const year = new Date().getFullYear();
   const mapHref =
     siteConfig.mapUrl ||
@@ -71,10 +79,14 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <FooterCol title={<L en="Quick links" ar="روابط سريعة" />} items={quick} />
-          <FooterCol title={<L en="Services" ar="الخدمات" />} items={services} />
-          <FooterCol title={<L en="Popular flights" ar="رحلات شائعة" />} items={popularFlights} />
-          <FooterCol title={<L en="Visa guides" ar="أدلة التأشيرات" />} items={visaGuides} />
+          <FooterCol title={<L en="Quick links" ar="روابط سريعة" />} items={show(quick)} />
+          <FooterCol title={<L en="Services" ar="الخدمات" />} items={show(services)} />
+          {menu.length > 0 && <FooterCol title={<L en="More" ar="المزيد" />} items={menu} />}
+          <FooterCol
+            title={<L en="Popular flights" ar="رحلات شائعة" />}
+            items={show(popularFlights)}
+          />
+          <FooterCol title={<L en="Visa guides" ar="أدلة التأشيرات" />} items={show(visaGuides)} />
 
           <div>
             <h3 className="font-display text-champagne text-base font-semibold">

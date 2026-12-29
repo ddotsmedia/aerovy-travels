@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Plus, Trash2, Pencil, X } from "lucide-react";
+import { Plus, Trash2, Pencil, X, Eye, EyeOff } from "lucide-react";
 
 export type Field = {
   key: string;
@@ -64,6 +64,9 @@ export function AdminCrud({
   columns,
   blank,
   sampleBadge = false,
+  canAdd = true,
+  canDelete = true,
+  toggle,
 }: {
   collection: string;
   title: string;
@@ -71,6 +74,10 @@ export function AdminCrud({
   columns: { key: string; label: string; render?: (r: Row) => string }[];
   blank: Record<string, unknown>;
   sampleBadge?: boolean;
+  canAdd?: boolean;
+  canDelete?: boolean;
+  // Eye button: flips `key` between `on` and `off` (e.g. visible true/false, status published/draft).
+  toggle?: { key: string; on: unknown; off: unknown };
 }) {
   const [rows, setRows] = useState<Row[]>([]);
   const [edit, setEdit] = useState<Row | null>(null);
@@ -124,6 +131,18 @@ export function AdminCrud({
     } else setMsg(((await r.json()) as { error?: string }).error ?? "Save failed");
   }
 
+  async function flip(r: Row) {
+    if (!toggle) return;
+    const next = { ...r, [toggle.key]: r[toggle.key] === toggle.on ? toggle.off : toggle.on };
+    const res = await fetch(`/api/admin/${collection}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(next),
+    });
+    if (res.ok) await load();
+    else setMsg(((await res.json()) as { error?: string }).error ?? "Update failed");
+  }
+
   async function del(id: string) {
     if (!window.confirm("Delete this item?")) return;
     await fetch(`/api/admin/${collection}?id=${encodeURIComponent(id)}`, { method: "DELETE" });
@@ -134,13 +153,16 @@ export function AdminCrud({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="min-w-0 text-2xl font-bold break-words text-white md:text-3xl">{title}</h1>
-        <button
-          onClick={() => open({ ...blank, id: "" } as Row)}
-          className="admin-button inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
-        >
-          <Plus className="size-4" /> Add
-        </button>
+        {canAdd && (
+          <button
+            onClick={() => open({ ...blank, id: "" } as Row)}
+            className="admin-button inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
+          >
+            <Plus className="size-4" /> Add
+          </button>
+        )}
       </div>
+      {msg && !edit && <p className="text-sm text-red-400">{msg}</p>}
 
       <div className="admin-card rounded-xl border md:overflow-x-auto">
         <table className="w-full text-left text-sm text-white">
@@ -168,6 +190,21 @@ export function AdminCrud({
                   </td>
                 ))}
                 <td className="px-4 py-3 text-right whitespace-nowrap md:text-right">
+                  {toggle && (
+                    <button
+                      aria-label={r[toggle.key] === toggle.on ? "Hide" : "Show"}
+                      title={r.sample ? "Edit and save first" : undefined}
+                      disabled={Boolean(r.sample)}
+                      onClick={() => flip(r)}
+                      className="inline-flex size-11 items-center justify-center disabled:opacity-40 md:size-auto md:p-2"
+                    >
+                      {r[toggle.key] === toggle.on ? (
+                        <Eye className="size-4" />
+                      ) : (
+                        <EyeOff className="size-4" />
+                      )}
+                    </button>
+                  )}
                   <button
                     aria-label="Edit"
                     onClick={() => open(r)}
@@ -175,13 +212,15 @@ export function AdminCrud({
                   >
                     <Pencil className="size-4" />
                   </button>
-                  <button
-                    aria-label="Delete"
-                    onClick={() => del(r.id)}
-                    className="ms-2 inline-flex size-11 items-center justify-center text-red-400 md:size-auto md:p-2"
-                  >
-                    <Trash2 className="size-4" />
-                  </button>
+                  {canDelete && (
+                    <button
+                      aria-label="Delete"
+                      onClick={() => del(r.id)}
+                      className="ms-2 inline-flex size-11 items-center justify-center text-red-400 md:size-auto md:p-2"
+                    >
+                      <Trash2 className="size-4" />
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}

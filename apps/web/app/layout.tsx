@@ -9,6 +9,11 @@ import { AnnouncementTicker } from "@/components/AnnouncementTicker";
 import { JsonLd } from "@/components/JsonLd";
 import { agencyLd, websiteLd } from "@/lib/seo";
 import { activePromotions } from "@/lib/server/store";
+import { getPages } from "@/lib/server/pages";
+import { hiddenPaths, isHidden } from "@/lib/pages";
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
+import { PagesProvider } from "@/components/pages-context";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
@@ -61,6 +66,16 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     text_ar,
     link,
   }));
+  const pages = await getPages();
+  const nav = {
+    hidden: hiddenPaths(pages),
+    menu: pages
+      .filter((p) => p.visible && p.inMenu)
+      .map((p) => ({ href: p.path, en: p.title_en, ar: p.title_ar || p.title_en })),
+  };
+  // Root-level check: runs before streaming, so hidden pages get a real 404 status.
+  const path = (await headers()).get("x-pathname") ?? "";
+  if (path && isHidden(path, nav.hidden)) notFound();
   return (
     <html
       lang="en"
@@ -75,35 +90,37 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             forcedTheme="light"
             disableTransitionOnChange
           >
-            <PublicOnly>
-              <AnnouncementTicker items={ticker} />
-            </PublicOnly>
-            <JsonLd data={agencyLd()} />
-            <JsonLd data={websiteLd()} />
-            <div className="flex min-h-dvh flex-col">
+            <PagesProvider value={nav}>
               <PublicOnly>
-                <SiteHeader />
+                <AnnouncementTicker items={ticker} />
               </PublicOnly>
-              <main className="flex-1">{children}</main>
+              <JsonLd data={agencyLd()} />
+              <JsonLd data={websiteLd()} />
+              <div className="flex min-h-dvh flex-col">
+                <PublicOnly>
+                  <SiteHeader />
+                </PublicOnly>
+                <main className="flex-1">{children}</main>
+                <PublicOnly>
+                  <div className="footer-pad bg-burgundy-dark pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+                    <SiteFooter />
+                  </div>
+                </PublicOnly>
+              </div>
               <PublicOnly>
-                <div className="footer-pad bg-burgundy-dark pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
-                  <SiteFooter />
-                </div>
+                <WhatsAppFab />
               </PublicOnly>
-            </div>
-            <PublicOnly>
-              <WhatsAppFab />
-            </PublicOnly>
-            <BottomBar />
-            <BackToTop />
-            <PublicOnly>
-              <Pwa />
-            </PublicOnly>
-            <PublicOnly>
-              <CookieBanner />
-            </PublicOnly>
-            <CurrencyRatesLoader />
-            <LangSync />
+              <BottomBar />
+              <BackToTop />
+              <PublicOnly>
+                <Pwa />
+              </PublicOnly>
+              <PublicOnly>
+                <CookieBanner />
+              </PublicOnly>
+              <CurrencyRatesLoader />
+              <LangSync />
+            </PagesProvider>
           </ThemeProvider>
         </TRPCProvider>
       </body>

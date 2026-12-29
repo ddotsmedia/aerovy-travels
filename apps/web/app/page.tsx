@@ -31,6 +31,8 @@ import { routeKeywords } from "@/content/seo/keywords";
 import { topVisas, visaPath } from "@/lib/visa-content";
 import { siteConfig, hasPhone, hasWhatsapp } from "@/lib/site-config";
 import { activeDeals, activePromotions, activeRoutes } from "@/lib/server/store";
+import { getHiddenPaths } from "@/lib/server/pages";
+import { isHidden } from "@/lib/pages";
 import { getReviews } from "@/lib/server/reviews";
 import { flightServiceLd, pageMeta } from "@/lib/seo";
 
@@ -93,6 +95,8 @@ const topRoutes = [...seoRoutes]
   .slice(0, 6);
 
 export default async function HomePage() {
+  const hidden = await getHiddenPaths();
+  const show = (href: string) => !isHidden(href, hidden);
   const [routes, deals, banners, reviewData] = await Promise.all([
     activeRoutes(),
     activeDeals(),
@@ -119,9 +123,9 @@ export default async function HomePage() {
     <>
       <JsonLd data={flightServiceLd()} />
       <RouteMapHero />
-      <QuickStart />
+      <QuickStart hidden={hidden} />
 
-      {routes.length > 0 && (
+      {routes.length > 0 && show("/flights") && (
         <section className="bg-ivory px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionTitle
@@ -147,32 +151,36 @@ export default async function HomePage() {
         </section>
       )}
 
-      <Section>
-        <SectionTitle
-          eyebrow="Flights from Abu Dhabi"
-          title="Cheap flights from Abu Dhabi to popular destinations"
-        />
-        <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-3">
-          {topRoutes.map((r) => (
-            <li key={r.code}>
-              <Link
-                href={routePath(r)}
-                className="border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm"
-              >
-                Abu Dhabi to {r.city}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <Link
-              href="/flights"
-              className="border-burgundy-200 text-burgundy-600 hover:bg-burgundy-tint inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm font-semibold"
-            >
-              All flights from Abu Dhabi
-            </Link>
-          </li>
-        </ul>
-      </Section>
+      {show("/flights") && (
+        <Section>
+          <SectionTitle
+            eyebrow="Flights from Abu Dhabi"
+            title="Cheap flights from Abu Dhabi to popular destinations"
+          />
+          <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-3">
+            {topRoutes.map((r) => (
+              <li key={r.code}>
+                <Link
+                  href={routePath(r)}
+                  className="border-gold-accent text-gold-deep hover:bg-gold-soft inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm"
+                >
+                  Abu Dhabi to {r.city}
+                </Link>
+              </li>
+            ))}
+            {show("/flights") && (
+              <li>
+                <Link
+                  href="/flights"
+                  className="border-burgundy-200 text-burgundy-600 hover:bg-burgundy-tint inline-flex min-h-11 items-center rounded-full border bg-white px-4 text-sm font-semibold"
+                >
+                  All flights from Abu Dhabi
+                </Link>
+              </li>
+            )}
+          </ul>
+        </Section>
+      )}
 
       {banner && <OfferBand banner={{ ...banner }} />}
 
@@ -182,21 +190,23 @@ export default async function HomePage() {
           title={<L en="Everything for your journey" ar="كل ما تحتاجه لرحلتك" />}
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ Icon, en, ar, href, d }) => (
-            <Link
-              key={href}
-              href={href}
-              className="card-lux text-ink hover:border-gold-accent block border border-neutral-200 bg-white p-6"
-            >
-              <span className="bg-burgundy text-champagne flex size-14 items-center justify-center rounded-full">
-                <Icon className="size-6" aria-hidden="true" />
-              </span>
-              <h3 className="text-burgundy mt-4 text-xl font-semibold">
-                <L en={en} ar={ar} />
-              </h3>
-              <p className="text-ink/75 mt-1 text-sm">{d}</p>
-            </Link>
-          ))}
+          {services
+            .filter((s) => show(s.href))
+            .map(({ Icon, en, ar, href, d }) => (
+              <Link
+                key={href}
+                href={href}
+                className="card-lux text-ink hover:border-gold-accent block border border-neutral-200 bg-white p-6"
+              >
+                <span className="bg-burgundy text-champagne flex size-14 items-center justify-center rounded-full">
+                  <Icon className="size-6" aria-hidden="true" />
+                </span>
+                <h3 className="text-burgundy mt-4 text-xl font-semibold">
+                  <L en={en} ar={ar} />
+                </h3>
+                <p className="text-ink/75 mt-1 text-sm">{d}</p>
+              </Link>
+            ))}
         </div>
       </Section>
 
@@ -271,11 +281,13 @@ export default async function HomePage() {
             </div>
           ))}
         </SnapCarousel>
-        <p className="mt-6 text-center">
-          <Link href="/visa" className="text-gold-deep text-sm font-semibold underline">
-            <L en="All visa guides for UAE residents" ar="كل خدمات التأشيرة" />
-          </Link>
-        </p>
+        {show("/visa") && (
+          <p className="mt-6 text-center">
+            <Link href="/visa" className="text-gold-deep text-sm font-semibold underline">
+              <L en="All visa guides for UAE residents" ar="كل خدمات التأشيرة" />
+            </Link>
+          </p>
+        )}
       </Section>
 
       {deals.length > 0 && (
@@ -285,14 +297,16 @@ export default async function HomePage() {
             title={<L en="Featured holiday deals" ar="أبرز عروض العطلات" />}
           />
           <DealsCarousel deals={deals.slice(0, 3).map((d) => ({ ...d }))} />
-          <p className="mt-2 text-center">
-            <Link
-              href="/holidays"
-              className="text-gold-deep text-sm font-semibold underline underline-offset-4"
-            >
-              <L en="View all holidays" ar="عرض كل العطلات" />
-            </Link>
-          </p>
+          {show("/holidays") && (
+            <p className="mt-2 text-center">
+              <Link
+                href="/holidays"
+                className="text-gold-deep text-sm font-semibold underline underline-offset-4"
+              >
+                <L en="View all holidays" ar="عرض كل العطلات" />
+              </Link>
+            </p>
+          )}
         </Section>
       )}
 
@@ -338,12 +352,14 @@ export default async function HomePage() {
           />
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <Link
-            href="/flights"
-            className="btn-lux btn-gold text-ink inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold"
-          >
-            <L en="Search Flights" ar="ابحث عن رحلات" />
-          </Link>
+          {show("/flights") && (
+            <Link
+              href="/flights"
+              className="btn-lux btn-gold text-ink inline-flex h-12 items-center rounded-full px-8 text-xs font-semibold"
+            >
+              <L en="Search Flights" ar="ابحث عن رحلات" />
+            </Link>
+          )}
           {hasWhatsapp && (
             <TrackedWhatsApp
               message="Hi Aerovy, I need a flight fare today."
