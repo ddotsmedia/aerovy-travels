@@ -7,7 +7,8 @@ import { siteConfig, waDigits } from "@/lib/site-config";
 
 // ONE endpoint for every enquiry form (quick bar, package, deal, visa, contact).
 export async function POST(req: Request) {
-  if (!consumeRate("inquiry", getClientIp(req), 5, 60_000)) {
+  const ip = getClientIp(req);
+  if (!consumeRate("inquiry", ip, 5, 60_000) || !consumeRate("inquiry-hour", ip, 20, 3_600_000)) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please wait a minute." },
       { status: 429 },
@@ -62,11 +63,12 @@ export async function POST(req: Request) {
     text,
     replyTo: inquiry.email || undefined,
   });
-  if (inquiry.email) {
+  // Confirmation carries no user-typed text, and at most one goes to each address per hour.
+  if (inquiry.email && consumeRate("confirm", inquiry.email.toLowerCase(), 1, 3_600_000)) {
     void sendMail({
       to: inquiry.email,
       subject: `We received your enquiry - ${siteConfig.name}`,
-      text: `Hi ${inquiry.name},\n\nThank you for contacting ${siteConfig.name}. A travel consultant will reply shortly.\n\nYour request: ${inquiry.destination || "general enquiry"}\n\nNeed a faster answer? WhatsApp us: https://wa.me/${waDigits(siteConfig.whatsapp)}\n\n${siteConfig.name}`,
+      text: `Thank you for contacting ${siteConfig.name}. A travel consultant will reply shortly.\n\nNeed a faster answer? WhatsApp us: https://wa.me/${waDigits(siteConfig.whatsapp)}\n\n${siteConfig.name}`,
     });
   }
   return NextResponse.json({ ok: true, id: inquiry.id });
