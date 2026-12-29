@@ -11,7 +11,13 @@ export async function POST(req: Request) {
       ? NextResponse.json({ ok }, { status })
       : NextResponse.redirect(new URL(ok ? "/?subscribed=1" : "/?subscribed=0", req.url), 303);
 
-  if (!consumeRate("newsletter", getClientIp(req), 5, 60_000)) return back(false, 429);
+  const ip = getClientIp(req);
+  if (
+    !consumeRate("newsletter", ip, 5, 60_000) ||
+    !consumeRate("newsletter-hour", ip, 20, 3_600_000)
+  ) {
+    return back(false, 429);
+  }
   let email = "";
   try {
     if (wantsJson) email = String(((await req.json()) as { email?: string }).email ?? "");
@@ -20,7 +26,10 @@ export async function POST(req: Request) {
     return back(false, 400);
   }
   if (!z.string().email().max(120).safeParse(email).success) return back(false, 400);
+  const address = email.toLowerCase();
   await mutate("inquiries", (rows) => {
+    // Duplicate sign-ups are ignored; the response is the same either way.
+    if (rows.some((r) => r.source === "newsletter" && r.email.toLowerCase() === address)) return;
     rows.unshift({
       id: newId(),
       createdAt: new Date().toISOString(),

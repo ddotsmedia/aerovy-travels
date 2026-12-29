@@ -1,6 +1,6 @@
 import "server-only";
-import { promises as fs } from "node:fs";
-import { dirname, join } from "node:path";
+import { createStore } from "./store-core";
+import { join } from "node:path";
 import { destinations, getDestination } from "../travel-data";
 import { routeSeeds } from "../routes";
 
@@ -336,57 +336,23 @@ function fixPhotos<T>(data: T): T {
   return JSON.parse(json) as T;
 }
 
-let cache: Collections | null = null;
-let queue: Promise<unknown> = Promise.resolve();
+const core = createStore<Collections>({
+  file: FILE,
+  seed,
+  fixPhotos,
+  log: (message, err) => console.error(message, err),
+});
 
-let loading: Promise<Collections> | null = null;
-
-// Single-flight: concurrent first requests share one load (and one seed write).
-function load(): Promise<Collections> {
-  if (cache) return Promise.resolve(cache);
-  loading ??= doLoad().finally(() => {
-    loading = null;
-  });
-  return loading;
+export function getAll<K extends CollectionName>(name: K): Promise<Collections[K]> {
+  return core.getAll(name);
 }
 
-async function doLoad(): Promise<Collections> {
-  try {
-    cache = fixPhotos({
-      ...seed(),
-      ...(JSON.parse(await fs.readFile(FILE, "utf8")) as Partial<Collections>),
-    });
-  } catch {
-    cache = seed();
-    await persist(cache);
-  }
-  return cache;
-}
-
-async function persist(data: Collections) {
-  await fs.mkdir(dirname(FILE), { recursive: true });
-  const tmp = `${FILE}.${process.pid}.${Math.random().toString(36).slice(2, 8)}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(data, null, 2));
-  await fs.rename(tmp, FILE);
-}
-
-export async function getAll<K extends CollectionName>(name: K): Promise<Collections[K]> {
-  return (await load())[name];
-}
-
-// Serialised read-modify-write so concurrent requests don't clobber each other.
+// Serialised read-modify-write; rejects (without writing) if the data file is unreadable.
 export function mutate<K extends CollectionName, R>(
   name: K,
   fn: (rows: Collections[K]) => R,
 ): Promise<R> {
-  const run = queue.then(async () => {
-    const data = await load();
-    const out = fn(data[name]);
-    await persist(data);
-    return out;
-  });
-  queue = run.catch(() => undefined);
-  return run;
+  return core.mutate(name, fn);
 }
 
 export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
