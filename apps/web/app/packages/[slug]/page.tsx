@@ -8,7 +8,8 @@ import { PackageBooking } from "@/components/package-booking";
 import { Price } from "@/components/price";
 import { TrustStrip, paymentsEnabled } from "@/components/trust-strip";
 import { getDestination, getRegion } from "@/lib/travel-data";
-import { getPackage, publishedPackages } from "@/lib/server/store";
+import { getPackage, instalmentOption, publishedPackages } from "@/lib/server/store";
+import { L } from "@/lib/use-lang";
 import { abs, pageMeta } from "@/lib/seo";
 import { StickyCta } from "@/components/mobile/sticky-cta";
 import { ShareButton } from "@/components/mobile/share-button";
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: P) {
 
 export default async function PackagePage({ params }: P) {
   const p = await getPackage((await params).slug);
+  const inst = await instalmentOption();
   if (!p) notFound();
   const d = getDestination(p.destination);
   const r = getRegion(p.region);
@@ -65,6 +67,11 @@ export default async function PackagePage({ params }: P) {
                 person
               </span>
             </p>
+            {inst?.enabled && (
+              <p className="text-ink/80 mt-3 text-sm font-semibold">
+                <L en={inst.text_en} ar={inst.text_ar || inst.text_en} />
+              </p>
+            )}
             <ShareButton title={p.title} text={`${p.title} | Aerovy Travels`} className="mt-4" />
           </header>
 

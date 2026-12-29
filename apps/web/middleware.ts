@@ -7,6 +7,14 @@ const PUBLIC_ADMIN_API = new Set(["/api/admin/login", "/api/admin/logout"]);
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
+  // Public pages: pass the path to the root layout, which 404s hidden pages before the stream starts
+  // (a notFound() in a nested layout would still return 200). Headers set here override client ones.
+  if (!pathname.startsWith("/admin") && !pathname.startsWith("/api/admin")) {
+    const headers = new Headers(req.headers);
+    headers.set("x-pathname", pathname);
+    return NextResponse.next({ request: { headers } });
+  }
+
   if (PUBLIC_ADMIN_API.has(pathname)) {
     return NextResponse.next();
   }
@@ -40,5 +48,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

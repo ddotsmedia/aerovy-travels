@@ -1,6 +1,14 @@
 import Link from "next/link";
+import { getHiddenPaths } from "@/lib/server/pages";
+import { isHidden } from "@/lib/pages";
 
-export default function NotFound() {
+export default async function NotFound() {
+  // Only link to pages the admin has not hidden.
+  const hidden = await getHiddenPaths().catch(() => [] as string[]);
+  const links = [
+    { href: "/flights", label: "Flights from Abu Dhabi" },
+    { href: "/visa", label: "Visa guides" },
+  ].filter((l) => !isHidden(l.href, hidden));
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center">
       <div className="space-y-6">
@@ -16,18 +24,15 @@ export default function NotFound() {
           >
             Back to Home
           </Link>
-          <Link
-            href="/flights"
-            className="border-brand-primary inline-block rounded-lg border px-6 py-3 font-semibold"
-          >
-            Flights from Abu Dhabi
-          </Link>
-          <Link
-            href="/visa"
-            className="border-brand-primary inline-block rounded-lg border px-6 py-3 font-semibold"
-          >
-            Visa guides
-          </Link>
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="border-brand-primary inline-block rounded-lg border px-6 py-3 font-semibold"
+            >
+              {l.label}
+            </Link>
+          ))}
         </div>
       </div>
     </div>

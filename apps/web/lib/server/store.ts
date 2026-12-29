@@ -3,6 +3,7 @@ import { createStore } from "./store-core";
 import { join } from "node:path";
 import { destinations, getDestination } from "../travel-data";
 import { routeSeeds } from "../routes";
+import type { PageOverride } from "../pages";
 
 // File-backed JSON store (single container). Set DATA_DIR to a mounted volume to persist across deploys.
 const FILE = join(process.env.DATA_DIR || join(process.cwd(), ".data"), "aerovy-data.json");
@@ -109,7 +110,41 @@ export type FlightRoute = {
   sample?: boolean;
 };
 
+export type Listing = {
+  id: string;
+  category: "umrah" | "honeymoon" | "staycation" | "eid" | "departure";
+  title: string;
+  summary: string;
+  image: string;
+  nights: number;
+  priceFrom: number; // 0 = "Price on request"
+  startDate: string; // YYYY-MM-DD, optional
+  seatsLeft: number;
+  inclusions: string[];
+  visible: boolean;
+  order: number;
+};
+export type Holiday = {
+  id: string;
+  name_en: string;
+  name_ar: string;
+  from: string; // YYYY-MM-DD
+  to: string; // YYYY-MM-DD
+  expected: boolean; // shown as "subject to moon sighting"
+  visible: boolean;
+};
+export type SiteOption = {
+  id: "instalments";
+  enabled: boolean;
+  text_en: string;
+  text_ar: string;
+};
+
 export type Collections = {
+  pages: PageOverride[];
+  listings: Listing[];
+  holidays: Holiday[];
+  options: SiteOption[];
   routes: FlightRoute[];
   packages: Package[];
   deals: Deal[];
@@ -121,6 +156,10 @@ export type Collections = {
 };
 export type CollectionName = keyof Collections;
 export const COLLECTIONS: CollectionName[] = [
+  "pages",
+  "listings",
+  "holidays",
+  "options",
   "routes",
   "packages",
   "deals",
@@ -218,6 +257,64 @@ function seedPackages(): Package[] {
   });
 }
 
+// Expected dates; the UI says "subject to moon sighting" unless expected is false.
+const HOLIDAYS_2027: Holiday[] = [
+  {
+    id: "hol-new-year",
+    name_en: "New Year",
+    name_ar: "رأس السنة الميلادية",
+    from: "2027-01-01",
+    to: "2027-01-01",
+    expected: true,
+    visible: true,
+  },
+  {
+    id: "hol-eid-fitr",
+    name_en: "Eid Al Fitr",
+    name_ar: "عيد الفطر",
+    from: "2027-03-09",
+    to: "2027-03-11",
+    expected: true,
+    visible: true,
+  },
+  {
+    id: "hol-eid-adha",
+    name_en: "Arafah and Eid Al Adha",
+    name_ar: "عرفة وعيد الأضحى",
+    from: "2027-05-15",
+    to: "2027-05-18",
+    expected: true,
+    visible: true,
+  },
+  {
+    id: "hol-hijri",
+    name_en: "Hijri New Year",
+    name_ar: "رأس السنة الهجرية",
+    from: "2027-06-06",
+    to: "2027-06-06",
+    expected: true,
+    visible: true,
+  },
+  {
+    id: "hol-prophet",
+    name_en: "Prophet's Birthday",
+    name_ar: "المولد النبوي",
+    from: "2027-08-14",
+    to: "2027-08-14",
+    expected: true,
+    visible: true,
+  },
+  {
+    id: "hol-etihad",
+    name_en: "Eid Al Etihad",
+    name_ar: "عيد الاتحاد",
+    from: "2027-12-02",
+    to: "2027-12-03",
+    expected: false,
+    visible: true,
+  },
+];
+
 function seed(): Collections {
   const pk = seedPackages();
   const mk = (slug: string, i: number): Deal => {
@@ -237,6 +334,17 @@ function seed(): Collections {
     };
   };
   return {
+    pages: [],
+    listings: [],
+    holidays: HOLIDAYS_2027,
+    options: [
+      {
+        id: "instalments",
+        enabled: false,
+        text_en: "Ask us about instalment plans",
+        text_ar: "اسألنا عن خطط التقسيط",
+      },
+    ],
     routes: routeSeeds.map((r, i) => ({
       id: `route-${r.code.toLowerCase()}`,
       ...r,
@@ -380,4 +488,18 @@ export async function activePromotions(kind: Promotion["kind"]) {
 
 export async function activeRoutes() {
   return (await getAll("routes")).filter((r) => r.active).sort((a, b) => a.order - b.order);
+}
+
+export async function publicListings(category: Listing["category"]) {
+  return (await getAll("listings"))
+    .filter((l) => l.visible && l.category === category)
+    .sort((a, b) => a.order - b.order);
+}
+export async function publicHolidays() {
+  return (await getAll("holidays"))
+    .filter((h) => h.visible)
+    .sort((a, b) => a.from.localeCompare(b.from));
+}
+export async function instalmentOption() {
+  return (await getAll("options")).find((o) => o.id === "instalments");
 }

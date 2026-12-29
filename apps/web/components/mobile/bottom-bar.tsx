@@ -9,6 +9,8 @@ import { waLink, waContextMessage } from "@/lib/whatsapp";
 import { L } from "@/lib/use-lang";
 import { openMenu } from "@/lib/mobile-ui";
 import { trackLead } from "@/components/whatsapp-button";
+import { usePages } from "@/components/pages-context";
+import { isHidden } from "@/lib/pages";
 
 const item =
   "flex h-16 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition active:scale-95 active:bg-neutral-100";
@@ -18,6 +20,7 @@ export function BottomBar() {
   const pathname = usePathname();
   const [kbd, setKbd] = useState(false);
   const [title, setTitle] = useState("");
+  const { hidden } = usePages();
 
   // Page title for the prefilled WhatsApp text (read after mount to keep SSR and client markup equal).
   useEffect(() => {
@@ -50,14 +53,16 @@ export function BottomBar() {
         <Home className="size-5" aria-hidden="true" />
         <L en="Home" ar="الرئيسية" />
       </Link>
-      <Link
-        href="/flights"
-        aria-current={is("/flights") ? "page" : undefined}
-        className={`${item} ${act("/flights")}`}
-      >
-        <Plane className="size-5" aria-hidden="true" />
-        <L en="Flights" ar="الطيران" />
-      </Link>
+      {!isHidden("/flights", hidden) && (
+        <Link
+          href="/flights"
+          aria-current={is("/flights") ? "page" : undefined}
+          className={`${item} ${act("/flights")}`}
+        >
+          <Plane className="size-5" aria-hidden="true" />
+          <L en="Flights" ar="الطيران" />
+        </Link>
+      )}
       <a
         href={waLink(msg)}
         target="_blank"

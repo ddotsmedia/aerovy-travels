@@ -12,6 +12,8 @@ import { useModal } from "@/lib/use-modal";
 import { CurrencySelector } from "@/components/currency-selector";
 import { LangToggle } from "@/components/lang-toggle";
 import { SocialIcons } from "@/components/social-icons";
+import { usePages } from "@/components/pages-context";
+import { isHidden } from "@/lib/pages";
 
 const before = [
   { href: "/", en: "Home", ar: "الرئيسية" },
@@ -30,6 +32,8 @@ const row =
 /** Slide-in menu (from the end edge: right in LTR, left in RTL): swipe to close, focus trap, Esc, scroll lock. */
 export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const lang = useLang();
+  const { hidden, menu } = usePages();
+  const show = (href: string) => !isHidden(href, hidden);
   const ref = useRef<HTMLDivElement>(null);
   const [acc, setAcc] = useState(false);
   const [region, setRegion] = useState<string | null>(null);
@@ -92,20 +96,24 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
           </div>
 
           <nav className="mt-2 flex flex-col" aria-label="Mobile">
-            {before.map((l) => (
-              <Link key={l.href} href={l.href} className={row}>
-                {rtl ? l.ar : l.en}
-              </Link>
-            ))}
-            <button
-              className={`${row} justify-between text-start`}
-              aria-expanded={acc}
-              onClick={() => setAcc((a) => !a)}
-            >
-              <L en="Holidays" ar="العطلات" />
-              <ChevronDown className={`size-5 transition-transform ${acc ? "rotate-180" : ""}`} />
-            </button>
-            {acc && (
+            {before
+              .filter((l) => show(l.href))
+              .map((l) => (
+                <Link key={l.href} href={l.href} className={row}>
+                  {rtl ? l.ar : l.en}
+                </Link>
+              ))}
+            {show("/holidays") && (
+              <button
+                className={`${row} justify-between text-start`}
+                aria-expanded={acc}
+                onClick={() => setAcc((a) => !a)}
+              >
+                <L en="Holidays" ar="العطلات" />
+                <ChevronDown className={`size-5 transition-transform ${acc ? "rotate-180" : ""}`} />
+              </button>
+            )}
+            {acc && show("/holidays") && (
               <div className="bg-neutral-50 px-3 py-2 text-base">
                 <Link
                   href="/holidays"
@@ -143,9 +151,16 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                 ))}
               </div>
             )}
-            {after.map((l) => (
-              <Link key={l.href} href={l.href} className={row}>
-                {rtl ? l.ar : l.en}
+            {after
+              .filter((l) => show(l.href))
+              .map((l) => (
+                <Link key={l.href} href={l.href} className={row}>
+                  {rtl ? l.ar : l.en}
+                </Link>
+              ))}
+            {menu.map((m) => (
+              <Link key={m.href} href={m.href} className={row}>
+                {rtl ? m.ar : m.en}
               </Link>
             ))}
           </nav>

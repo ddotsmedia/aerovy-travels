@@ -8,6 +8,7 @@ export default function AdminDeals() {
       collection="deals"
       title="Travel deals"
       sampleBadge
+      toggle={{ key: "active", on: true, off: false }}
       blank={{
         type: "package",
         title: "",

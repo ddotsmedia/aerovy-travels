@@ -6,6 +6,7 @@ export default function AdminRoutes() {
   return (
     <AdminCrud
       collection="routes"
+      toggle={{ key: "active", on: true, off: false }}
       title="Popular flight routes"
       blank={{ code: "", city: "", country: "", image: "", fareFrom: 0, order: 99, active: true }}
       columns={[
