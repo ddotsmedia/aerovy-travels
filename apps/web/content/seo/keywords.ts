@@ -141,3 +141,41 @@ export const visaHubKeywords = {
   onArrival: { kw: "visa on arrival countries for uae residents", vol: 1900, kd: 16 },
   onArrivalAlt: { kw: "visa on arrival for uae residents", vol: 1300 },
 };
+
+// Page-level keyword groups (Semrush, ae). Used for copy and FAQs only; never rendered as a keyword list.
+export const pageKeywords: Record<string, Kw[]> = {
+  home: [
+    { kw: "travel agency in abu dhabi", vol: 2400, kd: 26 },
+    { kw: "best travel agency in abu dhabi", vol: 590, kd: 36 },
+    { kw: "travel agency abu dhabi near me", vol: 140, kd: 29 },
+  ],
+  holidays: [
+    { kw: "winter holiday packages from dubai", vol: 1000, kd: 23 },
+    { kw: "abu dhabi holiday packages", vol: 720, kd: 29 },
+    { kw: "europe holiday packages from dubai", vol: 590, kd: 9 },
+    { kw: "europe tour packages from uae", vol: 590, kd: 9 },
+    { kw: "georgia tour package from uae", vol: 590, kd: 12 },
+    { kw: "holiday packages from uae", vol: 390, kd: 37 },
+    { kw: "cheap tour packages from uae", vol: 210, kd: 21 },
+  ],
+  honeymoon: [
+    { kw: "honeymoon packages", vol: 390, kd: 24 },
+    { kw: "maldives honeymoon package", vol: 170, kd: 26 },
+    { kw: "bali honeymoon package", vol: 140, kd: 19 },
+  ],
+  staycations: [
+    { kw: "staycation abu dhabi", vol: 880, kd: 12 },
+    { kw: "abu dhabi staycation deals", vol: 170, kd: 19 },
+  ],
+  eidBreaks: [
+    { kw: "eid holiday packages", vol: 320, kd: 15 },
+    { kw: "eid holiday travel packages", vol: 320, kd: 19 },
+  ],
+  visitVisa: [
+    { kw: "uae visit visa", vol: 8100, kd: 53 },
+    { kw: "uae visit visa extension", vol: 2400, kd: 21 },
+    { kw: "uae visit visa validity check", vol: 1900, kd: 28 },
+    { kw: "uae 3 months visit visa price", vol: 1600, kd: 27 },
+    { kw: "60 days visit visa for uae price", vol: 1000, kd: 19 },
+  ],
+};

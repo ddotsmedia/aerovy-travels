@@ -35,11 +35,13 @@ import { getHiddenPaths } from "@/lib/server/pages";
 import { isHidden } from "@/lib/pages";
 import { getReviews } from "@/lib/server/reviews";
 import { flightServiceLd, pageMeta } from "@/lib/seo";
+import { KeywordContent } from "@/components/seo/keyword-content";
+import { pageCopy } from "@/content/seo/page-copy";
 
 export const metadata = pageMeta({
-  title: "Travel Agency in Abu Dhabi | Cheap Flights & Visas | Aerovy",
+  title: "Travel Agency in Abu Dhabi | Flights, Holidays, Visas",
   description:
-    "Aerovy is a travel agency in Abu Dhabi: cheap flights, flight tickets, visas, hotels and insurance for UAE residents. Get fares from our agents in 30 minutes.",
+    "Aerovy Travels is a travel agency in Abu Dhabi for flight tickets, holiday packages and visa help for UAE residents. Message us on WhatsApp.",
   path: "/",
 });
 
@@ -383,6 +385,7 @@ export default async function HomePage() {
       </section>
 
       <NewsletterCta />
+      <KeywordContent copy={pageCopy.home!} />
     </>
   );
 }

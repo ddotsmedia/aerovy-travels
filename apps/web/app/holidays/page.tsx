@@ -2,15 +2,18 @@ import { PackageCard } from "@/components/package-card";
 import { PageHero } from "@/components/page-hero";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { TrustStrip } from "@/components/trust-strip";
-import { regions } from "@/lib/travel-data";
+import Link from "next/link";
+import { destinations, regions } from "@/lib/travel-data";
 import { publishedPackages } from "@/lib/server/store";
 import { pageMeta } from "@/lib/seo";
 import { L } from "@/lib/use-lang";
+import { KeywordContent } from "@/components/seo/keyword-content";
+import { pageCopy } from "@/content/seo/page-copy";
 
 export const metadata = pageMeta({
-  title: "Holiday Packages from Abu Dhabi & Dubai | Aerovy Travels",
+  title: "Holiday Packages from UAE, Abu Dhabi & Dubai | Aerovy",
   description:
-    "Browse holiday packages from the UAE: Georgia, Turkey, Maldives, Thailand, Bali, Kenya and more. Filter by region, budget and nights.",
+    "Tour packages from the UAE to Europe, Georgia, Azerbaijan, Armenia, Turkey and the Maldives. Send your dates for holiday package options.",
   path: "/holidays",
 });
 
@@ -102,7 +105,20 @@ export default async function HolidaysPage({
           </div>
         )}
       </section>
+      <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+        <h2 className="text-burgundy mb-4 text-2xl font-semibold">Tour packages by destination</h2>
+        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {destinations.map((d) => (
+            <li key={d.slug}>
+              <Link href={`/holidays/${d.region}/${d.slug}`} className="text-burgundy underline">
+                {d.name} tour package
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <TrustStrip />
+      <KeywordContent copy={pageCopy.holidays!} />
     </>
   );
 }

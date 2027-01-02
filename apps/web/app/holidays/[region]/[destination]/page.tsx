@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: P) {
   const d = getDestination(destination);
   if (!d || d.region !== region) return {};
   return pageMeta({
-    title: `${d.name} Holiday Packages from Abu Dhabi | Aerovy Travels`,
-    description: `${d.name} holiday packages from Abu Dhabi and Dubai: hotels, transfers and tours. ${d.visa}`,
+    title: `${d.name} Tour Package from UAE | Aerovy Travels`,
+    description: `${d.name} holiday packages from Abu Dhabi and Dubai. Send your travel dates and Aerovy Travels will suggest options.`,
     path: `/holidays/${region}/${d.slug}`,
     image: d.image,
   });
@@ -67,6 +67,18 @@ export default async function DestinationPage({ params }: P) {
             Visa services
           </Link>
         </div>
+        <p className="text-ink/80">
+          Looking for a {d.name} tour package from UAE? Aerovy Travels arranges {d.name} holiday
+          packages from Dubai and Abu Dhabi. Check the{" "}
+          <Link href="/visa" className="text-burgundy underline">
+            visa
+          </Link>{" "}
+          requirements and{" "}
+          <Link href="/contact" className="text-burgundy underline">
+            contact us
+          </Link>{" "}
+          with your dates.
+        </p>
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href={`/contact?type=quote&dest=${d.slug}#enquiry`}
