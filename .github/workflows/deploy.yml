@@ -22,7 +22,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @aerovy/web build
@@ -89,7 +89,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Pull, restart and health-check on VPS
-        uses: appleboy/ssh-action@v1
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         env:
           GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
@@ -169,7 +169,7 @@ jobs:
             exit 1
 
       - name: Configure nginx reverse proxy on VPS
-        uses: appleboy/ssh-action@v1
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
@@ -206,7 +206,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - name: IndexNow (skipped when INDEXNOW_KEY is unset)
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}

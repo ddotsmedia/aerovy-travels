@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchCheck } from "lucide-react";
-import { Button, Card, CardContent, Input } from "@aerovy/ui";
+import { Card, CardContent } from "@aerovy/ui";
+import { TrackForm } from "@/components/track-form";
 
 export const metadata: Metadata = { title: "Track booking" };
 
@@ -24,21 +25,9 @@ export default function TrackPage() {
             Find my booking
           </h1>
           <p className="text-muted mt-1 text-sm">
-            No account needed. Enter your booking reference and the email you used.
+            Enter your booking reference and we will check it with you on WhatsApp.
           </p>
-          <form className="mt-6 space-y-3">
-            <label className="block">
-              <span className="text-sm font-medium">Booking reference</span>
-              <Input placeholder="AER-XXXX" className="mt-1 font-mono" required />
-            </label>
-            <label className="block">
-              <span className="text-sm font-medium">Email</span>
-              <Input type="email" className="mt-1" required />
-            </label>
-            <Button size="lg" fullWidth type="submit">
-              Find booking
-            </Button>
-          </form>
+          <TrackForm />
           <p className="text-muted mt-6 text-center text-xs">
             Lost both?{" "}
             <Link
