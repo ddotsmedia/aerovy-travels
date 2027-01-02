@@ -2,7 +2,7 @@
  * One-shot: generate favicons + OG image from assets/logo.png.
  *
  * Output (committed):
- *   apps/web/public/favicon.ico            (32×32 ICO)
+ *   (favicon.ico is committed by hand and no longer regenerated here)
  *   apps/web/public/icon-192.png           (192×192 PNG, transparent)
  *   apps/web/public/icon-512.png           (512×512 PNG, transparent)
  *   apps/web/public/apple-touch-icon.png   (180×180 PNG, surface bg for iOS)
@@ -14,7 +14,6 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import toIco from "to-ico";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -85,28 +84,14 @@ async function ogImage(): Promise<Buffer> {
     .toBuffer();
 }
 
-async function favicon(): Promise<Buffer> {
-  const png32 = await sharp(SOURCE)
-    .resize({
-      width: 32,
-      height: 32,
-      fit: "contain",
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    })
-    .png()
-    .toBuffer();
-  return toIco([png32]);
-}
-
 async function main(): Promise<void> {
   await ensureDir(OUT_DIR);
 
-  const [icon192, icon512, apple, og, ico] = await Promise.all([
+  const [icon192, icon512, apple, og] = await Promise.all([
     square(192),
     square(512),
     appleTouchIcon(),
     ogImage(),
-    favicon(),
   ]);
 
   await Promise.all([
@@ -114,10 +99,9 @@ async function main(): Promise<void> {
     writePng(resolve(OUT_DIR, "icon-512.png"), icon512),
     writePng(resolve(OUT_DIR, "apple-touch-icon.png"), apple),
     writePng(resolve(OUT_DIR, "og-image.png"), og),
-    writePng(resolve(OUT_DIR, "favicon.ico"), ico as Buffer),
   ]);
 
-  console.warn("\nDone. 5 files written to apps/web/public/");
+  console.warn("\nDone. 4 PNG files written to apps/web/public/");
 }
 
 main().catch((err) => {
